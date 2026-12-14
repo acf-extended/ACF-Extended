@@ -886,7 +886,7 @@
             }
 
             // vars
-            var label, item;
+            var label, item, $input;
             var labels = field.get('acfeLabels');
 
             switch (this.getFieldType(field)) {
@@ -895,8 +895,16 @@
 
                     // loop
                     for (label in labels) {
+
+                        // find the group first choice by value
                         item = labels[label];
-                        field.$control().find('input[type=checkbox][value="' + item + '"]').closest('ul').before('<strong>' + label + '</strong>');
+                        $input = field.$control().find('input[type=checkbox]').filter(function() {
+                            return this.value === String(item);
+                        });
+
+                        // insert label as text
+                        $input.closest('ul').before($('<strong />').text(label));
+
                     }
 
                     break;
@@ -907,8 +915,16 @@
 
                     // loop
                     for (label in labels) {
+
+                        // find the group first choice by value
                         item = labels[label];
-                        field.$control().find('input[type=radio][value="' + item + '"]').closest('li').addClass('parent').prepend('<strong>' + label + '</strong>');
+                        $input = field.$control().find('input[type=radio]').filter(function() {
+                            return this.value === String(item);
+                        });
+
+                        // insert label as text
+                        $input.closest('li').addClass('parent').prepend($('<strong />').text(label));
+
                     }
 
                     // horizontal rule
@@ -1009,7 +1025,7 @@
                     text = acf.applyFilters('select2_template_selection/key=' + field.get('key'), text, selection, $select, data, field, instance);
 
                     var $selection = $('<span class="acf-selection"></span>');
-                    $selection.html(acf.escHtml(text));
+                    $selection.html(acfe.escHtml(text));
                     $selection.data('element', selection.element);
 
                     return $selection;
@@ -1026,7 +1042,7 @@
                     text = acf.applyFilters('select2_template_result/key=' + field.get('key'), text, selection, $select, data, field, instance);
 
                     var $selection = $('<span class="acf-selection"></span>');
-                    $selection.html(acf.escHtml(text));
+                    $selection.html(acfe.escHtml(text));
                     $selection.data('element', selection.element);
 
                     return $selection;
@@ -1040,7 +1056,7 @@
                         if (typeof markup !== 'string') {
                             return markup;
                         }
-                        return acf.escHtml(markup);
+                        return acfe.escHtml(markup);
                     }
 
                 }
@@ -1186,7 +1202,7 @@
 
                     // append notice error
                     if (this.notice) {
-                        this.notice.$el.append(acf.escHtml(`<p>${message}</p>`));
+                        this.notice.$el.append(acfe.escHtml(`<p>${message}</p>`));
                     }
                     break;
 
@@ -1318,7 +1334,8 @@
 
             } else {
 
-                if (this.validator.has('notice')) {
+                // check form has messages
+                if (this.validator.has('notice') && this.has('messages')) {
 
                     var fieldErrors = this.validator.getFieldErrors();
                     var globalErrors = this.validator.getGlobalErrors();
@@ -1342,7 +1359,7 @@
                     }, this);
 
                     // errorMessage
-                    var errorMessage = this.get('messages.failure');
+                    var errorMessage = this.get('messages.failure', '');
 
                     // global error
                     globalErrors.map(function(error) {
@@ -1418,7 +1435,8 @@
 
     acf.addAction('acfe/form/validation_success', function($form, validator, form) {
 
-        if (validator.has('notice')) {
+        // keep the acf notice text when the form has no success message
+        if (validator.has('notice') && form.has('messages.success')) {
 
             validator.get('notice').update({
                 type: 'success',
@@ -3040,8 +3058,6 @@
      * Field: Code Editor
      */
     var CodeEditor = acf.Field.extend({
-
-        wait: false,
 
         type: 'acfe_code_editor',
 

@@ -68,13 +68,13 @@ class acfe_field_data{
         $field = acf_get_field($id);
         $field = @map_deep($field, 'esc_html');
         
-        $field_debug = $field ? '<pre>' . print_r($field, true) . '</pre>' : '<pre>' . __('Field data unavailable', 'acfe') . '</pre>';
+        $field_debug = $field ? '<pre>' . acfe_esc_print_r($field) . '</pre>' : '<pre>' . __('Field data unavailable', 'acfe') . '</pre>';
         
         // Post
         $post = get_post($id, ARRAY_A);
         $post = @map_deep($post, 'esc_html');
         
-        $post_debug = $post ? '<pre style="margin-top:15px;">' . print_r($post, true) . '</pre>' : '<pre>' . __('Post object unavailable', 'acfe') . '</pre>';
+        $post_debug = $post ? '<pre style="margin-top:15px;">' . acfe_esc_print_r($post) . '</pre>' : '<pre>' . __('Post object unavailable', 'acfe') . '</pre>';
         
         // title
         $title = __('Field Data', 'acf');

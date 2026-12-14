@@ -16,6 +16,7 @@ class acfe_module_post{
         add_action('add_meta_boxes',        array($this, 'add_meta_boxes'), 5, 2);
         add_action('trashed_post',          array($this, 'trashed_post'));
         add_action('untrashed_post',        array($this, 'untrashed_post'));
+        add_filter('wp_untrash_post_status', array($this, 'untrash_post_status'), 10, 3);
         add_action('deleted_post',          array($this, 'deleted_post'));
         add_filter('post_updated_messages', array($this, 'post_updated_messages'));
     
@@ -165,8 +166,7 @@ class acfe_module_post{
         $links = $module->get_export_links($item);
         
         if($links): ?>
-            <div class="misc-pub-section acfe-misc-export">
-                <span class="dashicons dashicons-editor-code"></span>
+            <div class="misc-pub-section misc-pub-acfe-object misc-pub-acfe-code acfe-misc-export">
                 <?php _e('Export', 'acfe'); ?>: <?php echo implode(' ', $links); ?>
             </div>
         <?php endif;
@@ -216,6 +216,32 @@ class acfe_module_post{
         if($module){
             $module->untrash_item($post_id);
         }
+        
+    }
+    
+    
+    /**
+     * untrash_post_status
+     *
+     * Restore the status the item had before it was trashed
+     * WordPress 5.6+ restores 'draft' by default, and an item read in draft is inactive
+     *
+     * @param $new_status
+     * @param $post_id
+     * @param $previous_status
+     *
+     * @return string
+     */
+    function untrash_post_status($new_status, $post_id, $previous_status){
+        
+        // get module
+        $module = acfe_get_module_by_item($post_id);
+        
+        if($module && $previous_status){
+            return $previous_status;
+        }
+        
+        return $new_status;
         
     }
     

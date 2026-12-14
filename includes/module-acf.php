@@ -19,7 +19,7 @@ class acfe_module_acf{
     
         add_action('acf/include_fields',      array($this, 'include_fields'));
         add_action('acf/validate_save_post',  array($this, 'validate_save_post'), 1);
-        add_action('acf/validate_save_post',  array($this, 'after_validate_save_post'));
+        add_action('acf/validate_save_post',  array($this, 'after_validate_save_post'), 999); // after acfe_add_validation_error() errors
         add_action('acf/save_post',           array($this, 'save_post'), 1);
         add_filter('acf/pre_load_value',      array($this, 'pre_load_value'), 10, 3);
         add_action('acf/include_admin_tools', array($this, 'include_admin_tools'), 15);
@@ -78,7 +78,10 @@ class acfe_module_acf{
         $item = $module->get_item($post_id);
         
         // setup meta
-        acfe_setup_meta($_POST['acf'], 'acfe/module/validate_save_post', true);
+        $values = $_POST['acf'];
+        $values = wp_unslash($values);
+        $values = acfe_filter_values($values);
+        acfe_setup_meta($values, 'acfe/module/validate_save_post', true);
     
         // validate module values
         foreach($module->validate as $name){
@@ -117,7 +120,7 @@ class acfe_module_acf{
     /**
      * after_validate_save_post
      *
-     * acf/validate_save_post
+     * acf/validate_save_post:999
      *
      * disable errors on module validation to avoid collision with user field validation names
      */
@@ -155,6 +158,9 @@ class acfe_module_acf{
             
         }
         
+        // reindex errors: unset() leaves gaps, which would send errors as a json object
+        $errors = array_values($errors);
+        
         // add new errors
         acf()->validation->errors = $errors;
         
@@ -184,14 +190,21 @@ class acfe_module_acf{
         }
         
         // setup meta
-        acfe_setup_meta($_POST['acf'], 'acfe/module/save_post', true);
+        $values = $_POST['acf'];
+        $values = wp_unslash($values);
+        $values = acfe_filter_values($values);
+        acfe_setup_meta($values, 'acfe/module/save_post', true);
+        
+        // label
+        $label = acf_maybe_get_POST('post_title');
+        $label = wp_unslash($label);
         
         // defaults vars
         // $item['name'] already set in get_fields() (field is mandatory in field groups)
         $item = array(
             'ID'    => $post_id,
             'name'  => '',
-            'label' => acf_maybe_get_POST('post_title'),
+            'label' => $label,
         );
         
         add_filter('acf/pre_format_value', array($this, 'pre_format_value'), 10, 4);

@@ -149,8 +149,8 @@ class acfe_field_group_extra{
         <a href="#" class="acf-button button" data-modal><?php _e('Data', 'acfe'); ?></a>
         <div class="acfe-modal" data-title="<?php echo $field_group['title']; ?>" data-footer="<?php _e('Close', 'acfe'); ?>">
             <div class="acfe-modal-spacer">
-                <pre style="margin-bottom:15px;"><?php print_r($field_group); ?></pre>
-                <pre><?php print_r($raw_field_group); ?></pre>
+                <pre style="margin-bottom:15px;"><?php echo acfe_esc_print_r($field_group); ?></pre>
+                <pre><?php echo acfe_esc_print_r($raw_field_group); ?></pre>
             </div>
         </div>
         <?php

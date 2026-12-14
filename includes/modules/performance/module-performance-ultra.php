@@ -290,10 +290,13 @@ class acfe_performance_ultra extends acfe_performance{
             
             // update store
             $this->update_store($post_id, $acf);
-            
-            // update meta
-            $this->update_meta($acf, $post_id);
-        
+
+            // manual update
+            // outside acf/save_post, probably in delete_field()
+            if($this->compile !== $post_id){
+                $this->update_meta($acf, $post_id);
+            }
+
         }
         
         // return

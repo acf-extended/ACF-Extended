@@ -138,19 +138,19 @@ class acfe_module_taxonomy_features{
         $acfe_admin_meta_key = acfe_get($object, 'acfe_admin_meta_key');
         $acfe_admin_meta_type = acfe_get($object, 'acfe_admin_meta_type');
         
-        if($acfe_admin_orderby && !acfe_maybe_get_REQUEST('orderby')){
+        if($acfe_admin_orderby && !acf_request_arg('orderby')){
             $args['orderby'] = $acfe_admin_orderby;
         }
         
-        if($acfe_admin_order && !acfe_maybe_get_REQUEST('order')){
+        if($acfe_admin_order && !acf_request_arg('order')){
             $args['order'] = $acfe_admin_order;
         }
         
-        if($acfe_admin_meta_key && !acfe_maybe_get_REQUEST('meta_key')){
+        if($acfe_admin_meta_key && !acf_request_arg('meta_key')){
             $args['meta_key'] = $acfe_admin_meta_key;
         }
         
-        if($acfe_admin_meta_type && !acfe_maybe_get_REQUEST('meta_type')){
+        if($acfe_admin_meta_type && !acf_request_arg('meta_type')){
             $args['meta_type'] = $acfe_admin_meta_type;
         }
         

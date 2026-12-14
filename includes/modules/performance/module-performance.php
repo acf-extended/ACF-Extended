@@ -343,10 +343,54 @@ class acfe_performance{
         }
         
         return false;
-        
+
     }
-    
-    
+
+
+    /**
+     * do_compile
+     *
+     * executes a callback within a compile scope
+     * gathering all meta updates into the store and updating the meta only once
+     *
+     * @param $post_id
+     * @param $func
+     * @param $args
+     *
+     * @return false|mixed
+     */
+    function do_compile($post_id, $func, $args = array()){
+
+        if(!is_callable($func)){
+            return false;
+        }
+
+        // store before compile
+        $before = $this->get_store($post_id);
+
+        // start compile
+        $previous = $this->compile;
+        $this->compile = $post_id;
+
+        $return = call_user_func_array($func, $args);
+
+        // end compile
+        $this->compile = $previous;
+
+        // store after compile
+        $after = $this->get_store($post_id);
+
+        // update meta once
+        // only if changed and not already compiling this post id
+        if($previous !== $post_id && $after !== $before){
+            $this->update_meta($after, $post_id);
+        }
+
+        return $return;
+
+    }
+
+
     /**
      * is_enabled
      *

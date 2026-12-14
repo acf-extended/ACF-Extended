@@ -175,7 +175,7 @@ class acfe_performance_ui{
             
             }
         
-            $_acf = maybe_unserialize($wp_meta[ $_key ]['value']);
+            $_acf = acfe_maybe_unserialize($wp_meta[ $_key ]['value']);
         
             if(isset($_acf[ $_f_key ])){
             

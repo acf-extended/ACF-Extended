@@ -53,6 +53,37 @@ class acfe_field_gallery extends acfe_field_extend{
         
     }
     
+    
+    /**
+     * validate_front_value
+     *
+     * Only accept the attachments the user could select: loaded in the form, or from the media library
+     *
+     * @param $valid
+     * @param $value
+     * @param $field
+     * @param $input
+     * @param $form
+     *
+     * @return false
+     */
+    function validate_front_value($valid, $value, $field, $input, $form){
+        
+        // bail early
+        if(!$this->pre_validate_front_value($valid, $value, $field, $form)){
+            return $valid;
+        }
+        
+        // submitted attachments
+        if(!acfe_validate_form_attachments($value, $form)){
+            return false;
+        }
+        
+        // return
+        return $valid;
+        
+    }
+    
 }
 
 acf_new_instance('acfe_field_gallery');

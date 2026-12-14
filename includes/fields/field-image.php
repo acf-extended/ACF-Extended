@@ -7,7 +7,10 @@ if(!defined('ABSPATH')){
 if(!class_exists('acfe_field_image')):
 
 class acfe_field_image extends acfe_field_extend{
-    
+
+    // vars
+    var $uploader = array();
+
     /**
      * initialize
      */
@@ -23,7 +26,11 @@ class acfe_field_image extends acfe_field_extend{
         $this->add_filter('acf/prepare_field/name=library',  array($this, 'prepare_library'));
         $this->add_field_action('acf/render_field_settings', array($this, 'render_field_settings_before'), 0);
         $this->add_field_action('acf/render_field_settings', array($this, 'render_field_settings_after'), 15);
-        
+
+        // render the field with its uploader, then restore the global uploader for the next fields
+        $this->add_field_action('acf/render_field',          array($this, 'set_uploader'), 8);
+        $this->add_field_action('acf/render_field',          array($this, 'restore_uploader'), 20);
+
     }
     
     
@@ -166,13 +173,50 @@ class acfe_field_image extends acfe_field_extend{
         if(!current_user_can('upload_files')){
             $field['uploader'] = 'basic';
         }
-        
-        // update global uploader
-        acf_update_setting('uploader', $field['uploader']);
-        
+
+        // the global uploader is updated while rendering the field only (set_uploader() / restore_uploader())
+
         // return
         return $field;
-        
+
+    }
+
+
+    /**
+     * set_uploader
+     *
+     * acf/render_field/type=image:8
+     *
+     * acf renders the field with the global uploader setting: use the field uploader during its render
+     *
+     * @param $field
+     */
+    function set_uploader($field){
+
+        $this->uploader[] = acf_get_setting('uploader');
+        acf_update_setting('uploader', $field['uploader']);
+
+    }
+
+
+    /**
+     * restore_uploader
+     *
+     * acf/render_field/type=image:20
+     *
+     * Restore the global uploader after the field render, so the next fields use their own setting
+     *
+     * @param $field
+     */
+    function restore_uploader($field){
+
+        if($this->uploader){
+
+            $uploader = array_pop($this->uploader);
+            acf_update_setting('uploader', $uploader);
+
+        }
+
     }
     
     
@@ -284,6 +328,37 @@ class acfe_field_image extends acfe_field_extend{
         
         // merge
         return implode(', ', $array);
+        
+    }
+    
+    
+    /**
+     * validate_front_value
+     *
+     * Only accept the attachments the user could select: loaded in the form, or from the media library
+     *
+     * @param $valid
+     * @param $value
+     * @param $field
+     * @param $input
+     * @param $form
+     *
+     * @return false
+     */
+    function validate_front_value($valid, $value, $field, $input, $form){
+        
+        // bail early
+        if(!$this->pre_validate_front_value($valid, $value, $field, $form)){
+            return $valid;
+        }
+        
+        // submitted attachments
+        if(!acfe_validate_form_attachments($value, $form)){
+            return false;
+        }
+        
+        // return
+        return $valid;
         
     }
     

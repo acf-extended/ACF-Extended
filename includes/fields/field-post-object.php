@@ -255,8 +255,17 @@ class acfe_field_post_object extends acfe_field_extend{
         // vars
         $value = acfe_as_array($value);
         
+        // field key
+        // handle case where field is a clone: seamless clone sub fields have a composite key unknown to acf_get_field()
+        $field_key = !empty($field['_clone']) && isset($field['__key']) ? $field['__key'] : $field['key'];
+        
         // loop values
         foreach($value as $v){
+            
+            // disallow empty post id
+            if(empty($v)){
+                return false;
+            }
             
             // get post
             $post = get_post($v);
@@ -271,7 +280,7 @@ class acfe_field_post_object extends acfe_field_extend{
                 
                 // query post object ajax query
                 $query = $this->instance->get_ajax_query(array(
-                    'field_key' => $field['key'],
+                    'field_key' => $field_key,
                     'post_id'   => $form['post_id'],
                     'include'   => $v,
                 ));

@@ -351,7 +351,7 @@
             }
 
             $('[name="acf_field_group[key]"]').val(val);
-            $('.misc-pub-acfe-field-group-key code').html(val);
+            $('.misc-pub-acfe-tag code').html(val);
 
         },
 

@@ -6,7 +6,7 @@ if(!defined('ABSPATH')){
 
 if(!class_exists('acfe_field_recaptcha')):
 
-class acfe_field_recaptcha extends acf_field{
+class acfe_field_recaptcha extends acfe_field{
     
     public $hide_logo = false;
     

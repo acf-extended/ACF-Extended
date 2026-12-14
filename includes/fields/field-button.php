@@ -6,7 +6,7 @@ if(!defined('ABSPATH')){
 
 if(!class_exists('acfe_field_button')):
 
-class acfe_field_button extends acf_field{
+class acfe_field_button extends acfe_field{
     
     /**
      * initialize
@@ -49,7 +49,10 @@ class acfe_field_button extends acf_field{
         // vars
         $field_key = acf_maybe_get_POST('field_key', '');
         $post_id = acf_maybe_get_POST('post_id', 0);
-        $acf = acf_maybe_get_POST('acf', array());
+        
+        // raw values, unslashed
+        $acf = acf_maybe_get($_POST, 'acf', array());
+        $acf = wp_unslash($acf);
         
         // get field
         $field = acf_get_field($field_key);
@@ -60,6 +63,8 @@ class acfe_field_button extends acf_field{
         }
         
         // setup meta
+        // field keys only, never used as literal meta
+        $acf = acfe_filter_values($acf);
         acfe_setup_meta($acf, 'acfe/button', true);
             
             // actions

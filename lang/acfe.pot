@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Advanced Custom Fields: Extended\n"
-"POT-Creation-Date: 2026-05-28 07:00+0200\n"
+"POT-Creation-Date: 2026-12-14 09:31+0100\n"
 "PO-Revision-Date: 2021-07-27 23:12+0200\n"
 "Last-Translator: \n"
 "Language-Team: https://www.acf-extended.com\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: acf-extended.php\n"
@@ -21,164 +21,186 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: .build\n"
 
-#: acf-extended.php:483
+#. Plugin Name of the plugin/theme
+#: acf-extended.php:3
+msgid "Advanced Custom Fields: Extended PRO"
+msgstr ""
+
+#. Description of the plugin/theme
+#: acf-extended.php:4
+msgid ""
+"All-in-one enhancement suite that improves WordPress & Advanced Custom "
+"Fields."
+msgstr ""
+
+#. Author of the plugin/theme
+#: acf-extended.php:6
+msgid "ACF Extended"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+#: acf-extended.php:7 acf-extended.php:8
+msgid "https://www.acf-extended.com"
+msgstr ""
+
+#: acf-extended.php:495
 msgid ""
 "An another version of ACF Extended has been detected. Please activate only "
 "one version."
 msgstr ""
 
-#: acf-extended.php:485
+#: acf-extended.php:497
 msgid "ACF Extended Pro has been detected. Please activate only one version."
 msgstr ""
 
-#: assets/js/acfe-admin.js:325 includes/modules/option/module-option.php:450
+#: assets/js/acfe-admin.js:325 includes/modules/option/module-option.php:463
 #: includes/modules/options-page/module-options-page.php:313
-#: pro/includes/updates.php:470
+#: pro/includes/admin/updates/updates-legacy.php:431
 msgid "Yes"
 msgstr ""
 
-#: assets/js/acfe-admin.js:326 includes/modules/option/module-option.php:449
+#: assets/js/acfe-admin.js:326 includes/modules/option/module-option.php:462
 #: includes/modules/options-page/module-options-page.php:313
-#: pro/includes/updates.php:484
+#: pro/includes/admin/updates/updates-legacy.php:445
 msgid "No"
 msgstr ""
 
 #: assets/js/acfe-admin.js:1076 includes/fields/field-flexible-content.php:925
 #: includes/modules/dev/module-dev-delete-meta.php:60
 #: includes/modules/dev/module-dev-delete-meta.php:93
-#: includes/modules/option/module-option-table.php:209
-#: includes/modules/option/module-option-table.php:261
-#: includes/modules/option/module-option.php:492
+#: includes/modules/option/module-option-table.php:204
+#: includes/modules/option/module-option-table.php:256
+#: includes/modules/option/module-option.php:505
 msgid "Delete"
 msgstr ""
 
-#: assets/js/acfe-admin.js:1077 assets/js/acfe-input.js:3877
-#: assets/js/acfe.js:2434 pro/assets/js/acfe-pro-admin.js:54
-#: pro/assets/js/acfe-pro-input.js:6058
+#: assets/js/acfe-admin.js:1077 assets/js/acfe-input.js:3894
+#: assets/js/acfe.js:2508 pro/assets/js/acfe-pro-admin.js:54
+#: pro/assets/js/acfe-pro-input.js:6023
 msgid "Cancel"
 msgstr ""
 
-#: assets/js/acfe-input.js:2229
+#: assets/js/acfe-input.js:2247
 msgid "Select Image"
 msgstr ""
 
-#: assets/js/acfe-input.js:2235 includes/admin/tools/module-import.php:58
-#: pro/assets/js/acfe-pro-input.js:2892 pro/assets/js/acfe-pro-input.js:2907
+#: assets/js/acfe-input.js:2253 includes/admin/tools/module-import.php:58
+#: pro/assets/js/acfe-pro-input.js:2850 pro/assets/js/acfe-pro-input.js:2865
 #: pro/includes/admin/tools/settings-import.php:40
 msgid "Select File"
 msgstr ""
 
-#: assets/js/acfe-input.js:2294 pro/assets/js/acfe-pro-input.js:2939
+#: assets/js/acfe-input.js:2312 pro/assets/js/acfe-pro-input.js:2897
 msgid "Edit File"
 msgstr ""
 
-#: assets/js/acfe-input.js:2295 pro/assets/js/acfe-pro-input.js:2940
+#: assets/js/acfe-input.js:2313 pro/assets/js/acfe-pro-input.js:2898
 msgid "Update File"
 msgstr ""
 
-#: assets/js/acfe-input.js:2301 assets/js/acfe-input.js:2375
+#: assets/js/acfe-input.js:2319 assets/js/acfe-input.js:2393
 msgid "Edit Image"
 msgstr ""
 
-#: assets/js/acfe-input.js:2302 assets/js/acfe-input.js:2376
+#: assets/js/acfe-input.js:2320 assets/js/acfe-input.js:2394
 msgid "Update Image"
 msgstr ""
 
-#: assets/js/acfe-input.js:2334
+#: assets/js/acfe-input.js:2352
 msgid "Maximum selection reached"
 msgstr ""
 
-#: assets/js/acfe-input.js:2343
+#: assets/js/acfe-input.js:2361
 msgid "Add Image to Gallery"
 msgstr ""
 
-#: assets/js/acfe-input.js:3017 assets/js/acfe-input.js:5268
-#: assets/js/acfe.js:2437 includes/assets.php:131
+#: assets/js/acfe-input.js:3036 assets/js/acfe-input.js:5286
+#: assets/js/acfe.js:2511 includes/assets.php:133
 #: includes/field-groups/field-group-extra.php:150
 #: includes/fields-settings/data.php:94
-#: includes/fields/field-advanced-link.php:100
+#: includes/fields/field-advanced-link.php:113
 #: includes/fields/field-flexible-content-actions.php:97
 #: includes/fields/field-flexible-content-modal-edit.php:266
 #: includes/fields/field-flexible-content-modal-settings.php:171
 #: includes/fields/field-flexible-content-modal-settings.php:400
 #: includes/fields/field-flexible-content.php:733
 #: includes/fields/field-flexible-content.php:782
-#: pro/assets/js/acfe-pro-admin.js:643 pro/assets/js/acfe-pro-input.js:2454
-#: pro/includes/fields/field-payment.php:512
+#: pro/assets/js/acfe-pro-admin.js:648 pro/assets/js/acfe-pro-input.js:2412
+#: pro/includes/fields/field-payment.php:537
 #: pro/includes/modules/dev/module-dev-clean-meta.php:116
-#: pro/includes/modules/dev/module-dev-metabox.php:121
-#: pro/includes/modules/dev/module-dev-metabox.php:196
-#: pro/includes/modules/dev/module-dev-metabox.php:265
-#: pro/includes/modules/dev/module-dev-metabox.php:369
-#: pro/includes/modules/dev/module-dev-metabox.php:427
-#: pro/includes/modules/dev/module-dev-metabox.php:485
-#: pro/includes/modules/dev/module-dev-metabox.php:541
+#: pro/includes/modules/dev/module-dev-metabox.php:120
+#: pro/includes/modules/dev/module-dev-metabox.php:195
+#: pro/includes/modules/dev/module-dev-metabox.php:264
+#: pro/includes/modules/dev/module-dev-metabox.php:373
+#: pro/includes/modules/dev/module-dev-metabox.php:431
+#: pro/includes/modules/dev/module-dev-metabox.php:489
+#: pro/includes/modules/dev/module-dev-metabox.php:545
 msgid "Close"
 msgstr ""
 
-#: assets/js/acfe-input.js:3753 includes/fields/field-flexible-content.php:38
+#: assets/js/acfe-input.js:3770 includes/fields/field-flexible-content.php:38
 msgid "Layout copied to clipboard"
 msgstr ""
 
-#: assets/js/acfe-input.js:3754 includes/fields/field-flexible-content.php:44
+#: assets/js/acfe-input.js:3771 includes/fields/field-flexible-content.php:44
 msgid ""
 "You can now paste it anywhere using the \"Paste Layout\" secondary action."
 msgstr ""
 
-#: assets/js/acfe-input.js:3757 includes/fields/field-flexible-content.php:40
+#: assets/js/acfe-input.js:3774 includes/fields/field-flexible-content.php:40
 msgid "Layout ready to be copied"
 msgstr ""
 
-#: assets/js/acfe-input.js:3758 assets/js/acfe-input.js:3845
+#: assets/js/acfe-input.js:3775 assets/js/acfe-input.js:3862
 #: includes/fields/field-flexible-content.php:45
 msgid "Please copy the following data to your clipboard."
 msgstr ""
 
-#: assets/js/acfe-input.js:3758 assets/js/acfe-input.js:3845
+#: assets/js/acfe-input.js:3775 assets/js/acfe-input.js:3862
 #: includes/fields/field-flexible-content.php:46
 msgid ""
 "You can then paste it anywhere using the \"Paste Layout\" secondary action."
 msgstr ""
 
-#: assets/js/acfe-input.js:3840 includes/fields/field-flexible-content.php:39
+#: assets/js/acfe-input.js:3857 includes/fields/field-flexible-content.php:39
 msgid "Layouts copied to clipboard"
 msgstr ""
 
-#: assets/js/acfe-input.js:3841 includes/fields/field-flexible-content.php:47
+#: assets/js/acfe-input.js:3858 includes/fields/field-flexible-content.php:47
 msgid ""
 "You can now paste them anywhere using the \"Paste Layout\" secondary action."
 msgstr ""
 
-#: assets/js/acfe-input.js:3844 includes/fields/field-flexible-content.php:41
+#: assets/js/acfe-input.js:3861 includes/fields/field-flexible-content.php:41
 msgid "Layouts ready to be copied"
 msgstr ""
 
-#: assets/js/acfe-input.js:3858 includes/fields/field-flexible-content.php:42
+#: assets/js/acfe-input.js:3875 includes/fields/field-flexible-content.php:42
 msgid "Paste layouts data"
 msgstr ""
 
-#: assets/js/acfe-input.js:3869 includes/fields/field-flexible-content.php:43
+#: assets/js/acfe-input.js:3886 includes/fields/field-flexible-content.php:43
 msgid "Paste the layouts data from your clipboard to apply it to this page."
 msgstr ""
 
-#: assets/js/acfe-input.js:3877 includes/assets.php:130
+#: assets/js/acfe-input.js:3894 includes/assets.php:132
 #: includes/modules/dev/module-dev-delete-meta.php:96
 msgid "Apply"
 msgstr ""
 
-#: assets/js/acfe.js:2374
+#: assets/js/acfe.js:2448
 msgid "Content copied clipboard"
 msgstr ""
 
-#: assets/js/acfe.js:2378
+#: assets/js/acfe.js:2452
 msgid "Content ready to be copied"
 msgstr ""
 
-#: assets/js/acfe.js:2379
+#: assets/js/acfe.js:2453
 msgid "Please copy the following data to your clipboard:"
 msgstr ""
 
-#: assets/js/acfe.js:2434
+#: assets/js/acfe.js:2508
 msgid "Copy and close"
 msgstr ""
 
@@ -195,19 +217,19 @@ msgid ""
 "available."
 msgstr ""
 
-#: includes/acfe-field-functions.php:597 includes/module-legacy.php:534
-#: includes/modules/form/module-form-fields.php:977
+#: includes/acfe-field-functions.php:597
+#: includes/modules/form/module-form-fields.php:965
 msgid "no label"
 msgstr ""
 
 #: includes/acfe-field-group-functions.php:468
-#: includes/modules/block-type/module-block-type.php:207
-#: includes/modules/form/module-form-fields.php:1217
+#: includes/modules/block-type/module-block-type.php:208
+#: includes/modules/form/module-form-fields.php:1205
 #: includes/modules/form/module-form.php:61
-#: includes/modules/form/module-form.php:257
+#: includes/modules/form/module-form.php:258
 #: includes/modules/options-page/module-options-page.php:238
 #: pro/includes/fields/field-field-groups.php:17
-#: pro/includes/modules/template/module-template.php:59
+#: pro/includes/modules/template/module-template.php:60
 msgid "Field Groups"
 msgstr ""
 
@@ -216,7 +238,7 @@ msgid "edit"
 msgstr ""
 
 #: includes/acfe-field-group-functions.php:553
-#: includes/modules/form/module-form-fields.php:1584
+#: includes/modules/form/module-form-fields.php:1572
 #: pro/includes/fields/field-color-picker.php:74
 #: pro/includes/fields/field-color-picker.php:269
 #: pro/includes/fields/field-menu-locations.php:122
@@ -224,21 +246,21 @@ msgid "Label"
 msgstr ""
 
 #: includes/acfe-field-group-functions.php:554
-#: includes/modules/block-type/module-block-type.php:59
+#: includes/modules/block-type/module-block-type.php:60
 #: includes/modules/dev/module-dev.php:436
-#: includes/modules/form/module-form-action-term.php:755
-#: includes/modules/form/module-form-action-term.php:1139
-#: includes/modules/form/module-form-fields.php:1198
+#: includes/modules/form/module-form-action-term.php:788
+#: includes/modules/form/module-form-action-term.php:1172
+#: includes/modules/form/module-form-fields.php:1186
 #: includes/modules/form/module-form.php:60
-#: includes/modules/option/module-option-table.php:226
-#: includes/modules/option/module-option.php:352
+#: includes/modules/option/module-option-table.php:221
+#: includes/modules/option/module-option.php:365
 #: includes/modules/post-type/module-post-type.php:60
 #: includes/modules/taxonomy/module-taxonomy.php:60
-#: pro/includes/fields/field-address.php:40
+#: pro/includes/fields/field-address.php:42
 #: pro/includes/fields/field-menu-locations.php:121
 #: pro/includes/fields/field-post-field.php:53
 #: pro/includes/modules/dev/module-dev-edit-meta.php:95
-#: pro/includes/modules/template/module-template.php:57
+#: pro/includes/modules/template/module-template.php:58
 msgid "Name"
 msgstr ""
 
@@ -249,7 +271,7 @@ msgid "Key"
 msgstr ""
 
 #: includes/acfe-field-group-functions.php:556
-#: includes/fields/field-advanced-link.php:153
+#: includes/fields/field-advanced-link.php:166
 #: pro/includes/locations/location-menu-item-type.php:37
 #: pro/includes/modules/dev/module-dev-metabox.php:82
 msgid "Type"
@@ -281,11 +303,11 @@ msgstr ""
 msgid "in:"
 msgstr ""
 
-#: includes/acfe-form-functions.php:200
+#: includes/acfe-form-functions.php:743
 msgid "Input is invalid: Must be a json string or an array."
 msgstr ""
 
-#: includes/acfe-screen-functions.php:41
+#: includes/acfe-screen-functions.php:92
 msgid "Custom Fields"
 msgstr ""
 
@@ -297,20 +319,87 @@ msgstr ""
 msgid "Guest"
 msgstr ""
 
+#: includes/admin/admin-header.php:407 pro/includes/admin/settings-ui.php:333
+msgid "Save Changes"
+msgstr ""
+
 #: includes/admin/plugins.php:32
 msgid "Advanced Custom Fields"
 msgstr ""
 
-#: includes/admin/settings.php:583 includes/admin/settings.php:744
-#: includes/admin/settings.php:754 includes/fields-settings/settings.php:141
-#: includes/fields/field-flexible-content-compatibility.php:115
-#: includes/fields/field-flexible-content-modal-settings.php:442
-#: includes/fields/field-flexible-content-modal-settings.php:447
-#: includes/fields/field-flexible-content.php:96
-#: includes/modules/form/module-form-fields.php:1264
-#: pro/includes/admin/settings.php:316 pro/includes/admin/settings.php:376
-#: pro/includes/module-item.php:52
-msgid "Settings"
+#: includes/admin/settings-ui.php:40 includes/admin/settings-ui.php:135
+#: includes/admin/settings-ui.php:176 pro/includes/admin/settings-ui.php:313
+msgid "Tweaks"
+msgstr ""
+
+#: includes/admin/settings-ui.php:338
+msgid "Modules"
+msgstr ""
+
+#: includes/admin/settings-ui.php:339
+#: includes/field-groups/field-groups.php:104
+#: includes/field-groups/field-groups.php:114
+#: includes/field-groups/field-groups.php:167
+#: pro/includes/fields/field-fields.php:17
+msgid "Fields"
+msgstr ""
+
+#: includes/admin/settings-ui.php:361 includes/fields/field-file.php:143
+#: includes/fields/field-flexible-content-modal-settings.php:287
+#: includes/fields/field-image.php:113
+#: includes/modules/form/module-form-action-email.php:795
+#: includes/modules/form/module-form-action-post.php:1058
+#: includes/modules/form/module-form-action-post.php:1110
+#: includes/modules/form/module-form-action-post.php:1139
+#: includes/modules/form/module-form-action-post.php:1172
+#: includes/modules/form/module-form-action-post.php:1199
+#: includes/modules/form/module-form-action-post.php:1244
+#: includes/modules/form/module-form-action-post.php:1317
+#: includes/modules/form/module-form-action-post.php:1389
+#: includes/modules/form/module-form-action-post.php:1460
+#: includes/modules/form/module-form-action-post.php:1532
+#: includes/modules/form/module-form-action-post.php:1606
+#: includes/modules/form/module-form-action-post.php:1657
+#: includes/modules/form/module-form-action-post.php:1794
+#: includes/modules/form/module-form-action-term.php:750
+#: includes/modules/form/module-form-action-term.php:808
+#: includes/modules/form/module-form-action-term.php:836
+#: includes/modules/form/module-form-action-term.php:861
+#: includes/modules/form/module-form-action-term.php:914
+#: includes/modules/form/module-form-action-term.php:988
+#: includes/modules/form/module-form-action-term.php:1134
+#: includes/modules/form/module-form-action-user.php:1415
+#: includes/modules/form/module-form-action-user.php:1440
+#: includes/modules/form/module-form-action-user.php:1465
+#: includes/modules/form/module-form-action-user.php:1550
+#: includes/modules/form/module-form-action-user.php:1601
+#: includes/modules/form/module-form-action-user.php:1626
+#: includes/modules/form/module-form-action-user.php:1654
+#: includes/modules/form/module-form-action-user.php:1679
+#: includes/modules/form/module-form-action-user.php:1704
+#: includes/modules/form/module-form-action-user.php:1729
+#: includes/modules/form/module-form-action-user.php:1754
+#: includes/modules/form/module-form-action-user.php:1779
+#: includes/modules/form/module-form-action-user.php:1825
+#: includes/modules/form/module-form-action-user.php:1876
+#: includes/modules/form/module-form-action-user.php:2036
+#: includes/modules/form/module-form-fields.php:1339
+#: pro/includes/admin/settings-ui.php:376
+#: pro/includes/fields/field-color-picker.php:242
+#: pro/includes/fields/field-true-false.php:38
+msgid "Default"
+msgstr ""
+
+#: includes/admin/settings-ui.php:362
+msgid "Registered"
+msgstr ""
+
+#: includes/admin/settings-ui.php:469
+msgid "(empty)"
+msgstr ""
+
+#: includes/admin/settings-ui.php:479
+msgid "(Local code)"
 msgstr ""
 
 #: includes/admin/tools/field-groups-export.php:37
@@ -347,27 +436,27 @@ msgstr ""
 #: includes/admin/tools/field-groups-local.php:226
 #: includes/admin/tools/module-export.php:207
 #: pro/includes/admin/tools/rewrite-rules-export.php:116
-#: pro/includes/admin/tools/settings-export.php:147
+#: pro/includes/admin/tools/settings-export.php:151
 msgid "Copy to clipboard"
 msgstr ""
 
 #: includes/admin/tools/field-groups-local.php:254
 #: includes/admin/tools/module-export.php:262
 #: pro/includes/admin/tools/rewrite-rules-export.php:144
-#: pro/includes/admin/tools/settings-export.php:203
+#: pro/includes/admin/tools/settings-export.php:207
 msgid "Copied"
 msgstr ""
 
 #: includes/admin/tools/module-export.php:123
 #: includes/admin/tools/module-export.php:312
-#: pro/includes/admin/tools/settings-export.php:59
+#: pro/includes/admin/tools/settings-export.php:63
 msgid "Export File"
 msgstr ""
 
 #: includes/admin/tools/module-export.php:127
 #: includes/admin/tools/module-export.php:316
 #: pro/includes/admin/tools/rewrite-rules-export.php:58
-#: pro/includes/admin/tools/settings-export.php:60
+#: pro/includes/admin/tools/settings-export.php:64
 msgid "Generate PHP"
 msgstr ""
 
@@ -403,65 +492,70 @@ msgid "Import file empty"
 msgstr ""
 
 #: includes/admin/views/html-options-edit.php:4
-#: includes/modules/option/module-option.php:476
+#: includes/modules/option/module-option.php:489
 msgid "Edit Option"
 msgstr ""
 
 #: includes/admin/views/html-options-edit.php:6
-#: includes/modules/option/module-option.php:471
+#: includes/modules/option/module-option.php:484
 msgid "Add Option"
 msgstr ""
 
 #: includes/admin/views/html-options-list.php:3
 #: includes/modules/option/module-option-table.php:22
-#: includes/modules/option/module-option.php:60
+#: includes/modules/option/module-option.php:59
 msgid "Options"
 msgstr ""
 
 #: includes/admin/views/html-options-list.php:4
+#: includes/field-groups/field-group-category.php:64
+#: includes/modules/block-type/module-block-type.php:31
+#: includes/modules/form/module-form.php:31
 #: pro/includes/locations/location-post-screen.php:36
+#: pro/includes/modules/template/module-template.php:29
 msgid "Add New"
 msgstr ""
 
-#: includes/assets.php:132 includes/forms/form-post-type-list.php:217
+#: includes/assets.php:134 includes/forms/form-post-type-list.php:217
 #: includes/forms/form-taxonomy-list.php:219
-#: includes/modules/option/module-option.php:500
+#: includes/modules/option/module-option.php:513
 #: includes/modules/options-page/module-options-page.php:79
-#: pro/assets/js/acfe-pro-admin.js:54 pro/includes/admin/settings.php:358
+#: pro/assets/js/acfe-pro-admin.js:54
 #: pro/includes/forms/form-attachment-list.php:210
 #: pro/includes/forms/form-dashboard.php:185
 #: pro/includes/forms/form-user-list.php:207
-#: pro/includes/modules/dev/module-dev-metabox.php:688
+#: pro/includes/modules/dev/module-dev-metabox.php:692
 msgid "Update"
 msgstr ""
 
-#: includes/assets.php:133 pro/assets/js/acfe-pro-input.js:7304
+#: includes/assets.php:135 pro/assets/js/acfe-pro-input.js:7269
 msgid "Read more"
 msgstr ""
 
-#: includes/assets.php:134
+#: includes/assets.php:136
 msgid "Details"
 msgstr ""
 
-#: includes/assets.php:135 pro/assets/js/acfe-pro-admin.js:642
-#: pro/assets/js/acfe-pro-admin.js:643
+#: includes/assets.php:137 pro/assets/js/acfe-pro-admin.js:647
+#: pro/assets/js/acfe-pro-admin.js:648
 msgid "Debug"
 msgstr ""
 
-#: includes/assets.php:136 includes/field-groups/field-group-autosync.php:72
+#: includes/assets.php:138 includes/field-groups/field-group-autosync.php:72
 #: pro/assets/js/acfe-pro-admin.js:150
 msgid "Local file is different from the version in database."
 msgstr ""
 
-#: includes/assets.php:137 pro/assets/js/acfe-pro-admin.js:150
+#: includes/assets.php:139 pro/assets/js/acfe-pro-admin.js:150
 msgid "Do you want to replace the local file with the current settings?"
 msgstr ""
 
-#: includes/compatibility-acf-5.8.php:62
+#: includes/compatibility-acf-5.9.php:62
+#, php-format
 msgid ""
-"Support of ACF Pro 5.8 (2019) will be dropped on September 2026. Please "
-"upgrade to ACF Pro 5.9 or higher to maintain compatibility with future "
-"versions of ACF Extended."
+"Support of ACF Pro 5.9 (2020) will be dropped on March 2027. Please upgrade "
+"to ACF Pro 5.10 or higher to maintain compatibility with future versions of "
+"%s."
 msgstr ""
 
 #: includes/field-groups/field-group-advanced.php:48
@@ -524,10 +618,6 @@ msgstr ""
 msgid "Update category"
 msgstr ""
 
-#: includes/field-groups/field-group-category.php:64
-msgid "Add New category"
-msgstr ""
-
 #: includes/field-groups/field-group-category.php:65
 msgid "New category name"
 msgstr ""
@@ -569,8 +659,8 @@ msgstr ""
 
 #: includes/field-groups/field-group-extra.php:74
 #: includes/fields/field-hidden.php:66 includes/modules/dev/module-dev.php:437
-#: includes/modules/option/module-option-table.php:227
-#: includes/modules/option/module-option.php:411
+#: includes/modules/option/module-option-table.php:222
+#: includes/modules/option/module-option.php:424
 #: pro/includes/field-groups/field-group-ui.php:196
 #: pro/includes/fields/field-color-picker.php:266
 #: pro/includes/fields/field-image-selector.php:119
@@ -606,25 +696,25 @@ msgstr ""
 msgid "Data"
 msgstr ""
 
-#: includes/field-groups/field-group-hide-on-screen.php:55
+#: includes/field-groups/field-group-hide-on-screen.php:63
 #: pro/includes/fields/field-block-editor.php:19
 msgid "Block Editor"
 msgstr ""
 
 #: includes/field-groups/field-group-instruction-placement.php:39
-#: includes/modules/form/module-form-fields.php:1949
+#: includes/modules/form/module-form-fields.php:1937
 #: pro/includes/fields-settings/instructions.php:54
 msgid "Above fields"
 msgstr ""
 
 #: includes/field-groups/field-group-instruction-placement.php:40
-#: includes/modules/form/module-form-fields.php:1587
+#: includes/modules/form/module-form-fields.php:1575
 #: pro/includes/fields-settings/instructions.php:55
 msgid "Tooltip"
 msgstr ""
 
 #: includes/field-groups/field-group-permissions.php:37
-#: includes/fields-settings/permissions.php:50
+#: includes/fields-settings/permissions.php:51
 #: pro/includes/field-groups/field-group-ui.php:126
 #: pro/includes/field-groups/field-group-ui.php:136
 #: pro/includes/fields-settings/ai-fill.php:87
@@ -645,6 +735,11 @@ msgstr ""
 #: includes/field-groups/field-group.php:54
 #: includes/fields-settings/settings.php:104
 msgid "Advanced Settings"
+msgstr ""
+
+#: includes/field-groups/field-group.php:77 includes/module-post.php:170
+#: includes/module-posts.php:237 pro/includes/admin/settings-ui.php:321
+msgid "Export"
 msgstr ""
 
 #: includes/field-groups/field-groups-local.php:83
@@ -675,7 +770,7 @@ msgstr ""
 #: includes/field-groups/field-groups.php:112
 #: pro/includes/field-groups/field-group-hide-on-screen.php:39
 #: pro/includes/fields-settings/ai-fill.php:251
-#: pro/includes/fields/field-ai-chat.php:638
+#: pro/includes/fields/field-ai-chat.php:633
 #: pro/includes/fields/field-post-field.php:60
 #: pro/includes/modules/script/module-script-table.php:257
 msgid "Title"
@@ -683,18 +778,11 @@ msgstr ""
 
 #: includes/field-groups/field-groups.php:103
 #: includes/field-groups/field-groups.php:113
-#: includes/modules/form/module-form-action-post.php:1709
-#: includes/modules/form/module-form-action-term.php:1055
-#: includes/modules/form/module-form-action-user.php:1946
+#: includes/modules/form/module-form-action-post.php:1748
+#: includes/modules/form/module-form-action-term.php:1088
+#: includes/modules/form/module-form-action-user.php:1990
 #: pro/includes/modules/form/module-form-action-option.php:404
 msgid "Source"
-msgstr ""
-
-#: includes/field-groups/field-groups.php:104
-#: includes/field-groups/field-groups.php:114
-#: includes/field-groups/field-groups.php:167
-#: pro/includes/fields/field-fields.php:17
-msgid "Fields"
 msgstr ""
 
 #: includes/field-groups/field-groups.php:105
@@ -707,10 +795,10 @@ msgstr ""
 #: includes/field-groups/field-groups.php:121
 #: includes/field-groups/field-groups.php:147
 #: includes/field-groups/field-groups.php:171
-#: includes/modules/form/module-form-action-post.php:1673
-#: includes/modules/form/module-form-action-term.php:1018
-#: includes/modules/form/module-form-action-user.php:1899
-#: pro/includes/module-posts.php:497
+#: includes/modules/form/module-form-action-post.php:1712
+#: includes/modules/form/module-form-action-term.php:1051
+#: includes/modules/form/module-form-action-user.php:1943
+#: pro/includes/module-posts.php:500
 #: pro/includes/modules/form/module-form-action-option.php:369
 msgid "Load"
 msgstr ""
@@ -724,13 +812,13 @@ msgid "Json Sync"
 msgstr ""
 
 #: includes/field-groups/field-groups.php:151
-#: includes/field-groups/field-groups.php:175 pro/includes/module-posts.php:501
+#: includes/field-groups/field-groups.php:175 pro/includes/module-posts.php:504
 msgid "PHP"
 msgstr ""
 
 #: includes/field-groups/field-groups.php:155
 #: includes/field-groups/field-groups.php:179
-#: includes/fields/field-code-editor.php:77 pro/includes/module-posts.php:505
+#: includes/fields/field-code-editor.php:77 pro/includes/module-posts.php:508
 msgid "Json"
 msgstr ""
 
@@ -785,8 +873,8 @@ msgid "Review"
 msgstr ""
 
 #: includes/field-groups/field-groups.php:716
-#: includes/field-groups/field-groups.php:724 includes/module-legacy.php:371
-#: includes/module-posts.php:175 pro/includes/module-posts.php:449
+#: includes/field-groups/field-groups.php:724 includes/module-posts.php:175
+#: pro/includes/module-posts.php:449
 msgctxt "post status"
 msgid "Disabled"
 msgstr ""
@@ -796,11 +884,15 @@ msgstr ""
 msgid "Display Title"
 msgstr ""
 
-#: includes/fields-settings/bidirectional.php:45
+#: includes/field-groups/field-types.php:48
+msgid "Advanced"
+msgstr ""
+
+#: includes/fields-settings/bidirectional.php:44
 msgid "Bidirectional"
 msgstr ""
 
-#: includes/fields-settings/bidirectional.php:48
+#: includes/fields-settings/bidirectional.php:47
 msgid "ACF Extended: Set the field as bidirectional"
 msgstr ""
 
@@ -820,7 +912,7 @@ msgstr ""
 msgid "Field Data"
 msgstr ""
 
-#: includes/fields-settings/permissions.php:53
+#: includes/fields-settings/permissions.php:54
 msgid "Restrict user roles that are allowed to view and edit this field"
 msgstr ""
 
@@ -832,27 +924,37 @@ msgstr ""
 msgid "Add settings"
 msgstr ""
 
+#: includes/fields-settings/settings.php:141
+#: includes/fields/field-flexible-content-compatibility.php:115
+#: includes/fields/field-flexible-content-modal-settings.php:442
+#: includes/fields/field-flexible-content-modal-settings.php:447
+#: includes/fields/field-flexible-content.php:96
+#: includes/modules/form/module-form-fields.php:1252
+#: pro/includes/module-item.php:52
+msgid "Settings"
+msgstr ""
+
 #: includes/fields-settings/settings.php:146
 msgid "+"
 msgstr ""
 
-#: includes/fields-settings/validation.php:161
+#: includes/fields-settings/validation.php:190
 msgid "Advanced Validation"
 msgstr ""
 
-#: includes/fields-settings/validation.php:164
+#: includes/fields-settings/validation.php:193
 msgid "Validate value against rules"
 msgstr ""
 
-#: includes/fields-settings/validation.php:166
+#: includes/fields-settings/validation.php:195
 msgid "Add validation"
 msgstr ""
 
-#: includes/fields-settings/validation.php:198
+#: includes/fields-settings/validation.php:227
 msgid "Rules"
 msgstr ""
 
-#: includes/fields-settings/validation.php:203
+#: includes/fields-settings/validation.php:232
 msgid "+ AND"
 msgstr ""
 
@@ -860,172 +962,182 @@ msgstr ""
 msgid "Advanced Link"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:39
+#: includes/fields/field-advanced-link.php:40
 msgid "Filter by Post Type"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:47
+#: includes/fields/field-advanced-link.php:48
 #: includes/fields/field-post-types.php:61
 msgid "All post types"
 msgstr ""
 
 #: includes/fields/field-advanced-link.php:52
-msgid "Filter by Taxonomy"
+msgid "Filter by Post Status"
 msgstr ""
 
 #: includes/fields/field-advanced-link.php:60
+msgid "Any post status"
+msgstr ""
+
+#: includes/fields/field-advanced-link.php:65
+msgid "Filter by Taxonomy"
+msgstr ""
+
+#: includes/fields/field-advanced-link.php:73
 #: includes/fields/field-taxonomies.php:61
-#: includes/fields/field-taxonomy-terms.php:388
+#: includes/fields/field-taxonomy-terms.php:415
 msgid "All taxonomies"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:118
+#: includes/fields/field-advanced-link.php:131
 msgid "Select Link"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:123
+#: includes/fields/field-advanced-link.php:136
 msgid "Opens in a new window/tab"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:124
-#: includes/fields/field-clone.php:164 includes/fields/field-clone.php:228
+#: includes/fields/field-advanced-link.php:137
+#: includes/fields/field-clone.php:166 includes/fields/field-clone.php:230
 #: includes/fields/field-flexible-content-compatibility.php:147
 #: includes/fields/field-group.php:97 includes/fields/field-group.php:156
 #: includes/forms/form-post-type-archive.php:236
-#: includes/modules/option/module-option-table.php:208
-#: includes/modules/option/module-option.php:475
+#: includes/modules/option/module-option-table.php:203
+#: includes/modules/option/module-option.php:488
 #: includes/modules/ui/module-ui-settings.php:75
 #: includes/modules/ui/module-ui-term.php:107
 #: includes/modules/ui/module-ui-user.php:181
+#: pro/includes/admin/settings-ui.php:376
+#: pro/includes/admin/settings-ui.php:414
 #: pro/includes/fields/field-file.php:540
 #: pro/includes/locations/location-post-screen.php:37
 #: pro/includes/modules/dev/module-dev-edit-meta.php:56
 msgid "Edit"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:125
+#: includes/fields/field-advanced-link.php:138
 #: pro/includes/fields/field-file.php:542
 msgid "Remove"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:158
-#: includes/fields/field-advanced-link.php:168
+#: includes/fields/field-advanced-link.php:171
+#: includes/fields/field-advanced-link.php:181
 msgid "URL"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:159
-#: includes/fields/field-advanced-link.php:188
+#: includes/fields/field-advanced-link.php:172
+#: includes/fields/field-advanced-link.php:201
 #: includes/locations/location-post-type-list.php:35
 #: includes/modules/form/module-form-action-post.php:18
-#: includes/modules/form/module-form-action-post.php:945
+#: includes/modules/form/module-form-action-post.php:984
 msgid "Post"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:160
-#: includes/fields/field-advanced-link.php:214
+#: includes/fields/field-advanced-link.php:173
+#: includes/fields/field-advanced-link.php:227
 #: includes/modules/form/module-form-action-term.php:18
-#: includes/modules/form/module-form-action-term.php:642
+#: includes/modules/form/module-form-action-term.php:675
 msgid "Term"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:238
+#: includes/fields/field-advanced-link.php:251
 msgid "Link text"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:248
-#: includes/modules/form/module-form-action-post.php:973
-#: includes/modules/form/module-form-action-term.php:671
-#: includes/modules/form/module-form-action-user.php:1460
+#: includes/fields/field-advanced-link.php:261
+#: includes/modules/form/module-form-action-post.php:1012
+#: includes/modules/form/module-form-action-term.php:704
+#: includes/modules/form/module-form-action-user.php:1504
 #: pro/includes/modules/form/module-form-action-option.php:316
 msgid "Target"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:250
+#: includes/fields/field-advanced-link.php:263
 msgid "Open in a new window"
 msgstr ""
 
-#: includes/fields/field-advanced-link.php:742
+#: includes/fields/field-advanced-link.php:776
 msgid "Archives"
 msgstr ""
 
-#: includes/fields/field-button.php:17 includes/fields/field-button.php:97
+#: includes/fields/field-button.php:17 includes/fields/field-button.php:106
 #: pro/includes/fields-settings/ai-fill.php:213
-#: pro/includes/fields/field-ai-chat.php:600
+#: pro/includes/fields/field-ai-chat.php:595
 msgid "Button"
 msgstr ""
 
 #: includes/fields/field-button.php:20 includes/modules/form/module-form.php:91
-#: includes/modules/option/module-option.php:470
-#: pro/includes/modules/dev/module-dev-metabox.php:634
+#: includes/modules/option/module-option.php:483
+#: pro/includes/modules/dev/module-dev-metabox.php:638
 msgid "Submit"
 msgstr ""
 
-#: includes/fields/field-button.php:83
-#: pro/includes/fields/field-payment.php:161
+#: includes/fields/field-button.php:92
+#: pro/includes/fields/field-payment.php:186
 msgid "Button value"
 msgstr ""
 
-#: includes/fields/field-button.php:84
-#: pro/includes/fields/field-payment.php:162
+#: includes/fields/field-button.php:93
+#: pro/includes/fields/field-payment.php:187
 msgid "Set a default button value"
 msgstr ""
 
-#: includes/fields/field-button.php:91
+#: includes/fields/field-button.php:100
 msgid "Button type"
 msgstr ""
 
-#: includes/fields/field-button.php:92
+#: includes/fields/field-button.php:101
 msgid "Choose the button type"
 msgstr ""
 
-#: includes/fields/field-button.php:98
+#: includes/fields/field-button.php:107
 msgid "Input"
 msgstr ""
 
-#: includes/fields/field-button.php:104
-#: pro/includes/fields/field-payment.php:176
+#: includes/fields/field-button.php:113
+#: pro/includes/fields/field-payment.php:201
 msgid "Button attributes"
 msgstr ""
 
-#: includes/fields/field-button.php:108
-#: pro/includes/fields/field-payment.php:180
+#: includes/fields/field-button.php:117
+#: pro/includes/fields/field-payment.php:205
 msgid "class"
 msgstr ""
 
-#: includes/fields/field-button.php:117
-#: pro/includes/fields/field-payment.php:196
+#: includes/fields/field-button.php:126
+#: pro/includes/fields/field-payment.php:221
 msgid "id"
 msgstr ""
 
-#: includes/fields/field-button.php:123
-#: pro/includes/fields/field-payment.php:209
+#: includes/fields/field-button.php:132
+#: pro/includes/fields/field-payment.php:234
 msgid "Before HTML"
 msgstr ""
 
-#: includes/fields/field-button.php:124
-#: pro/includes/fields/field-payment.php:210
+#: includes/fields/field-button.php:133
+#: pro/includes/fields/field-payment.php:235
 msgid "Custom HTML before the button"
 msgstr ""
 
-#: includes/fields/field-button.php:132
-#: pro/includes/fields/field-payment.php:225
+#: includes/fields/field-button.php:141
+#: pro/includes/fields/field-payment.php:250
 msgid "After HTML"
 msgstr ""
 
-#: includes/fields/field-button.php:133
-#: pro/includes/fields/field-payment.php:226
+#: includes/fields/field-button.php:142
+#: pro/includes/fields/field-payment.php:251
 msgid "Custom HTML after the button"
 msgstr ""
 
-#: includes/fields/field-button.php:141
+#: includes/fields/field-button.php:150
 msgid "Ajax Request"
 msgstr ""
 
-#: includes/fields/field-button.php:142
+#: includes/fields/field-button.php:151
 msgid "Trigger ajax event on click"
 msgstr ""
 
-#: includes/fields/field-button.php:142
+#: includes/fields/field-button.php:151
 #: includes/fields/field-flexible-content-actions.php:73
 #: includes/fields/field-flexible-content-async.php:55
 #: includes/fields/field-flexible-content-controls.php:74
@@ -1047,43 +1159,43 @@ msgstr ""
 msgid "See documentation"
 msgstr ""
 
-#: includes/fields/field-clone.php:86 includes/fields/field-group.php:36
+#: includes/fields/field-clone.php:88 includes/fields/field-group.php:36
 msgid "Seamless Style"
 msgstr ""
 
-#: includes/fields/field-clone.php:89 includes/fields/field-group.php:38
+#: includes/fields/field-clone.php:91 includes/fields/field-group.php:38
 msgid "Enable better CSS integration: remove borders and padding"
 msgstr ""
 
-#: includes/fields/field-clone.php:112 includes/fields/field-group.php:55
+#: includes/fields/field-clone.php:114 includes/fields/field-group.php:55
 msgid "Edition modal"
 msgstr ""
 
-#: includes/fields/field-clone.php:115 includes/fields/field-group.php:57
+#: includes/fields/field-clone.php:117 includes/fields/field-group.php:57
 msgid "Edit fields in a modal"
 msgstr ""
 
-#: includes/fields/field-clone.php:138 includes/fields/field-group.php:74
+#: includes/fields/field-clone.php:140 includes/fields/field-group.php:74
 msgid "Edition modal: Close button"
 msgstr ""
 
-#: includes/fields/field-clone.php:141 includes/fields/field-group.php:76
+#: includes/fields/field-clone.php:143 includes/fields/field-group.php:76
 msgid "Display close button"
 msgstr ""
 
-#: includes/fields/field-clone.php:159 includes/fields/field-group.php:93
+#: includes/fields/field-clone.php:161 includes/fields/field-group.php:93
 msgid "Edition modal: Text button"
 msgstr ""
 
-#: includes/fields/field-clone.php:162 includes/fields/field-group.php:95
+#: includes/fields/field-clone.php:164 includes/fields/field-group.php:95
 msgid "Text displayed in the edition modal button"
 msgstr ""
 
-#: includes/fields/field-clone.php:178 includes/fields/field-group.php:110
+#: includes/fields/field-clone.php:180 includes/fields/field-group.php:110
 msgid "Edition modal: Size"
 msgstr ""
 
-#: includes/fields/field-clone.php:181 includes/fields/field-group.php:112
+#: includes/fields/field-clone.php:183 includes/fields/field-group.php:112
 msgid "Choose the modal size"
 msgstr ""
 
@@ -1095,7 +1207,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:80
 #: includes/fields/field-post-types.php:80 includes/fields/field-slug.php:39
 #: includes/fields/field-taxonomies.php:80
-#: includes/fields/field-taxonomy-terms.php:521
+#: includes/fields/field-taxonomy-terms.php:572
 #: includes/fields/field-user-roles.php:79
 #: pro/includes/fields/field-block-types.php:107
 #: pro/includes/fields/field-countries.php:152
@@ -1124,9 +1236,9 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:186
 #: includes/fields/field-post-types.php:186 includes/fields/field-select.php:53
 #: includes/fields/field-taxonomies.php:186
-#: includes/fields/field-taxonomy-terms.php:586
+#: includes/fields/field-taxonomy-terms.php:637
 #: includes/fields/field-user-roles.php:172
-#: pro/includes/fields/field-address.php:86
+#: pro/includes/fields/field-address.php:88
 #: pro/includes/fields/field-block-types.php:212
 #: pro/includes/fields/field-countries.php:331
 #: pro/includes/fields/field-currencies.php:320
@@ -1154,9 +1266,9 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:187
 #: includes/fields/field-post-types.php:187 includes/fields/field-select.php:54
 #: includes/fields/field-slug.php:48 includes/fields/field-taxonomies.php:187
-#: includes/fields/field-taxonomy-terms.php:587
+#: includes/fields/field-taxonomy-terms.php:638
 #: includes/fields/field-user-roles.php:173
-#: pro/includes/fields/field-address.php:87
+#: pro/includes/fields/field-address.php:89
 #: pro/includes/fields/field-block-types.php:213
 #: pro/includes/fields/field-countries.php:332
 #: pro/includes/fields/field-currencies.php:321
@@ -1238,7 +1350,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:88
 #: includes/fields/field-post-types.php:88
 #: includes/fields/field-taxonomies.php:88
-#: includes/fields/field-taxonomy-terms.php:529
+#: includes/fields/field-taxonomy-terms.php:580
 #: pro/includes/fields/field-block-types.php:115
 #: pro/includes/fields/field-color-picker.php:260
 #: pro/includes/fields/field-countries.php:160
@@ -1286,73 +1398,28 @@ msgstr ""
 msgid "Dynamic Render"
 msgstr ""
 
-#: includes/fields/field-file.php:66 pro/includes/fields/field-file.php:533
+#: includes/fields/field-file.php:73 pro/includes/fields/field-file.php:533
 msgid "File size"
 msgstr ""
 
-#: includes/fields/field-file.php:67
+#: includes/fields/field-file.php:74
 msgid "Min size"
 msgstr ""
 
-#: includes/fields/field-file.php:74
+#: includes/fields/field-file.php:81
 msgid "Max size"
 msgstr ""
 
-#: includes/fields/field-file.php:130 includes/fields/field-image.php:100
+#: includes/fields/field-file.php:137 includes/fields/field-image.php:107
 msgid "Uploader Type"
 msgstr ""
 
-#: includes/fields/field-file.php:133 includes/fields/field-image.php:103
+#: includes/fields/field-file.php:140 includes/fields/field-image.php:110
 msgid "Choose the uploader type"
 msgstr ""
 
-#: includes/fields/field-file.php:136
-#: includes/fields/field-flexible-content-modal-settings.php:287
-#: includes/fields/field-image.php:106
-#: includes/modules/form/module-form-action-email.php:783
-#: includes/modules/form/module-form-action-post.php:1019
-#: includes/modules/form/module-form-action-post.php:1071
-#: includes/modules/form/module-form-action-post.php:1100
-#: includes/modules/form/module-form-action-post.php:1133
-#: includes/modules/form/module-form-action-post.php:1160
-#: includes/modules/form/module-form-action-post.php:1205
-#: includes/modules/form/module-form-action-post.php:1278
-#: includes/modules/form/module-form-action-post.php:1350
-#: includes/modules/form/module-form-action-post.php:1421
-#: includes/modules/form/module-form-action-post.php:1493
-#: includes/modules/form/module-form-action-post.php:1567
-#: includes/modules/form/module-form-action-post.php:1618
-#: includes/modules/form/module-form-action-post.php:1755
-#: includes/modules/form/module-form-action-term.php:717
-#: includes/modules/form/module-form-action-term.php:775
-#: includes/modules/form/module-form-action-term.php:803
-#: includes/modules/form/module-form-action-term.php:828
-#: includes/modules/form/module-form-action-term.php:881
-#: includes/modules/form/module-form-action-term.php:955
-#: includes/modules/form/module-form-action-term.php:1101
-#: includes/modules/form/module-form-action-user.php:1371
-#: includes/modules/form/module-form-action-user.php:1396
-#: includes/modules/form/module-form-action-user.php:1421
-#: includes/modules/form/module-form-action-user.php:1506
-#: includes/modules/form/module-form-action-user.php:1557
-#: includes/modules/form/module-form-action-user.php:1582
-#: includes/modules/form/module-form-action-user.php:1610
-#: includes/modules/form/module-form-action-user.php:1635
-#: includes/modules/form/module-form-action-user.php:1660
-#: includes/modules/form/module-form-action-user.php:1685
-#: includes/modules/form/module-form-action-user.php:1710
-#: includes/modules/form/module-form-action-user.php:1735
-#: includes/modules/form/module-form-action-user.php:1781
-#: includes/modules/form/module-form-action-user.php:1832
-#: includes/modules/form/module-form-action-user.php:1992
-#: includes/modules/form/module-form-fields.php:1351
-#: pro/includes/fields/field-color-picker.php:242
-#: pro/includes/fields/field-true-false.php:38
-msgid "Default"
-msgstr ""
-
-#: includes/fields/field-file.php:138 includes/fields/field-image.php:108
-#: includes/modules/form/module-form-fields.php:1353
+#: includes/fields/field-file.php:145 includes/fields/field-image.php:115
+#: includes/modules/form/module-form-fields.php:1341
 msgid "Browser"
 msgstr ""
 
@@ -1361,7 +1428,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:300
 #: includes/fields/field-post-types.php:300
 #: includes/fields/field-taxonomies.php:300
-#: includes/fields/field-taxonomy-terms.php:722
+#: includes/fields/field-taxonomy-terms.php:773
 #: includes/fields/field-user-roles.php:286
 #: pro/includes/fields/field-block-types.php:326
 #: pro/includes/fields/field-countries.php:445
@@ -1560,7 +1627,7 @@ msgstr ""
 #: includes/fields/field-flexible-content-modal-settings.php:110
 #: includes/fields/field-flexible-content-modal-settings.php:277
 #: pro/includes/fields-settings/ai-fill.php:232
-#: pro/includes/fields/field-ai-chat.php:619
+#: pro/includes/fields/field-ai-chat.php:614
 #: pro/includes/fields/field-true-false.php:40
 msgid "Small"
 msgstr ""
@@ -1571,8 +1638,8 @@ msgstr ""
 #: includes/fields/field-flexible-content-modal-settings.php:111
 #: includes/fields/field-flexible-content-modal-settings.php:278
 #: pro/includes/fields-settings/ai-fill.php:233
-#: pro/includes/fields/field-ai-chat.php:620
-#: pro/includes/fields/field-block-editor.php:654
+#: pro/includes/fields/field-ai-chat.php:615
+#: pro/includes/fields/field-block-editor.php:661
 msgid "Medium"
 msgstr ""
 
@@ -1582,8 +1649,8 @@ msgstr ""
 #: includes/fields/field-flexible-content-modal-settings.php:112
 #: includes/fields/field-flexible-content-modal-settings.php:279
 #: pro/includes/fields-settings/ai-fill.php:234
-#: pro/includes/fields/field-ai-chat.php:621
-#: pro/includes/fields/field-block-editor.php:654
+#: pro/includes/fields/field-ai-chat.php:616
+#: pro/includes/fields/field-block-editor.php:661
 msgid "Large"
 msgstr ""
 
@@ -1593,7 +1660,7 @@ msgstr ""
 #: includes/fields/field-flexible-content-modal-settings.php:113
 #: includes/fields/field-flexible-content-modal-settings.php:280
 #: pro/includes/fields-settings/ai-fill.php:235
-#: pro/includes/fields/field-ai-chat.php:622
+#: pro/includes/fields/field-ai-chat.php:617
 msgid "Extra Large"
 msgstr ""
 
@@ -1603,7 +1670,7 @@ msgstr ""
 #: includes/fields/field-flexible-content-modal-settings.php:114
 #: includes/fields/field-flexible-content-modal-settings.php:281
 #: pro/includes/fields-settings/ai-fill.php:236
-#: pro/includes/fields/field-ai-chat.php:623
+#: pro/includes/fields/field-ai-chat.php:618
 msgid "Full"
 msgstr ""
 
@@ -1628,7 +1695,7 @@ msgstr ""
 #: includes/fields/field-flexible-content-modal-select.php:150
 #: includes/fields/field-recaptcha.php:82
 #: pro/includes/fields-settings/ai-fill.php:243
-#: pro/includes/fields/field-ai-chat.php:630
+#: pro/includes/fields/field-ai-chat.php:625
 #: pro/includes/fields/field-image-sizes.php:180
 msgid "Size"
 msgstr ""
@@ -1649,7 +1716,7 @@ msgid "Disabled"
 msgstr ""
 
 #: includes/fields/field-flexible-content-modal-select.php:269
-#: includes/modules/block-type/module-block-type.php:60
+#: includes/modules/block-type/module-block-type.php:61
 msgid "Category"
 msgstr ""
 
@@ -1717,11 +1784,11 @@ msgid "Display a placeholder with an icon"
 msgstr ""
 
 #: includes/fields/field-flexible-content-preview.php:182
-#: includes/modules/form/module-form-fields.php:1705
+#: includes/modules/form/module-form-fields.php:1693
 msgid "Render"
 msgstr ""
 
-#: includes/fields/field-flexible-content-preview.php:328
+#: includes/fields/field-flexible-content-preview.php:334
 msgid "Edit layout"
 msgstr ""
 
@@ -1758,7 +1825,7 @@ msgid "Set a thumbnail for each layouts"
 msgstr ""
 
 #: includes/fields/field-flexible-content-thumbnail.php:110
-#: pro/includes/fields/field-block-editor.php:654
+#: pro/includes/fields/field-block-editor.php:661
 msgid "Thumbnail"
 msgstr ""
 
@@ -1791,8 +1858,8 @@ msgstr ""
 #: includes/fields/field-forms.php:17 includes/modules/form/module-form.php:22
 #: includes/modules/form/module-form.php:27
 #: includes/modules/form/module-form.php:29
-#: includes/modules/form/module-form.php:300
-#: pro/includes/modules/template/module-template-features.php:49
+#: includes/modules/form/module-form.php:301
+#: pro/includes/modules/template/module-template-features.php:54
 msgid "Forms"
 msgstr ""
 
@@ -1808,7 +1875,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:66
 #: includes/fields/field-post-types.php:66
 #: includes/fields/field-taxonomies.php:66
-#: includes/fields/field-taxonomy-terms.php:507
+#: includes/fields/field-taxonomy-terms.php:558
 #: includes/fields/field-user-roles.php:65
 #: pro/includes/fields/field-block-types.php:93
 #: pro/includes/fields/field-countries.php:139
@@ -1830,7 +1897,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:67
 #: includes/fields/field-post-types.php:67
 #: includes/fields/field-taxonomies.php:67
-#: includes/fields/field-taxonomy-terms.php:508
+#: includes/fields/field-taxonomy-terms.php:559
 #: includes/fields/field-user-roles.php:66
 #: pro/includes/fields/field-block-types.php:94
 #: pro/includes/fields/field-countries.php:140
@@ -1852,7 +1919,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:72
 #: includes/fields/field-post-types.php:72
 #: includes/fields/field-taxonomies.php:72
-#: includes/fields/field-taxonomy-terms.php:513
+#: includes/fields/field-taxonomy-terms.php:564
 #: includes/fields/field-user-roles.php:71
 #: pro/includes/fields/field-block-types.php:99
 #: pro/includes/fields/field-countries.php:144
@@ -1875,7 +1942,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:73
 #: includes/fields/field-post-types.php:73
 #: includes/fields/field-taxonomies.php:73
-#: includes/fields/field-taxonomy-terms.php:514
+#: includes/fields/field-taxonomy-terms.php:565
 #: includes/fields/field-user-roles.php:72
 #: pro/includes/fields/field-block-types.php:100
 #: pro/includes/fields/field-countries.php:145
@@ -1897,7 +1964,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:74
 #: includes/fields/field-post-types.php:74
 #: includes/fields/field-taxonomies.php:74
-#: includes/fields/field-taxonomy-terms.php:515
+#: includes/fields/field-taxonomy-terms.php:566
 #: includes/fields/field-user-roles.php:73
 #: pro/includes/fields/field-block-types.php:101
 #: pro/includes/fields/field-countries.php:146
@@ -1920,7 +1987,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:81
 #: includes/fields/field-post-types.php:81
 #: includes/fields/field-taxonomies.php:81
-#: includes/fields/field-taxonomy-terms.php:522
+#: includes/fields/field-taxonomy-terms.php:573
 #: includes/fields/field-user-roles.php:80
 #: pro/includes/fields/field-block-types.php:108
 #: pro/includes/fields/field-countries.php:153
@@ -1952,7 +2019,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:101
 #: includes/fields/field-post-types.php:101
 #: includes/fields/field-taxonomies.php:101
-#: includes/fields/field-taxonomy-terms.php:561
+#: includes/fields/field-taxonomy-terms.php:612
 #: includes/fields/field-user-roles.php:87
 #: pro/includes/fields/field-block-types.php:128
 #: pro/includes/fields/field-countries.php:265
@@ -1976,7 +2043,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:190
 #: includes/fields/field-post-types.php:190 includes/fields/field-select.php:57
 #: includes/fields/field-taxonomies.php:190
-#: includes/fields/field-taxonomy-terms.php:590
+#: includes/fields/field-taxonomy-terms.php:641
 #: includes/fields/field-user-roles.php:176
 #: pro/includes/fields/field-block-types.php:216
 #: pro/includes/fields/field-countries.php:335
@@ -2001,7 +2068,7 @@ msgstr ""
 #: includes/fields/field-post-types.php:253
 #: includes/fields/field-select.php:105
 #: includes/fields/field-taxonomies.php:253
-#: includes/fields/field-taxonomy-terms.php:653
+#: includes/fields/field-taxonomy-terms.php:704
 #: includes/fields/field-user-roles.php:239
 #: pro/includes/fields/field-block-types.php:279
 #: pro/includes/fields/field-countries.php:398
@@ -2025,7 +2092,7 @@ msgstr ""
 #: includes/fields/field-post-types.php:254
 #: includes/fields/field-select.php:106
 #: includes/fields/field-taxonomies.php:254
-#: includes/fields/field-taxonomy-terms.php:654
+#: includes/fields/field-taxonomy-terms.php:705
 #: includes/fields/field-user-roles.php:240
 #: pro/includes/fields/field-block-types.php:280
 #: pro/includes/fields/field-countries.php:399
@@ -2048,7 +2115,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:126
 #: includes/fields/field-post-types.php:126
 #: includes/fields/field-taxonomies.php:126
-#: includes/fields/field-taxonomy-terms.php:681
+#: includes/fields/field-taxonomy-terms.php:732
 #: includes/fields/field-user-roles.php:112
 #: pro/includes/fields/field-block-types.php:153
 #: pro/includes/fields/field-countries.php:290
@@ -2072,7 +2139,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:144
 #: includes/fields/field-post-types.php:144
 #: includes/fields/field-taxonomies.php:144
-#: includes/fields/field-taxonomy-terms.php:543
+#: includes/fields/field-taxonomy-terms.php:594
 #: includes/fields/field-user-roles.php:130
 #: pro/includes/fields/field-block-types.php:171
 #: pro/includes/fields/field-countries.php:201
@@ -2096,7 +2163,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:163
 #: includes/fields/field-post-types.php:163
 #: includes/fields/field-taxonomies.php:163
-#: includes/fields/field-taxonomy-terms.php:699
+#: includes/fields/field-taxonomy-terms.php:750
 #: includes/fields/field-user-roles.php:149
 #: pro/includes/fields/field-block-types.php:189
 #: pro/includes/fields/field-countries.php:308
@@ -2168,7 +2235,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:306
 #: includes/fields/field-post-types.php:306
 #: includes/fields/field-taxonomies.php:306
-#: includes/fields/field-taxonomy-terms.php:728
+#: includes/fields/field-taxonomy-terms.php:779
 #: includes/fields/field-user-roles.php:292
 #: pro/includes/fields/field-block-types.php:332
 #: pro/includes/fields/field-countries.php:451
@@ -2193,7 +2260,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:307
 #: includes/fields/field-post-types.php:307
 #: includes/fields/field-taxonomies.php:307
-#: includes/fields/field-taxonomy-terms.php:729
+#: includes/fields/field-taxonomy-terms.php:780
 #: includes/fields/field-user-roles.php:293
 #: pro/includes/fields/field-block-types.php:333
 #: pro/includes/fields/field-countries.php:452
@@ -2218,7 +2285,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:329
 #: includes/fields/field-post-types.php:329
 #: includes/fields/field-taxonomies.php:329
-#: includes/fields/field-taxonomy-terms.php:751
+#: includes/fields/field-taxonomy-terms.php:802
 #: includes/fields/field-user-roles.php:315
 #: pro/includes/fields/field-block-types.php:355
 #: pro/includes/fields/field-countries.php:474
@@ -2241,7 +2308,7 @@ msgstr ""
 #: includes/fields/field-post-statuses.php:330
 #: includes/fields/field-post-types.php:330
 #: includes/fields/field-taxonomies.php:330
-#: includes/fields/field-taxonomy-terms.php:752
+#: includes/fields/field-taxonomy-terms.php:803
 #: includes/fields/field-user-roles.php:316
 #: pro/includes/fields/field-block-types.php:356
 #: pro/includes/fields/field-countries.php:475
@@ -2311,7 +2378,7 @@ msgid "Save 'custom' values to the field's choices"
 msgstr ""
 
 #: includes/fields/field-hidden.php:17
-#: includes/modules/form/module-form-fields.php:1562
+#: includes/modules/form/module-form-fields.php:1550
 msgid "Hidden"
 msgstr ""
 
@@ -2319,11 +2386,11 @@ msgstr ""
 msgid "Default value in the hidden input"
 msgstr ""
 
-#: includes/fields/field-image.php:129
+#: includes/fields/field-image.php:136
 msgid "Featured Thumbnail"
 msgstr ""
 
-#: includes/fields/field-image.php:132
+#: includes/fields/field-image.php:139
 msgid "Make this image the featured thumbnail"
 msgstr ""
 
@@ -2448,8 +2515,8 @@ msgid ""
 msgstr ""
 
 #: includes/fields/field-recaptcha.php:129
-#: pro/includes/fields/field-payment.php:261
-#: pro/includes/fields/field-payment.php:281
+#: pro/includes/fields/field-payment.php:286
+#: pro/includes/fields/field-payment.php:306
 msgid "Secret key"
 msgstr ""
 
@@ -2462,7 +2529,7 @@ msgstr ""
 #: includes/fields/field-recaptcha.php:255
 #: includes/fields/field-recaptcha.php:264
 #: includes/fields/field-recaptcha.php:269
-#: includes/modules/form/module-form-front-hooks.php:220
+#: includes/modules/form/module-form-front-hooks.php:225
 msgid "Invalid reCaptcha, please try again"
 msgstr ""
 
@@ -2471,8 +2538,8 @@ msgid "Better row button integration"
 msgstr ""
 
 #: includes/fields/field-slug.php:17
-#: includes/modules/form/module-form-action-term.php:784
-#: includes/modules/form/module-form-action-term.php:1173
+#: includes/modules/form/module-form-action-term.php:817
+#: includes/modules/form/module-form-action-term.php:1206
 #: pro/includes/fields/field-color-picker.php:73
 #: pro/includes/fields/field-color-picker.php:268
 msgid "Slug"
@@ -2482,27 +2549,27 @@ msgstr ""
 msgid "Placeholder Text"
 msgstr ""
 
-#: includes/fields/field-slug.php:55 pro/includes/fields/field-address.php:146
+#: includes/fields/field-slug.php:55 pro/includes/fields/field-address.php:148
 #: pro/includes/fields/field-date-range-picker.php:240
 #: pro/includes/fields/field-select.php:34
 msgid "Prepend"
 msgstr ""
 
-#: includes/fields/field-slug.php:56 pro/includes/fields/field-address.php:147
+#: includes/fields/field-slug.php:56 pro/includes/fields/field-address.php:149
 #: pro/includes/fields/field-date-range-picker.php:241
 #: pro/includes/fields/field-select.php:35
 msgid "Appears before the input"
 msgstr ""
 
 #: includes/fields/field-slug.php:63
-#: includes/modules/form/module-form-action-post.php:1644
-#: pro/includes/fields/field-address.php:155
+#: includes/modules/form/module-form-action-post.php:1683
+#: pro/includes/fields/field-address.php:157
 #: pro/includes/fields/field-date-range-picker.php:249
 #: pro/includes/fields/field-select.php:43
 msgid "Append"
 msgstr ""
 
-#: includes/fields/field-slug.php:64 pro/includes/fields/field-address.php:156
+#: includes/fields/field-slug.php:64 pro/includes/fields/field-address.php:158
 #: pro/includes/fields/field-date-range-picker.php:250
 #: pro/includes/fields/field-select.php:44
 msgid "Appears after the input"
@@ -2522,7 +2589,7 @@ msgid "Taxonomies"
 msgstr ""
 
 #: includes/fields/field-taxonomies.php:53
-#: includes/fields/field-taxonomy-terms.php:380
+#: includes/fields/field-taxonomy-terms.php:407
 msgid "Allow Taxonomy"
 msgstr ""
 
@@ -2534,23 +2601,23 @@ msgstr ""
 msgid "Taxonomy name"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:20
+#: includes/fields/field-taxonomy-terms.php:21
 msgid "Taxonomy Terms"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:479
+#: includes/fields/field-taxonomy-terms.php:530
 msgid "Allow Terms"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:488
+#: includes/fields/field-taxonomy-terms.php:539
 msgid "All terms"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:494
+#: includes/fields/field-taxonomy-terms.php:545
 msgid "Terms_level"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:500
+#: includes/fields/field-taxonomy-terms.php:551
 #: includes/locations/location-post-type-all.php:32
 #: includes/locations/location-post-type-archive.php:48
 #: includes/locations/location-post-type-list.php:63
@@ -2561,31 +2628,31 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:534
+#: includes/fields/field-taxonomy-terms.php:585
 msgid "Term object"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:535
+#: includes/fields/field-taxonomy-terms.php:586
 msgid "Term name"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:536
+#: includes/fields/field-taxonomy-terms.php:587
 msgid "Term ID"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:769
+#: includes/fields/field-taxonomy-terms.php:820
 msgid "Save Terms"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:770
+#: includes/fields/field-taxonomy-terms.php:821
 msgid "Connect selected terms to the post"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:778
+#: includes/fields/field-taxonomy-terms.php:829
 msgid "Load Terms"
 msgstr ""
 
-#: includes/fields/field-taxonomy-terms.php:779
+#: includes/fields/field-taxonomy-terms.php:830
 msgid "Load value from posts terms"
 msgstr ""
 
@@ -2628,7 +2695,7 @@ msgstr ""
 #: includes/init.php:208
 msgid ""
 "ACF Extended requires <a href=\"https://www.advancedcustomfields.com/pro/\" "
-"target=\"_blank\">Advanced Custom Fields PRO</a> (minimum: 5.8)."
+"target=\"_blank\">Advanced Custom Fields PRO</a> (minimum: 5.9)."
 msgstr ""
 
 #: includes/locations/location-post-type-archive.php:19
@@ -2645,94 +2712,88 @@ msgstr ""
 msgid "Taxonomy List"
 msgstr ""
 
-#: includes/module-acf.php:96 includes/module-post.php:149
-#: includes/modules/form/module-form.php:703
-#: pro/includes/fields-settings/required.php:26
-#: pro/includes/fields/field-block-editor.php:572
+#: includes/module-acf.php:99 includes/module-post.php:150
+#: includes/modules/form/module-form.php:779
+#: pro/includes/fields-settings/required.php:36
+#: pro/includes/fields/field-block-editor.php:579
 #, php-format
 msgid "%s value is required"
 msgstr ""
 
-#: includes/module-legacy.php:100 includes/module-posts.php:41
+#: includes/module-post.php:149
+#: includes/modules/performance/module-performance-functions.php:660
+#: pro/includes/admin/updates/updates-legacy.php:372
+#: pro/includes/admin/updates/updates.php:648 pro/includes/module-item.php:75
+msgid "Active"
+msgstr ""
+
+#: includes/module-post.php:149
+#: pro/includes/admin/updates/updates-legacy.php:368
+#: pro/includes/admin/updates/updates.php:650
+msgid "Inactive"
+msgstr ""
+
+#: includes/module-post.php:299 includes/module-post.php:300
+#: includes/module-post.php:302
+#, php-format
+msgid "%s updated."
+msgstr ""
+
+#: includes/module-post.php:301
+#, php-format
+msgid "%s deleted."
+msgstr ""
+
+#: includes/module-post.php:304
+#, php-format
+msgid "%s published."
+msgstr ""
+
+#: includes/module-post.php:305
+#, php-format
+msgid "%s saved."
+msgstr ""
+
+#: includes/module-post.php:306
+#, php-format
+msgid "%s submitted."
+msgstr ""
+
+#: includes/module-post.php:307
+#, php-format
+msgid "%s scheduled."
+msgstr ""
+
+#: includes/module-post.php:308
+#, php-format
+msgid "%s draft updated."
+msgstr ""
+
+#: includes/module-posts.php:41
 #, php-format
 msgid "Active <span class=\"count\">(%s)</span>"
 msgid_plural "Active <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/module-legacy.php:192
-msgid "Export "
-msgstr ""
-
-#: includes/module-legacy.php:256 includes/module-post.php:148
-#: includes/modules/performance/module-performance-functions.php:660
-#: pro/includes/module-item.php:75 pro/includes/updates.php:405
-msgid "Active"
-msgstr ""
-
-#: includes/module-legacy.php:256 includes/module-post.php:148
-#: pro/includes/updates.php:401
-msgid "Inactive"
-msgstr ""
-
-#: includes/module-post.php:170 includes/module-posts.php:237
-msgid "Export"
-msgstr ""
-
-#: includes/module-post.php:273 includes/module-post.php:274
-#: includes/module-post.php:276
-#, php-format
-msgid "%s updated."
-msgstr ""
-
-#: includes/module-post.php:275
-#, php-format
-msgid "%s deleted."
-msgstr ""
-
-#: includes/module-post.php:278
-#, php-format
-msgid "%s published."
-msgstr ""
-
-#: includes/module-post.php:279
-#, php-format
-msgid "%s saved."
-msgstr ""
-
-#: includes/module-post.php:280
-#, php-format
-msgid "%s submitted."
-msgstr ""
-
-#: includes/module-post.php:281
-#, php-format
-msgid "%s scheduled."
-msgstr ""
-
-#: includes/module-post.php:282
-#, php-format
-msgid "%s draft updated."
-msgstr ""
-
-#: includes/module-posts.php:208 pro/includes/fields/field-payment.php:511
+#: includes/module-posts.php:208 pro/includes/fields/field-payment.php:536
 #: pro/includes/modules/dev/module-dev-clean-meta.php:112
 #: pro/includes/modules/dev/module-dev-metabox.php:87
-#: pro/includes/modules/dev/module-dev-metabox.php:179
-#: pro/includes/modules/dev/module-dev-metabox.php:248
-#: pro/includes/modules/dev/module-dev-metabox.php:352
-#: pro/includes/modules/dev/module-dev-metabox.php:410
-#: pro/includes/modules/dev/module-dev-metabox.php:468
-#: pro/includes/modules/dev/module-dev-metabox.php:524
+#: pro/includes/modules/dev/module-dev-metabox.php:178
+#: pro/includes/modules/dev/module-dev-metabox.php:247
+#: pro/includes/modules/dev/module-dev-metabox.php:356
+#: pro/includes/modules/dev/module-dev-metabox.php:414
+#: pro/includes/modules/dev/module-dev-metabox.php:472
+#: pro/includes/modules/dev/module-dev-metabox.php:528
 #: pro/includes/modules/script/module-script-table.php:195
 msgid "View"
 msgstr ""
 
-#: includes/module.php:420
+#: includes/module.php:434
 msgid "copy"
 msgstr ""
 
-#: includes/module.php:1078
+#: includes/module.php:1101
 msgid "Reset"
 msgstr ""
 
@@ -2936,41 +2997,41 @@ msgstr ""
 msgid "Edit Block Type"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:31
+#: includes/modules/block-type/module-block-type.php:32
 msgid "New Block Type"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:32
+#: includes/modules/block-type/module-block-type.php:33
 msgid "Block Type Title"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:37
 #: includes/modules/block-type/module-block-type.php:38
+#: includes/modules/block-type/module-block-type.php:39
 msgid "Export Block Types"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:39
+#: includes/modules/block-type/module-block-type.php:40
 msgid "Select Block Types"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:40
+#: includes/modules/block-type/module-block-type.php:41
 msgid "No block type available."
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:41
+#: includes/modules/block-type/module-block-type.php:42
 msgid "No block types selected"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:42
+#: includes/modules/block-type/module-block-type.php:43
 msgid "1 block type exported"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:43
+#: includes/modules/block-type/module-block-type.php:44
 #, php-format
 msgid "%s block types exported"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:44
+#: includes/modules/block-type/module-block-type.php:45
 #: includes/modules/options-page/module-options-page.php:46
 #, php-format
 msgid ""
@@ -2978,27 +3039,27 @@ msgid ""
 "(<a href=\"%s\" target=\"blank\">see documentation</a>)."
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:45
 #: includes/modules/block-type/module-block-type.php:46
+#: includes/modules/block-type/module-block-type.php:47
 msgid "Import Block Types"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:47
+#: includes/modules/block-type/module-block-type.php:48
 msgid "1 block type imported"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:48
+#: includes/modules/block-type/module-block-type.php:49
 #, php-format
 msgid "%s block types imported"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:61
+#: includes/modules/block-type/module-block-type.php:62
 #: includes/modules/post-type/module-post-type.php:62
 msgid "Posts"
 msgstr ""
 
-#: includes/modules/block-type/module-block-type.php:236
-#: includes/modules/block-type/module-block-type.php:241
+#: includes/modules/block-type/module-block-type.php:237
+#: includes/modules/block-type/module-block-type.php:242
 msgid "This block type already exists"
 msgstr ""
 
@@ -3040,8 +3101,8 @@ msgid "Field Group"
 msgstr ""
 
 #: includes/modules/dev/module-dev.php:450
-#: includes/modules/option/module-option-table.php:228
-#: includes/modules/option/module-option.php:434
+#: includes/modules/option/module-option-table.php:223
+#: includes/modules/option/module-option.php:447
 #: includes/modules/options-page/module-options-page.php:63
 #: pro/includes/modules/dev/module-dev-edit-meta.php:144
 msgid "Autoload"
@@ -3051,8 +3112,8 @@ msgstr ""
 msgid "empty"
 msgstr ""
 
-#: includes/modules/dev/module-dev.php:654
-#: includes/modules/dev/module-dev.php:655
+#: includes/modules/dev/module-dev.php:649
+#: includes/modules/dev/module-dev.php:650
 msgid "Undefined"
 msgstr ""
 
@@ -3062,10 +3123,10 @@ msgstr ""
 
 #: includes/modules/form/module-form-action-custom.php:18
 #: includes/modules/form/module-form-action-custom.php:179
-#: includes/modules/form/module-form-fields.php:460
-#: includes/modules/form/module-form-fields.php:551
-#: includes/modules/form/module-form-fields.php:769
-#: includes/modules/form/module-form-fields.php:942
+#: includes/modules/form/module-form-fields.php:454
+#: includes/modules/form/module-form-fields.php:545
+#: includes/modules/form/module-form-fields.php:757
+#: includes/modules/form/module-form-fields.php:930
 msgid "Custom"
 msgstr ""
 
@@ -3074,11 +3135,11 @@ msgid "This action name is reserved"
 msgstr ""
 
 #: includes/modules/form/module-form-action-custom.php:140
-#: includes/modules/form/module-form-action-email.php:564
-#: includes/modules/form/module-form-action-post.php:887
+#: includes/modules/form/module-form-action-email.php:576
+#: includes/modules/form/module-form-action-post.php:926
 #: includes/modules/form/module-form-action-redirect.php:101
-#: includes/modules/form/module-form-action-term.php:583
-#: includes/modules/form/module-form-action-user.php:1213
+#: includes/modules/form/module-form-action-term.php:616
+#: includes/modules/form/module-form-action-user.php:1257
 #: includes/modules/form/module-form-upgrades.php:1237
 #: includes/modules/form/module-form-upgrades.php:1312
 #: includes/modules/form/module-form-upgrades.php:1678
@@ -3086,30 +3147,30 @@ msgstr ""
 #: includes/modules/form/module-form-upgrades.php:2988
 #: includes/modules/form/module-form-upgrades.php:3777
 #: includes/modules/form/module-form-upgrades.php:5356
-#: includes/modules/form/module-form.php:294
+#: includes/modules/form/module-form.php:295
 #: pro/includes/modules/form/module-form-action-option.php:250
 msgid "Documentation"
 msgstr ""
 
 #: includes/modules/form/module-form-action-custom.php:149
-#: includes/modules/form/module-form-action-email.php:573
-#: includes/modules/form/module-form-action-post.php:896
-#: includes/modules/form/module-form-action-post.php:913
+#: includes/modules/form/module-form-action-email.php:585
+#: includes/modules/form/module-form-action-post.php:935
+#: includes/modules/form/module-form-action-post.php:952
 #: includes/modules/form/module-form-action-redirect.php:110
-#: includes/modules/form/module-form-action-term.php:592
-#: includes/modules/form/module-form-action-term.php:609
-#: includes/modules/form/module-form-action-user.php:1222
-#: includes/modules/form/module-form-action-user.php:1239
+#: includes/modules/form/module-form-action-term.php:625
+#: includes/modules/form/module-form-action-term.php:642
+#: includes/modules/form/module-form-action-user.php:1266
+#: includes/modules/form/module-form-action-user.php:1283
 #: pro/includes/modules/form/module-form-action-option.php:259
 msgid "Action"
 msgstr ""
 
 #: includes/modules/form/module-form-action-custom.php:166
-#: includes/modules/form/module-form-action-email.php:590
-#: includes/modules/form/module-form-action-post.php:932
+#: includes/modules/form/module-form-action-email.php:602
+#: includes/modules/form/module-form-action-post.php:971
 #: includes/modules/form/module-form-action-redirect.php:127
-#: includes/modules/form/module-form-action-term.php:628
-#: includes/modules/form/module-form-action-user.php:1281
+#: includes/modules/form/module-form-action-term.php:661
+#: includes/modules/form/module-form-action-user.php:1325
 #: pro/includes/modules/form/module-form-action-option.php:276
 msgid "Action name"
 msgstr ""
@@ -3123,161 +3184,161 @@ msgid "Email action"
 msgstr ""
 
 #: includes/modules/form/module-form-action-email.php:18
-#: includes/modules/form/module-form-action-email.php:603
-#: includes/modules/form/module-form-action-email.php:614
-#: includes/modules/form/module-form-action-user.php:1541
-#: includes/modules/form/module-form-action-user.php:2027
+#: includes/modules/form/module-form-action-email.php:615
+#: includes/modules/form/module-form-action-email.php:626
+#: includes/modules/form/module-form-action-user.php:1585
+#: includes/modules/form/module-form-action-user.php:2071
 msgid "Email"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:593
-#: includes/modules/form/module-form-action-post.php:935
+#: includes/modules/form/module-form-action-email.php:605
+#: includes/modules/form/module-form-action-post.php:974
 #: includes/modules/form/module-form-action-redirect.php:130
-#: includes/modules/form/module-form-action-term.php:631
-#: includes/modules/form/module-form-action-user.php:1284
+#: includes/modules/form/module-form-action-term.php:664
+#: includes/modules/form/module-form-action-user.php:1328
 #: includes/modules/form/module-form-upgrades.php:1342
 #: includes/modules/form/module-form-upgrades.php:2921
 #: pro/includes/modules/form/module-form-action-option.php:279
 msgid "(Optional) Target this action using hooks."
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:630
+#: includes/modules/form/module-form-action-email.php:642
 msgid "From"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:642
-#: includes/modules/form/module-form-action-email.php:679
+#: includes/modules/form/module-form-action-email.php:654
+#: includes/modules/form/module-form-action-email.php:691
 msgid "Name <email@domain.com>"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:649
+#: includes/modules/form/module-form-action-email.php:661
 msgid "To"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:661
-#: includes/modules/form/module-form-action-email.php:698
-#: includes/modules/form/module-form-action-email.php:717
+#: includes/modules/form/module-form-action-email.php:673
+#: includes/modules/form/module-form-action-email.php:710
+#: includes/modules/form/module-form-action-email.php:729
 msgid "email@domain.com"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:667
+#: includes/modules/form/module-form-action-email.php:679
 msgid "Reply to"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:686
+#: includes/modules/form/module-form-action-email.php:698
 msgid "Cc"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:705
+#: includes/modules/form/module-form-action-email.php:717
 msgid "Bcc"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:724
+#: includes/modules/form/module-form-action-email.php:736
 msgid "Subject"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:744
+#: includes/modules/form/module-form-action-email.php:756
 #: pro/includes/fields/field-post-field.php:48
 msgid "Content"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:747
+#: includes/modules/form/module-form-action-email.php:759
 msgid "Render customized email content."
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:748
+#: includes/modules/form/module-form-action-email.php:760
 msgid "Render all fields values:"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:749
+#: includes/modules/form/module-form-action-email.php:761
 msgid "Render field value:"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:775
-#: includes/modules/form/module-form-action-post.php:1198
-#: includes/modules/form/module-form-action-post.php:1271
-#: includes/modules/form/module-form-action-term.php:948
-#: includes/modules/form/module-form-action-user.php:1773
+#: includes/modules/form/module-form-action-email.php:787
+#: includes/modules/form/module-form-action-post.php:1237
+#: includes/modules/form/module-form-action-post.php:1310
+#: includes/modules/form/module-form-action-term.php:981
+#: includes/modules/form/module-form-action-user.php:1817
 msgid "Content Editor"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:776
+#: includes/modules/form/module-form-action-email.php:788
 msgid "Raw HTML"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:799
-#: includes/modules/form/module-form-fields.php:2087
+#: includes/modules/form/module-form-action-email.php:811
+#: includes/modules/form/module-form-fields.php:2075
 msgid "Apply shortcodes"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:864
+#: includes/modules/form/module-form-action-email.php:876
 msgid "Attachments"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:880
+#: includes/modules/form/module-form-action-email.php:892
 msgid "Dynamic files"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:895
-#: includes/modules/form/module-form-action-email.php:959
+#: includes/modules/form/module-form-action-email.php:907
+#: includes/modules/form/module-form-action-email.php:971
 msgid "Add file"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:899
-#: includes/modules/form/module-form-action-email.php:963
+#: includes/modules/form/module-form-action-email.php:911
+#: includes/modules/form/module-form-action-email.php:975
 msgid "File"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:918
-#: includes/modules/form/module-form-action-post.php:1021
-#: includes/modules/form/module-form-action-post.php:1078
-#: includes/modules/form/module-form-action-post.php:1107
-#: includes/modules/form/module-form-action-post.php:1135
-#: includes/modules/form/module-form-action-post.php:1162
-#: includes/modules/form/module-form-action-post.php:1207
-#: includes/modules/form/module-form-action-post.php:1280
-#: includes/modules/form/module-form-action-post.php:1352
-#: includes/modules/form/module-form-action-post.php:1423
-#: includes/modules/form/module-form-action-post.php:1495
-#: includes/modules/form/module-form-action-post.php:1569
-#: includes/modules/form/module-form-action-post.php:1625
-#: includes/modules/form/module-form-action-post.php:1757
-#: includes/modules/form/module-form-action-term.php:719
-#: includes/modules/form/module-form-action-term.php:777
-#: includes/modules/form/module-form-action-term.php:805
-#: includes/modules/form/module-form-action-term.php:835
-#: includes/modules/form/module-form-action-term.php:883
-#: includes/modules/form/module-form-action-term.php:957
-#: includes/modules/form/module-form-action-term.php:1103
-#: includes/modules/form/module-form-action-user.php:1373
-#: includes/modules/form/module-form-action-user.php:1398
-#: includes/modules/form/module-form-action-user.php:1423
-#: includes/modules/form/module-form-action-user.php:1508
-#: includes/modules/form/module-form-action-user.php:1559
-#: includes/modules/form/module-form-action-user.php:1584
-#: includes/modules/form/module-form-action-user.php:1612
-#: includes/modules/form/module-form-action-user.php:1637
-#: includes/modules/form/module-form-action-user.php:1662
-#: includes/modules/form/module-form-action-user.php:1687
-#: includes/modules/form/module-form-action-user.php:1712
-#: includes/modules/form/module-form-action-user.php:1737
-#: includes/modules/form/module-form-action-user.php:1783
-#: includes/modules/form/module-form-action-user.php:1839
-#: includes/modules/form/module-form-action-user.php:1994
+#: includes/modules/form/module-form-action-email.php:930
+#: includes/modules/form/module-form-action-post.php:1060
+#: includes/modules/form/module-form-action-post.php:1117
+#: includes/modules/form/module-form-action-post.php:1146
+#: includes/modules/form/module-form-action-post.php:1174
+#: includes/modules/form/module-form-action-post.php:1201
+#: includes/modules/form/module-form-action-post.php:1246
+#: includes/modules/form/module-form-action-post.php:1319
+#: includes/modules/form/module-form-action-post.php:1391
+#: includes/modules/form/module-form-action-post.php:1462
+#: includes/modules/form/module-form-action-post.php:1534
+#: includes/modules/form/module-form-action-post.php:1608
+#: includes/modules/form/module-form-action-post.php:1664
+#: includes/modules/form/module-form-action-post.php:1796
+#: includes/modules/form/module-form-action-term.php:752
+#: includes/modules/form/module-form-action-term.php:810
+#: includes/modules/form/module-form-action-term.php:838
+#: includes/modules/form/module-form-action-term.php:868
+#: includes/modules/form/module-form-action-term.php:916
+#: includes/modules/form/module-form-action-term.php:990
+#: includes/modules/form/module-form-action-term.php:1136
+#: includes/modules/form/module-form-action-user.php:1417
+#: includes/modules/form/module-form-action-user.php:1442
+#: includes/modules/form/module-form-action-user.php:1467
+#: includes/modules/form/module-form-action-user.php:1552
+#: includes/modules/form/module-form-action-user.php:1603
+#: includes/modules/form/module-form-action-user.php:1628
+#: includes/modules/form/module-form-action-user.php:1656
+#: includes/modules/form/module-form-action-user.php:1681
+#: includes/modules/form/module-form-action-user.php:1706
+#: includes/modules/form/module-form-action-user.php:1731
+#: includes/modules/form/module-form-action-user.php:1756
+#: includes/modules/form/module-form-action-user.php:1781
+#: includes/modules/form/module-form-action-user.php:1827
+#: includes/modules/form/module-form-action-user.php:1883
+#: includes/modules/form/module-form-action-user.php:2038
 #: pro/includes/modules/form/module-form-action-option.php:336
 #: pro/includes/modules/form/module-form-action-option.php:432
 msgid "Select a field or enter a custom value/template tag."
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:924
+#: includes/modules/form/module-form-action-email.php:936
 msgid "Delete file"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:934
+#: includes/modules/form/module-form-action-email.php:946
 msgid "Delete file once sent"
 msgstr ""
 
-#: includes/modules/form/module-form-action-email.php:944
+#: includes/modules/form/module-form-action-email.php:956
 msgid "Static files"
 msgstr ""
 
@@ -3285,235 +3346,241 @@ msgstr ""
 msgid "Post action"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:925
+#: includes/modules/form/module-form-action-post.php:476
+#: includes/modules/form/module-form-action-term.php:267
+#: includes/modules/form/module-form-action-user.php:335
+msgid "An error has occured. Please try again"
+msgstr ""
+
+#: includes/modules/form/module-form-action-post.php:964
 msgid "Create post"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:926
+#: includes/modules/form/module-form-action-post.php:965
 msgid "Update post"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:956
-#: includes/modules/form/module-form-action-term.php:653
-#: includes/modules/form/module-form-action-user.php:1434
+#: includes/modules/form/module-form-action-post.php:995
+#: includes/modules/form/module-form-action-term.php:686
+#: includes/modules/form/module-form-action-user.php:1478
 #: pro/includes/modules/form/module-form-action-option.php:300
 msgid "Save"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1010
-#: includes/modules/form/module-form-action-post.php:1558
-#: includes/modules/form/module-form-action-post.php:1746
+#: includes/modules/form/module-form-action-post.php:1049
+#: includes/modules/form/module-form-action-post.php:1597
+#: includes/modules/form/module-form-action-post.php:1785
 msgid "Current Post"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1011
-#: includes/modules/form/module-form-action-post.php:1559
-#: includes/modules/form/module-form-action-post.php:1747
+#: includes/modules/form/module-form-action-post.php:1050
+#: includes/modules/form/module-form-action-post.php:1598
+#: includes/modules/form/module-form-action-post.php:1786
 msgid "Current Post Parent"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1012
-#: includes/modules/form/module-form-action-post.php:1560
-#: includes/modules/form/module-form-action-post.php:1748
+#: includes/modules/form/module-form-action-post.php:1051
+#: includes/modules/form/module-form-action-post.php:1599
+#: includes/modules/form/module-form-action-post.php:1787
 msgid "Post Selector"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1055
-#: includes/modules/form/module-form-action-post.php:1789
+#: includes/modules/form/module-form-action-post.php:1094
+#: includes/modules/form/module-form-action-post.php:1828
 msgid "Post type"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1084
-#: includes/modules/form/module-form-action-post.php:1823
+#: includes/modules/form/module-form-action-post.php:1123
+#: includes/modules/form/module-form-action-post.php:1862
 msgid "Post status"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1114
-#: includes/modules/form/module-form-action-post.php:1857
+#: includes/modules/form/module-form-action-post.php:1153
+#: includes/modules/form/module-form-action-post.php:1896
 msgid "Post title"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1125
-#: includes/modules/form/module-form-action-post.php:1153
-#: includes/modules/form/module-form-action-term.php:766
-#: includes/modules/form/module-form-action-term.php:795
+#: includes/modules/form/module-form-action-post.php:1164
+#: includes/modules/form/module-form-action-post.php:1192
+#: includes/modules/form/module-form-action-term.php:799
+#: includes/modules/form/module-form-action-term.php:828
 msgid "Generated ID"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1126
-#: includes/modules/form/module-form-action-term.php:767
+#: includes/modules/form/module-form-action-post.php:1165
+#: includes/modules/form/module-form-action-term.php:800
 msgid "#Generated ID"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1142
-#: includes/modules/form/module-form-action-post.php:1891
+#: includes/modules/form/module-form-action-post.php:1181
+#: includes/modules/form/module-form-action-post.php:1930
 msgid "Post name"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1169
-#: includes/modules/form/module-form-action-post.php:1925
+#: includes/modules/form/module-form-action-post.php:1208
+#: includes/modules/form/module-form-action-post.php:1964
 msgid "Post content"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1242
-#: includes/modules/form/module-form-action-post.php:1959
+#: includes/modules/form/module-form-action-post.php:1281
+#: includes/modules/form/module-form-action-post.php:1998
 msgid "Post excerpt"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1312
-#: includes/modules/form/module-form-action-post.php:1993
+#: includes/modules/form/module-form-action-post.php:1351
+#: includes/modules/form/module-form-action-post.php:2032
 msgid "Post author"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1341
-#: includes/modules/form/module-form-action-user.php:1497
-#: includes/modules/form/module-form-action-user.php:1983
+#: includes/modules/form/module-form-action-post.php:1380
+#: includes/modules/form/module-form-action-user.php:1541
+#: includes/modules/form/module-form-action-user.php:2027
 msgid "Current User"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1342
-#: includes/modules/form/module-form-action-user.php:1498
-#: includes/modules/form/module-form-action-user.php:1984
+#: includes/modules/form/module-form-action-post.php:1381
+#: includes/modules/form/module-form-action-user.php:1542
+#: includes/modules/form/module-form-action-user.php:2028
 msgid "Current Post Author"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1343
-#: includes/modules/form/module-form-action-user.php:1499
-#: includes/modules/form/module-form-action-user.php:1985
+#: includes/modules/form/module-form-action-post.php:1382
+#: includes/modules/form/module-form-action-user.php:1543
+#: includes/modules/form/module-form-action-user.php:2029
 msgid "User Selector"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1385
-#: includes/modules/form/module-form-action-post.php:2027
+#: includes/modules/form/module-form-action-post.php:1424
+#: includes/modules/form/module-form-action-post.php:2066
 msgid "Post date"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1414
+#: includes/modules/form/module-form-action-post.php:1453
 msgid "Date picker"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1457
-#: includes/modules/form/module-form-action-post.php:2061
+#: includes/modules/form/module-form-action-post.php:1496
+#: includes/modules/form/module-form-action-post.php:2100
 msgid "Post thumbnail"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1486
+#: includes/modules/form/module-form-action-post.php:1525
 #: pro/includes/fields/field-image-selector.php:17
 msgid "Image Selector"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1529
-#: includes/modules/form/module-form-action-post.php:2095
+#: includes/modules/form/module-form-action-post.php:1568
+#: includes/modules/form/module-form-action-post.php:2134
 msgid "Post parent"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1602
-#: includes/modules/form/module-form-action-post.php:2129
+#: includes/modules/form/module-form-action-post.php:1641
+#: includes/modules/form/module-form-action-post.php:2168
 msgid "Post terms"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1631
+#: includes/modules/form/module-form-action-post.php:1670
 msgid "Append terms"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1648
-#: includes/modules/form/module-form-action-term.php:993
-#: includes/modules/form/module-form-action-user.php:1874
+#: includes/modules/form/module-form-action-post.php:1687
+#: includes/modules/form/module-form-action-term.php:1026
+#: includes/modules/form/module-form-action-user.php:1918
 #: pro/includes/modules/form/module-form-action-option.php:342
 msgid "Save ACF fields"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1651
-#: includes/modules/form/module-form-action-term.php:996
-#: includes/modules/form/module-form-action-user.php:1877
+#: includes/modules/form/module-form-action-post.php:1690
+#: includes/modules/form/module-form-action-term.php:1029
+#: includes/modules/form/module-form-action-user.php:1921
 #: includes/modules/form/module-form-fields.php:263
 #: pro/includes/modules/form/module-form-action-option.php:345
 msgid "Which ACF fields should be saved as metadata"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1689
-#: includes/modules/form/module-form-action-term.php:1034
-#: includes/modules/form/module-form-action-user.php:1924
+#: includes/modules/form/module-form-action-post.php:1728
+#: includes/modules/form/module-form-action-term.php:1067
+#: includes/modules/form/module-form-action-user.php:1968
 #: pro/includes/modules/form/module-form-action-option.php:385
 msgid "Load Values"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1692
-#: includes/modules/form/module-form-action-term.php:1037
-#: includes/modules/form/module-form-action-user.php:1927
+#: includes/modules/form/module-form-action-post.php:1731
+#: includes/modules/form/module-form-action-term.php:1070
+#: includes/modules/form/module-form-action-user.php:1971
 #: pro/includes/modules/form/module-form-action-option.php:388
 msgid "Fill inputs with values"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1806
-#: includes/modules/form/module-form-action-post.php:1840
-#: includes/modules/form/module-form-action-post.php:1874
-#: includes/modules/form/module-form-action-post.php:1908
-#: includes/modules/form/module-form-action-post.php:1942
-#: includes/modules/form/module-form-action-post.php:1976
-#: includes/modules/form/module-form-action-post.php:2010
-#: includes/modules/form/module-form-action-post.php:2044
-#: includes/modules/form/module-form-action-post.php:2078
-#: includes/modules/form/module-form-action-post.php:2112
-#: includes/modules/form/module-form-action-post.php:2146
-#: includes/modules/form/module-form-action-term.php:1156
-#: includes/modules/form/module-form-action-term.php:1190
-#: includes/modules/form/module-form-action-term.php:1224
-#: includes/modules/form/module-form-action-term.php:1258
-#: includes/modules/form/module-form-action-term.php:1292
-#: includes/modules/form/module-form-action-user.php:2044
-#: includes/modules/form/module-form-action-user.php:2078
-#: includes/modules/form/module-form-action-user.php:2112
-#: includes/modules/form/module-form-action-user.php:2146
-#: includes/modules/form/module-form-action-user.php:2180
-#: includes/modules/form/module-form-action-user.php:2214
-#: includes/modules/form/module-form-action-user.php:2248
-#: includes/modules/form/module-form-action-user.php:2282
-#: includes/modules/form/module-form-action-user.php:2316
-#: includes/modules/form/module-form-action-user.php:2350
-#: pro/includes/fields/field-address.php:117
+#: includes/modules/form/module-form-action-post.php:1845
+#: includes/modules/form/module-form-action-post.php:1879
+#: includes/modules/form/module-form-action-post.php:1913
+#: includes/modules/form/module-form-action-post.php:1947
+#: includes/modules/form/module-form-action-post.php:1981
+#: includes/modules/form/module-form-action-post.php:2015
+#: includes/modules/form/module-form-action-post.php:2049
+#: includes/modules/form/module-form-action-post.php:2083
+#: includes/modules/form/module-form-action-post.php:2117
+#: includes/modules/form/module-form-action-post.php:2151
+#: includes/modules/form/module-form-action-post.php:2185
+#: includes/modules/form/module-form-action-term.php:1189
+#: includes/modules/form/module-form-action-term.php:1223
+#: includes/modules/form/module-form-action-term.php:1257
+#: includes/modules/form/module-form-action-term.php:1291
+#: includes/modules/form/module-form-action-term.php:1325
+#: includes/modules/form/module-form-action-user.php:2088
+#: includes/modules/form/module-form-action-user.php:2122
+#: includes/modules/form/module-form-action-user.php:2156
+#: includes/modules/form/module-form-action-user.php:2190
+#: includes/modules/form/module-form-action-user.php:2224
+#: includes/modules/form/module-form-action-user.php:2258
+#: includes/modules/form/module-form-action-user.php:2292
+#: includes/modules/form/module-form-action-user.php:2326
+#: includes/modules/form/module-form-action-user.php:2360
+#: includes/modules/form/module-form-action-user.php:2394
+#: pro/includes/fields/field-address.php:119
 msgid "None"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:1808
-#: includes/modules/form/module-form-action-post.php:1842
-#: includes/modules/form/module-form-action-post.php:1876
-#: includes/modules/form/module-form-action-post.php:1910
-#: includes/modules/form/module-form-action-post.php:1944
-#: includes/modules/form/module-form-action-post.php:1978
-#: includes/modules/form/module-form-action-post.php:2012
-#: includes/modules/form/module-form-action-post.php:2046
-#: includes/modules/form/module-form-action-post.php:2080
-#: includes/modules/form/module-form-action-post.php:2114
-#: includes/modules/form/module-form-action-post.php:2148
-#: includes/modules/form/module-form-action-term.php:1158
-#: includes/modules/form/module-form-action-term.php:1192
-#: includes/modules/form/module-form-action-term.php:1226
-#: includes/modules/form/module-form-action-term.php:1260
-#: includes/modules/form/module-form-action-term.php:1294
-#: includes/modules/form/module-form-action-user.php:2046
-#: includes/modules/form/module-form-action-user.php:2080
-#: includes/modules/form/module-form-action-user.php:2114
-#: includes/modules/form/module-form-action-user.php:2148
-#: includes/modules/form/module-form-action-user.php:2182
-#: includes/modules/form/module-form-action-user.php:2216
-#: includes/modules/form/module-form-action-user.php:2250
-#: includes/modules/form/module-form-action-user.php:2284
-#: includes/modules/form/module-form-action-user.php:2318
-#: includes/modules/form/module-form-action-user.php:2352
+#: includes/modules/form/module-form-action-post.php:1847
+#: includes/modules/form/module-form-action-post.php:1881
+#: includes/modules/form/module-form-action-post.php:1915
+#: includes/modules/form/module-form-action-post.php:1949
+#: includes/modules/form/module-form-action-post.php:1983
+#: includes/modules/form/module-form-action-post.php:2017
+#: includes/modules/form/module-form-action-post.php:2051
+#: includes/modules/form/module-form-action-post.php:2085
+#: includes/modules/form/module-form-action-post.php:2119
+#: includes/modules/form/module-form-action-post.php:2153
+#: includes/modules/form/module-form-action-post.php:2187
+#: includes/modules/form/module-form-action-term.php:1191
+#: includes/modules/form/module-form-action-term.php:1225
+#: includes/modules/form/module-form-action-term.php:1259
+#: includes/modules/form/module-form-action-term.php:1293
+#: includes/modules/form/module-form-action-term.php:1327
+#: includes/modules/form/module-form-action-user.php:2090
+#: includes/modules/form/module-form-action-user.php:2124
+#: includes/modules/form/module-form-action-user.php:2158
+#: includes/modules/form/module-form-action-user.php:2192
+#: includes/modules/form/module-form-action-user.php:2226
+#: includes/modules/form/module-form-action-user.php:2260
+#: includes/modules/form/module-form-action-user.php:2294
+#: includes/modules/form/module-form-action-user.php:2328
+#: includes/modules/form/module-form-action-user.php:2362
+#: includes/modules/form/module-form-action-user.php:2396
 msgid "Select a field or enter a field key"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:2163
-#: includes/modules/form/module-form-action-term.php:1309
-#: includes/modules/form/module-form-action-user.php:2368
+#: includes/modules/form/module-form-action-post.php:2202
+#: includes/modules/form/module-form-action-term.php:1342
+#: includes/modules/form/module-form-action-user.php:2412
 #: pro/includes/modules/form/module-form-action-option.php:438
 msgid "Load ACF fields"
 msgstr ""
 
-#: includes/modules/form/module-form-action-post.php:2166
-#: includes/modules/form/module-form-action-term.php:1312
-#: includes/modules/form/module-form-action-user.php:2371
+#: includes/modules/form/module-form-action-post.php:2205
+#: includes/modules/form/module-form-action-term.php:1345
+#: includes/modules/form/module-form-action-user.php:2415
 msgid "Select which ACF fields should have their values loaded"
 msgstr ""
 
@@ -3538,54 +3605,54 @@ msgstr ""
 msgid "Term action"
 msgstr ""
 
-#: includes/modules/form/module-form-action-term.php:621
+#: includes/modules/form/module-form-action-term.php:654
 msgid "Create term"
 msgstr ""
 
-#: includes/modules/form/module-form-action-term.php:622
+#: includes/modules/form/module-form-action-term.php:655
 msgid "Update term"
 msgstr ""
 
-#: includes/modules/form/module-form-action-term.php:708
-#: includes/modules/form/module-form-action-term.php:872
-#: includes/modules/form/module-form-action-term.php:1092
+#: includes/modules/form/module-form-action-term.php:741
+#: includes/modules/form/module-form-action-term.php:905
+#: includes/modules/form/module-form-action-term.php:1125
 msgid "Current Term"
 msgstr ""
 
-#: includes/modules/form/module-form-action-term.php:709
-#: includes/modules/form/module-form-action-term.php:873
-#: includes/modules/form/module-form-action-term.php:1093
+#: includes/modules/form/module-form-action-term.php:742
+#: includes/modules/form/module-form-action-term.php:906
+#: includes/modules/form/module-form-action-term.php:1126
 msgid "Current Term Parent"
 msgstr ""
 
-#: includes/modules/form/module-form-action-term.php:710
-#: includes/modules/form/module-form-action-term.php:874
-#: includes/modules/form/module-form-action-term.php:1094
+#: includes/modules/form/module-form-action-term.php:743
+#: includes/modules/form/module-form-action-term.php:907
+#: includes/modules/form/module-form-action-term.php:1127
 msgid "Term Selector"
 msgstr ""
 
-#: includes/modules/form/module-form-action-term.php:812
-#: includes/modules/form/module-form-action-term.php:1207
+#: includes/modules/form/module-form-action-term.php:845
+#: includes/modules/form/module-form-action-term.php:1240
 #: includes/modules/taxonomy/module-taxonomy-fields.php:33
 #: includes/modules/taxonomy/module-taxonomy.php:29
 #: pro/includes/fields/field-post-field.php:59
 #: pro/includes/fields/field-post-field.php:68
 #: pro/includes/locations/location-menu-item-type.php:41
 #: pro/includes/locations/location-menu-item-type.php:79
-#: pro/includes/modules/dev/module-dev-metabox.php:174
+#: pro/includes/modules/dev/module-dev-metabox.php:173
 msgid "Taxonomy"
 msgstr ""
 
-#: includes/modules/form/module-form-action-term.php:843
-#: includes/modules/form/module-form-action-term.php:1241
+#: includes/modules/form/module-form-action-term.php:876
+#: includes/modules/form/module-form-action-term.php:1274
 msgid "Parent"
 msgstr ""
 
-#: includes/modules/form/module-form-action-term.php:919
-#: includes/modules/form/module-form-action-term.php:1275
-#: includes/modules/form/module-form-action-user.php:1744
-#: includes/modules/form/module-form-action-user.php:2299
-#: pro/includes/fields/field-payment.php:129
+#: includes/modules/form/module-form-action-term.php:952
+#: includes/modules/form/module-form-action-term.php:1308
+#: includes/modules/form/module-form-action-user.php:1788
+#: includes/modules/form/module-form-action-user.php:2343
+#: pro/includes/fields/field-payment.php:154
 #: pro/includes/modules/script/module-script-table.php:258
 msgid "Description"
 msgstr ""
@@ -3595,12 +3662,8 @@ msgid "User action"
 msgstr ""
 
 #: includes/modules/form/module-form-action-user.php:20
-#: includes/modules/form/module-form-action-user.php:1294
+#: includes/modules/form/module-form-action-user.php:1338
 msgid "User"
-msgstr ""
-
-#: includes/modules/form/module-form-action-user.php:335
-msgid "An error has occured. Please try again"
 msgstr ""
 
 #: includes/modules/form/module-form-action-user.php:336
@@ -3632,400 +3695,401 @@ msgstr ""
 msgid "Username may not be longer than 60 characters."
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1251
+#: includes/modules/form/module-form-action-user.php:1295
 msgid "Create user"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1252
+#: includes/modules/form/module-form-action-user.php:1296
 msgid "Update user"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1253
-#: includes/modules/form/module-form-action-user.php:1846
+#: includes/modules/form/module-form-action-user.php:1297
+#: includes/modules/form/module-form-action-user.php:1890
 msgid "Log user"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1260
-#: includes/modules/form/module-form-fields.php:1747
+#: includes/modules/form/module-form-action-user.php:1304
+#: includes/modules/form/module-form-fields.php:1735
 msgid "Validation"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1263
+#: includes/modules/form/module-form-action-user.php:1307
 msgid "(Optional) Validate username and email fields."
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1271
+#: includes/modules/form/module-form-action-user.php:1315
 msgid "Built-in validation"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1305
-#: includes/modules/form/module-form-action-user.php:1355
+#: includes/modules/form/module-form-action-user.php:1349
+#: includes/modules/form/module-form-action-user.php:1399
 msgid "Login"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1330
+#: includes/modules/form/module-form-action-user.php:1374
 msgid "Login type"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1341
+#: includes/modules/form/module-form-action-user.php:1385
 msgid "E-mail"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1342
-#: includes/modules/form/module-form-action-user.php:1566
-#: includes/modules/form/module-form-action-user.php:2061
-#: pro/includes/fields/field-payment.php:301
-#: pro/includes/fields/field-payment.php:341
+#: includes/modules/form/module-form-action-user.php:1386
+#: includes/modules/form/module-form-action-user.php:1610
+#: includes/modules/form/module-form-action-user.php:2105
+#: pro/includes/fields/field-payment.php:326
+#: pro/includes/fields/field-payment.php:366
 msgid "Username"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1343
+#: includes/modules/form/module-form-action-user.php:1387
 msgid "E-mail or username"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1380
-#: includes/modules/form/module-form-action-user.php:1591
-#: includes/modules/form/module-form-action-user.php:2095
-#: pro/includes/fields/field-payment.php:311
-#: pro/includes/fields/field-payment.php:351
+#: includes/modules/form/module-form-action-user.php:1424
+#: includes/modules/form/module-form-action-user.php:1635
+#: includes/modules/form/module-form-action-user.php:2139
+#: pro/includes/fields/field-payment.php:336
+#: pro/includes/fields/field-payment.php:376
 msgid "Password"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1405
+#: includes/modules/form/module-form-action-user.php:1449
 msgid "Remember me"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1602
+#: includes/modules/form/module-form-action-user.php:1646
 msgid "Generate Password"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1619
-#: includes/modules/form/module-form-action-user.php:2129
+#: includes/modules/form/module-form-action-user.php:1663
+#: includes/modules/form/module-form-action-user.php:2173
 msgid "First name"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1644
-#: includes/modules/form/module-form-action-user.php:2163
+#: includes/modules/form/module-form-action-user.php:1688
+#: includes/modules/form/module-form-action-user.php:2207
 msgid "Last name"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1669
-#: includes/modules/form/module-form-action-user.php:2197
+#: includes/modules/form/module-form-action-user.php:1713
+#: includes/modules/form/module-form-action-user.php:2241
 msgid "Nickname"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1694
-#: includes/modules/form/module-form-action-user.php:2231
+#: includes/modules/form/module-form-action-user.php:1738
+#: includes/modules/form/module-form-action-user.php:2275
 msgid "Display name"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1719
-#: includes/modules/form/module-form-action-user.php:2265
+#: includes/modules/form/module-form-action-user.php:1763
+#: includes/modules/form/module-form-action-user.php:2309
 msgid "Website"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1818
-#: includes/modules/form/module-form-action-user.php:2333
+#: includes/modules/form/module-form-action-user.php:1862
+#: includes/modules/form/module-form-action-user.php:2377
+#: pro/includes/modules/dev/module-dev-metabox.php:242
 msgid "Role"
 msgstr ""
 
-#: includes/modules/form/module-form-action-user.php:1849
+#: includes/modules/form/module-form-action-user.php:1893
 msgid "Log user once created"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1153
-#: includes/modules/form/module-form-shortcode.php:159
+#: includes/modules/form/module-form-fields.php:1141
+#: includes/modules/form/module-form-shortcode.php:168
 #: includes/modules/form/module-form.php:28
 msgid "Form"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1181
+#: includes/modules/form/module-form-fields.php:1169
 #: pro/includes/field-groups/field-group-ui.php:54
 msgid "General"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1241
+#: includes/modules/form/module-form-fields.php:1229
 #: includes/modules/form/module-form.php:62
 msgid "Actions"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1244
+#: includes/modules/form/module-form-fields.php:1232
 msgid "Add actions on form submission"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1254
+#: includes/modules/form/module-form-fields.php:1242
 msgid "Add action"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1280
+#: includes/modules/form/module-form-fields.php:1268
 msgid "Field groups locations rules"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1283
+#: includes/modules/form/module-form-fields.php:1271
 msgid "Apply field groups locations rules on front-end display"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1299
+#: includes/modules/form/module-form-fields.php:1287
 msgid "Honeypot"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1302
+#: includes/modules/form/module-form-fields.php:1290
 msgid ""
 "Whether to include a hidden input field to capture non human form "
 "submission. Defaults to true."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1319
+#: includes/modules/form/module-form-fields.php:1307
 msgid "Kses"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1322
+#: includes/modules/form/module-form-fields.php:1310
 msgid ""
 "Whether or not to sanitize all $_POST data with the wp_kses_post() function. "
 "Defaults to true."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1339
+#: includes/modules/form/module-form-fields.php:1327
 msgid "Uploader"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1342
+#: includes/modules/form/module-form-fields.php:1330
 msgid ""
 "Whether to use the WP uploader or a basic input for image and file fields. "
 "Defaults to 'wp'."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1352
+#: includes/modules/form/module-form-fields.php:1340
 msgid "WordPress"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1369
+#: includes/modules/form/module-form-fields.php:1357
 #: pro/includes/fields/field-post-field.php:45
 msgid "Attributes"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1385
+#: includes/modules/form/module-form-fields.php:1373
 msgid "Form attributes"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1388
+#: includes/modules/form/module-form-fields.php:1376
 msgid "Attributes settings related to the form."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1465
+#: includes/modules/form/module-form-fields.php:1453
 msgid "Fields attributes"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1468
+#: includes/modules/form/module-form-fields.php:1456
 msgid "Attributes settings related to the fields."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1560
+#: includes/modules/form/module-form-fields.php:1548
 #: pro/includes/fields/field-flexible-content-grid.php:190
 msgid "Top"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1561
+#: includes/modules/form/module-form-fields.php:1549
 #: pro/includes/fields/field-flexible-content-grid.php:162
 msgid "Left"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1585
+#: includes/modules/form/module-form-fields.php:1573
 msgid "Field"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1586
+#: includes/modules/form/module-form-fields.php:1574
 msgid "Above field"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1599
-#: includes/modules/form/module-form-fields.php:1647
+#: includes/modules/form/module-form-fields.php:1587
+#: includes/modules/form/module-form-fields.php:1635
 msgid "Submit button"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1602
+#: includes/modules/form/module-form-fields.php:1590
 msgid "Whether or not to create a form submit button. Defaults to true"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1619
+#: includes/modules/form/module-form-fields.php:1607
 msgid "Submit value"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1622
+#: includes/modules/form/module-form-fields.php:1610
 msgid "The text displayed on the submit button"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1650
+#: includes/modules/form/module-form-fields.php:1638
 msgid "HTML used to render the submit button."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1674
+#: includes/modules/form/module-form-fields.php:1662
 msgid "Submit spinner"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1677
+#: includes/modules/form/module-form-fields.php:1665
 msgid "HTML used to render the submit button loading spinner."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1721
+#: includes/modules/form/module-form-fields.php:1709
 msgid "Form render"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1724
+#: includes/modules/form/module-form-fields.php:1712
 msgid "Render customized form HTML. Leave empty to render form normally."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1725
+#: includes/modules/form/module-form-fields.php:1713
 msgid "Render field group:"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1726
+#: includes/modules/form/module-form-fields.php:1714
 msgid "Render field:"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1727
+#: includes/modules/form/module-form-fields.php:1715
 msgid "Render all fields:"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1728
+#: includes/modules/form/module-form-fields.php:1716
 msgid "Render submit button:"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1764
+#: includes/modules/form/module-form-fields.php:1752
 msgid "Hide general error"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1767
+#: includes/modules/form/module-form-fields.php:1755
 msgid ""
 "Hide the general error message: \"Validation failed. 1 field requires "
 "attention\""
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1784
+#: includes/modules/form/module-form-fields.php:1772
 msgid "Hide successful re-validation"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1787
+#: includes/modules/form/module-form-fields.php:1775
 msgid ""
 "Hide \"Validation successful\" notice when an error has been previously "
 "thrown"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1812
+#: includes/modules/form/module-form-fields.php:1800
 msgid "Hide confirmation on exit"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1815
+#: includes/modules/form/module-form-fields.php:1803
 msgid "Do not prompt user on page refresh"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1832
+#: includes/modules/form/module-form-fields.php:1820
 msgid "General error messages"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1835
+#: includes/modules/form/module-form-fields.php:1823
 msgid "Customize general error messages."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1937
+#: includes/modules/form/module-form-fields.php:1925
 msgid "Fields errors position"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1940
+#: includes/modules/form/module-form-fields.php:1928
 msgid "Choose where to display field errors"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1950
+#: includes/modules/form/module-form-fields.php:1938
 #: pro/includes/fields-settings/instructions.php:53
 msgid "Below fields"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1951
+#: includes/modules/form/module-form-fields.php:1939
 msgid "Group errors"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1952
+#: includes/modules/form/module-form-fields.php:1940
 msgid "Hide errors"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1964
+#: includes/modules/form/module-form-fields.php:1952
 msgid "Fields errors class"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1967
+#: includes/modules/form/module-form-fields.php:1955
 msgid "Add class to the error message"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:1996
+#: includes/modules/form/module-form-fields.php:1984
 msgid "Success"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2012
+#: includes/modules/form/module-form-fields.php:2000
 msgid "Redirection"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2015
+#: includes/modules/form/module-form-fields.php:2003
 msgid "The URL to be redirected to after the form is submitted."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2015
+#: includes/modules/form/module-form-fields.php:2003
 msgid "This setting is deprecated, use the new \"Redirect Action\" instead."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2033
+#: includes/modules/form/module-form-fields.php:2021
 msgid "Hide form"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2036
+#: includes/modules/form/module-form-fields.php:2024
 msgid "Hide form on successful submission"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2060
+#: includes/modules/form/module-form-fields.php:2048
 msgid "Scroll to message"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2063
+#: includes/modules/form/module-form-fields.php:2051
 msgid "Scroll to message on success"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2090
+#: includes/modules/form/module-form-fields.php:2078
 msgid "Apply shortcodes to success message"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2114
+#: includes/modules/form/module-form-fields.php:2102
 msgid "Success message"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2117
+#: includes/modules/form/module-form-fields.php:2105
 msgid "The message displayed above the form after the submission."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2134
+#: includes/modules/form/module-form-fields.php:2122
 #: includes/modules/form/module-form.php:113
 msgid "Form updated"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2143
+#: includes/modules/form/module-form-fields.php:2131
 msgid "Success wrapper HTML"
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2146
+#: includes/modules/form/module-form-fields.php:2134
 msgid "HTML used to render the updated message."
 msgstr ""
 
-#: includes/modules/form/module-form-fields.php:2147
+#: includes/modules/form/module-form-fields.php:2135
 #, php-format
 msgid ""
 "If used, you have to include the following code <code>%s</code> to print the "
 "actual \"Success message\" above."
 msgstr ""
 
-#: includes/modules/form/module-form-front-hooks.php:320
+#: includes/modules/form/module-form-front-hooks.php:325
 #: includes/modules/form/module-form.php:103
 msgid "Validation failed"
 msgstr ""
 
-#: includes/modules/form/module-form-front-render.php:307
+#: includes/modules/form/module-form-front-render.php:333
 msgid "Validate Email"
 msgstr ""
 
@@ -4041,7 +4105,6 @@ msgstr ""
 msgid "Edit Form"
 msgstr ""
 
-#: includes/modules/form/module-form.php:31
 #: includes/modules/form/module-form.php:32
 msgid "New Form"
 msgstr ""
@@ -4077,7 +4140,7 @@ msgid "%s forms exported"
 msgstr ""
 
 #: includes/modules/form/module-form.php:45
-#: pro/includes/modules/template/module-template.php:42
+#: pro/includes/modules/template/module-template.php:43
 msgid ""
 "It is recommended to include this code within the <code>acfe/init</code> "
 "hook."
@@ -4114,52 +4177,52 @@ msgstr ""
 msgid "%d fields require attention"
 msgstr ""
 
-#: includes/modules/form/module-form.php:262
-#: includes/modules/form/module-form.php:301
+#: includes/modules/form/module-form.php:263
+#: includes/modules/form/module-form.php:302
 msgid "Integration"
 msgstr ""
 
-#: includes/modules/form/module-form.php:302
+#: includes/modules/form/module-form.php:303
 msgid "Template Tags"
 msgstr ""
 
-#: includes/modules/form/module-form.php:303
+#: includes/modules/form/module-form.php:304
 msgid "Hooks"
 msgstr ""
 
-#: includes/modules/form/module-form.php:304
+#: includes/modules/form/module-form.php:305
 msgid "Helpers"
 msgstr ""
 
-#: includes/modules/form/module-form.php:310
+#: includes/modules/form/module-form.php:311
 msgid "Guides"
 msgstr ""
 
-#: includes/modules/form/module-form.php:316
+#: includes/modules/form/module-form.php:317
 msgid "Dummy Title & Content Fields"
 msgstr ""
 
-#: includes/modules/form/module-form.php:317
+#: includes/modules/form/module-form.php:318
 msgid "Hide a Field on Front-End"
 msgstr ""
 
-#: includes/modules/form/module-form.php:318
+#: includes/modules/form/module-form.php:319
 msgid "Passing Data to a Form"
 msgstr ""
 
-#: includes/modules/form/module-form.php:319
+#: includes/modules/form/module-form.php:320
 msgid "Using Actions Output Data"
 msgstr ""
 
-#: includes/modules/form/module-form.php:331
+#: includes/modules/form/module-form.php:332
 msgid "Shortcodes"
 msgstr ""
 
-#: includes/modules/form/module-form.php:346
+#: includes/modules/form/module-form.php:347
 msgid "PHP code"
 msgstr ""
 
-#: includes/modules/form/module-form.php:743
+#: includes/modules/form/module-form.php:819
 msgid "This form name already exists"
 msgstr ""
 
@@ -4173,36 +4236,36 @@ msgstr ""
 msgid "No options avaliable."
 msgstr ""
 
-#: includes/modules/option/module-option-table.php:225
+#: includes/modules/option/module-option-table.php:220
 #: pro/includes/modules/dev/module-dev-metabox.php:78
-#: pro/includes/modules/dev/module-dev-metabox.php:170
-#: pro/includes/modules/dev/module-dev-metabox.php:239
-#: pro/includes/modules/dev/module-dev-metabox.php:300
-#: pro/includes/modules/dev/module-dev-metabox.php:347
-#: pro/includes/modules/dev/module-dev-metabox.php:405
-#: pro/includes/modules/dev/module-dev-metabox.php:463
-#: pro/includes/modules/dev/module-dev-metabox.php:519
-#: pro/includes/modules/dev/module-dev-metabox.php:574
+#: pro/includes/modules/dev/module-dev-metabox.php:169
+#: pro/includes/modules/dev/module-dev-metabox.php:238
+#: pro/includes/modules/dev/module-dev-metabox.php:304
+#: pro/includes/modules/dev/module-dev-metabox.php:351
+#: pro/includes/modules/dev/module-dev-metabox.php:409
+#: pro/includes/modules/dev/module-dev-metabox.php:467
+#: pro/includes/modules/dev/module-dev-metabox.php:523
+#: pro/includes/modules/dev/module-dev-metabox.php:578
 msgid "ID"
 msgstr ""
 
-#: includes/modules/option/module-option.php:80
+#: includes/modules/option/module-option.php:79
 msgid "Option has been deleted"
 msgstr ""
 
-#: includes/modules/option/module-option.php:85
+#: includes/modules/option/module-option.php:84
 msgid "Options have been deleted"
 msgstr ""
 
-#: includes/modules/option/module-option.php:90
+#: includes/modules/option/module-option.php:89
 msgid "Option has been updated"
 msgstr ""
 
-#: includes/modules/option/module-option.php:95
+#: includes/modules/option/module-option.php:94
 msgid "Option has been added"
 msgstr ""
 
-#: includes/modules/option/module-option.php:523
+#: includes/modules/option/module-option.php:536
 #: pro/includes/forms/form-dashboard.php:144
 msgid "Edit field group"
 msgstr ""
@@ -4418,8 +4481,8 @@ msgid "Test Drive"
 msgstr ""
 
 #: includes/modules/performance/module-performance-ui.php:85
-#: pro/includes/fields/field-payment.php:384
-#: pro/includes/fields/field-payment.php:1423
+#: pro/includes/fields/field-payment.php:409
+#: pro/includes/fields/field-payment.php:1813
 #: pro/includes/modules/script/module-script-performance-converter.php:165
 msgid "Production"
 msgstr ""
@@ -5112,7 +5175,7 @@ msgid "Hint: Shift+click to bypass this prompt"
 msgstr ""
 
 #: pro/assets/js/acfe-pro-field-group.js:234
-#: pro/includes/fields/field-flexible-content-locations.php:407
+#: pro/includes/fields/field-flexible-content-locations.php:409
 msgid "or"
 msgstr ""
 
@@ -5124,45 +5187,49 @@ msgstr ""
 msgid "No toggle fields available"
 msgstr ""
 
-#: pro/assets/js/acfe-pro-input.js:771 pro/assets/js/acfe-pro-input.js:833
+#: pro/assets/js/acfe-pro-input.js:733 pro/assets/js/acfe-pro-input.js:795
 #, javascript-format
 msgid "Location not found: %s"
 msgstr ""
 
-#: pro/assets/js/acfe-pro-input.js:1235 pro/assets/js/acfe-pro-input.js:1324
+#: pro/assets/js/acfe-pro-input.js:1193 pro/assets/js/acfe-pro-input.js:1282
 msgid "An error has occurred. Please try again."
 msgstr ""
 
-#: pro/assets/js/acfe-pro-input.js:1306
+#: pro/assets/js/acfe-pro-input.js:1264
 msgid "Processing..."
 msgstr ""
 
-#: pro/assets/js/acfe-pro-input.js:1805
+#: pro/assets/js/acfe-pro-input.js:1763
 msgid "Copied!"
 msgstr ""
 
-#: pro/assets/js/acfe-pro-input.js:2455
-#: pro/includes/modules/script/module-script.php:291
+#: pro/assets/js/acfe-pro-input.js:2413
+#: pro/includes/modules/script/module-script.php:294
 msgid "Clear"
 msgstr ""
 
-#: pro/assets/js/acfe-pro-input.js:2821
+#: pro/assets/js/acfe-pro-input.js:2779
 msgid "Maximum items reached ({max} items)"
 msgstr ""
 
-#: pro/assets/js/acfe-pro-input.js:3431
+#: pro/assets/js/acfe-pro-input.js:3392
 msgid "This field has a limit of {max} {label} {identifier}"
 msgstr ""
 
-#: pro/assets/js/acfe-pro-input.js:3432
+#: pro/assets/js/acfe-pro-input.js:3393
 #: pro/includes/fields/field-flexible-content-locations.php:336
 msgid "layout"
 msgid_plural "layouts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pro/assets/js/acfe-pro-input.js:6058
+#: pro/assets/js/acfe-pro-input.js:6023
 msgid "OK"
+msgstr ""
+
+#: pro/includes/admin/settings-ui.php:65
+msgid "Settings saved."
 msgstr ""
 
 #: pro/includes/admin/tools/rewrite-rules-export.php:15
@@ -5175,23 +5242,23 @@ msgstr ""
 msgid "Rewrite rules exported."
 msgstr ""
 
-#: pro/includes/admin/tools/settings-export.php:15
+#: pro/includes/admin/tools/settings-export.php:19
 msgid "Export Settings"
 msgstr ""
 
-#: pro/includes/admin/tools/settings-export.php:42
-#: pro/includes/admin/tools/settings-export.php:48
-#: pro/includes/admin/tools/settings-export.php:82
+#: pro/includes/admin/tools/settings-export.php:46
+#: pro/includes/admin/tools/settings-export.php:52
+#: pro/includes/admin/tools/settings-export.php:86
 msgid "Export ACF Settings"
 msgstr ""
 
-#: pro/includes/admin/tools/settings-export.php:89
+#: pro/includes/admin/tools/settings-export.php:93
 msgid ""
 "You can copy and paste the following code to your theme's functions.php file "
 "or include it within an external file."
 msgstr ""
 
-#: pro/includes/admin/tools/settings-export.php:243
+#: pro/includes/admin/tools/settings-export.php:247
 msgid "Settings exported."
 msgstr ""
 
@@ -5206,6 +5273,282 @@ msgstr ""
 
 #: pro/includes/admin/tools/settings-import.php:79
 msgid "Settings imported."
+msgstr ""
+
+#: pro/includes/admin/updates/updater-config.php:121
+msgid ""
+"The license key defined in wp-config.php has been activated. Updates are now "
+"enabled."
+msgstr ""
+
+#: pro/includes/admin/updates/updater-config.php:282
+msgid ""
+"The license key defined in wp-config.php has changed, but the previous "
+"license key could not be deactivated."
+msgstr ""
+
+#: pro/includes/admin/updates/updater-config.php:320
+#: pro/includes/admin/updates/updates-legacy.php:270
+msgid "Check again"
+msgstr ""
+
+#: pro/includes/admin/updates/updater-connector.php:311
+msgid "Your license key has expired."
+msgstr ""
+
+#: pro/includes/admin/updates/updater-connector.php:319
+msgid "Your license key has been disabled."
+msgstr ""
+
+#: pro/includes/admin/updates/updater-connector.php:326
+msgid "Licence key invalid."
+msgstr ""
+
+#: pro/includes/admin/updates/updater-connector.php:334
+msgid "Your license is not active for this URL."
+msgstr ""
+
+#: pro/includes/admin/updates/updater-connector.php:341
+msgid "This appears to be an invalid license key for ACF Extended Pro."
+msgstr ""
+
+#: pro/includes/admin/updates/updater-connector.php:348
+msgid "Your license key has reached its activation limit."
+msgstr ""
+
+#: pro/includes/admin/updates/updater-connector.php:355
+msgid "Too many requests. Please try again later."
+msgstr ""
+
+#: pro/includes/admin/updates/updater-connector.php:362
+#: pro/includes/admin/updates/updates.php:147
+msgid "An error occurred, please try again."
+msgstr ""
+
+#. translators: the plugin name.
+#: pro/includes/admin/updates/updater.php:297
+#, php-format
+msgid "There is a new version of %1$s available."
+msgstr ""
+
+#: pro/includes/admin/updates/updater.php:303
+msgid "Contact your network administrator to install the update."
+msgstr ""
+
+#. translators: 1: opening anchor tag, do not translate 2. the new plugin version 3. closing anchor tag, do not translate.
+#: pro/includes/admin/updates/updater.php:308
+#, php-format
+msgid "%1$sView version %2$s details%3$s."
+msgstr ""
+
+#: pro/includes/admin/updates/updater.php:316
+#, php-format
+msgid "%1$sView version %2$s details%3$s or %4$supdate now%5$s."
+msgstr ""
+
+#: pro/includes/admin/updates/updater.php:327
+msgid "Update now."
+msgstr ""
+
+#: pro/includes/admin/updates/updater.php:571
+msgid "You do not have permission to install plugin updates"
+msgstr ""
+
+#: pro/includes/admin/updates/updater.php:571
+msgid "Error"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:214
+#: pro/includes/admin/updates/updates.php:582
+msgid "Deactivate License"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:214
+#: pro/includes/admin/updates/updates.php:582
+msgid "Activate License"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:260
+msgid "ACF Extended: License Information"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:266
+#: pro/includes/admin/updates/updates.php:178
+#: pro/includes/admin/updates/updates.php:603
+msgid "Your license key is defined in wp-config.php."
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:281
+#: pro/includes/admin/updates/updates-legacy.php:305
+#: pro/includes/admin/updates/updates-legacy.php:327
+#: pro/includes/admin/updates/updates.php:596
+msgid "License Key"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:297
+#: pro/includes/admin/updates/updates.php:584
+msgid "Manage License"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:303
+#: pro/includes/admin/updates/updates-legacy.php:321
+#, php-format
+msgid ""
+"To unlock updates, please enter your license key below. If you don't have a "
+"licence key, please see <a href=\"%s\" target=\"_blank\">details & pricing</"
+"a>."
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:358
+#, php-format
+msgid "Don't have an ACF PRO license? %s"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:381
+#: pro/includes/admin/updates/updates.php:641
+msgid "License Status"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:389
+#: pro/includes/admin/updates/updates.php:586
+msgid "View pricing & purchase"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:401
+msgid "ACF Extended: Update Information"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:408
+msgid "Current Version"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:417
+#: pro/includes/admin/updates/updates.php:705
+#: pro/includes/admin/updates/updates.php:807
+msgid "Latest Version"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:426
+msgid "Update Available"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:436
+#: pro/includes/admin/updates/updates-legacy.php:482
+msgid "Update Plugin"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:439
+#: pro/includes/admin/updates/updates-legacy.php:485
+msgid "Please enter your license key above to unlock updates"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:448
+msgid "Check Again"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:458
+msgid "Changelog"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:489
+#: pro/includes/admin/updates/updates.php:751
+msgid "Check For Updates"
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:530
+msgid "<b>Licence key activated</b>. Updates are now enabled."
+msgstr ""
+
+#: pro/includes/admin/updates/updates-legacy.php:534
+#: pro/includes/admin/updates/updates.php:296
+msgid "License key deactivated."
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:148
+msgid "Checking for updates"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:166
+msgid "Sorry, you do not have permission to do that."
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:172
+msgid "Invalid nonce."
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:246
+msgid "Invalid action."
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:277
+#: pro/includes/admin/updates/updates.php:323
+msgid "License key activated. Updates are now enabled."
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:420
+msgid "Enter your license key to unlock updates"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:422
+msgid "Update ACF Extended Pro in Network Admin"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:608
+msgid "Recheck License"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:622
+msgid "Enter your license key"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:659
+msgid "Don't have an ACF Extended Pro license?"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:683
+msgid "N/A"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:684
+#, php-format
+msgid "View version %s details"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:694
+msgid "Installed Version"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:716
+msgid "Update Status"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:725
+msgid "A new version of ACF Extended Pro is available"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:737
+#: pro/includes/admin/updates/updates.php:741
+msgid "Update Now"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:779
+msgid "Could not connect to the update server"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:786
+msgid "No update available"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:799
+msgid "See All Updates"
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:819
+msgid "No changelog available."
+msgstr ""
+
+#: pro/includes/admin/updates/updates.php:862
+msgid "Opens in a new tab"
 msgstr ""
 
 #: pro/includes/field-groups/field-group-hide-on-screen.php:40
@@ -5276,84 +5619,84 @@ msgid "Restrict user roles that are allowed to view and use this feature"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:109
-#: pro/includes/fields/field-ai-chat.php:514
+#: pro/includes/fields/field-ai-chat.php:509
 msgid "Placeholder Prompt"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:110
-#: pro/includes/fields/field-ai-chat.php:515
+#: pro/includes/fields/field-ai-chat.php:510
 msgid "Appears within the prompt input"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:126
-#: pro/includes/fields/field-ai-chat.php:522
+#: pro/includes/fields/field-ai-chat.php:517
 msgid "Default Prompt"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:127
-#: pro/includes/fields/field-ai-chat.php:523
+#: pro/includes/fields/field-ai-chat.php:518
 msgid "Appears as the default prompt"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:143
-#: pro/includes/fields/field-ai-chat.php:530
+#: pro/includes/fields/field-ai-chat.php:525
 msgid "Default Agent Message"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:144
-#: pro/includes/fields/field-ai-chat.php:531
+#: pro/includes/fields/field-ai-chat.php:526
 msgid "The default message displayed in the field"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:161
-#: pro/includes/fields/field-ai-chat.php:539
+#: pro/includes/fields/field-ai-chat.php:534
 msgid "Agent Instruction"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:162
-#: pro/includes/fields/field-ai-chat.php:540
+#: pro/includes/fields/field-ai-chat.php:535
 msgid "Gives the agent instructions and context"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:165
-#: pro/includes/fields/field-ai-chat.php:543
+#: pro/includes/fields/field-ai-chat.php:538
 msgid "I am a WordPress expert and I want to assist you."
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:179
-#: pro/includes/fields/field-ai-chat.php:548
+#: pro/includes/fields/field-ai-chat.php:543
 msgid "Chat History"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:185
-#: pro/includes/fields/field-ai-chat.php:554
+#: pro/includes/fields/field-ai-chat.php:549
 msgid "Persistent"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:186
-#: pro/includes/fields/field-ai-chat.php:555
+#: pro/includes/fields/field-ai-chat.php:550
 msgid "Clear on exit"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:201
-#: pro/includes/fields/field-ai-chat.php:582
-#: pro/includes/fields/field-ai-chat.php:588
+#: pro/includes/fields/field-ai-chat.php:577
+#: pro/includes/fields/field-ai-chat.php:583
 msgid "Modal"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:280
-#: pro/includes/fields/field-ai-chat.php:666
+#: pro/includes/fields/field-ai-chat.php:661
 #: pro/includes/fields/field-flexible-content-grid.php:16
 msgid "Auto"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:290
-#: pro/includes/fields/field-ai-chat.php:676
+#: pro/includes/fields/field-ai-chat.php:671
 msgid "Provider"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:291
-#: pro/includes/fields/field-ai-chat.php:677
+#: pro/includes/fields/field-ai-chat.php:672
 #, php-format
 msgid ""
 "Choose the provider to use. You can set up your providers in the <a "
@@ -5361,27 +5704,27 @@ msgid ""
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:309
-#: pro/includes/fields/field-ai-chat.php:686
+#: pro/includes/fields/field-ai-chat.php:681
 msgid "Text: Model Preference"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:332
-#: pro/includes/fields/field-ai-chat.php:746
+#: pro/includes/fields/field-ai-chat.php:741
 msgid "Request"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:345
-#: pro/includes/fields/field-ai-chat.php:759
+#: pro/includes/fields/field-ai-chat.php:754
 msgid "Timeout"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:362
-#: pro/includes/fields/field-ai-chat.php:775
+#: pro/includes/fields/field-ai-chat.php:770
 msgid "Max Tokens"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:389
-#: pro/includes/fields/field-ai-chat.php:794
+#: pro/includes/fields/field-ai-chat.php:789
 #: pro/includes/fields/field-block-editor.php:85
 #: pro/includes/fields/field-block-editor.php:106
 #: pro/includes/fields/field-wysiwyg.php:97
@@ -5391,17 +5734,17 @@ msgid "Height"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:402
-#: pro/includes/fields/field-ai-chat.php:807
+#: pro/includes/fields/field-ai-chat.php:802
 msgid "Minimum"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:418
-#: pro/includes/fields/field-ai-chat.php:823
+#: pro/includes/fields/field-ai-chat.php:818
 msgid "Maximum"
 msgstr ""
 
 #: pro/includes/fields-settings/ai-fill.php:434
-#: pro/includes/fields/field-ai-chat.php:839
+#: pro/includes/fields/field-ai-chat.php:834
 msgid "Prompt"
 msgstr ""
 
@@ -5439,155 +5782,160 @@ msgid_plural "%s allows a maximum of %s selections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pro/includes/fields-settings/required.php:22
+#: pro/includes/fields-settings/required.php:32
 msgid "Required Message"
+msgstr ""
+
+#: pro/includes/fields-settings/required.php:33
+#, php-format
+msgid "You may use %s to include the field label"
 msgstr ""
 
 #: pro/includes/fields-settings/visibility.php:44
 msgid "Field Visibility"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:19
-#: pro/includes/fields/field-address.php:119
+#: pro/includes/fields/field-address.php:21
+#: pro/includes/fields/field-address.php:121
 msgid "Address"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:23
-#: pro/includes/fields/field-address.php:90
+#: pro/includes/fields/field-address.php:25
+#: pro/includes/fields/field-address.php:92
 msgid "Search for address..."
 msgstr ""
 
-#: pro/includes/fields/field-address.php:39
+#: pro/includes/fields/field-address.php:41
 msgid "Full Address"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:41
+#: pro/includes/fields/field-address.php:43
 msgid "Street Number"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:42
+#: pro/includes/fields/field-address.php:44
 msgid "Street Name"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:43
+#: pro/includes/fields/field-address.php:45
 msgid "City"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:44
+#: pro/includes/fields/field-address.php:46
 msgid "State"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:45
+#: pro/includes/fields/field-address.php:47
 msgid "State (code)"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:46
+#: pro/includes/fields/field-address.php:48
 msgid "Post code"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:47
+#: pro/includes/fields/field-address.php:49
 msgid "Country"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:48
+#: pro/includes/fields/field-address.php:50
 msgid "Country (code)"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:49
+#: pro/includes/fields/field-address.php:51
 msgid "Place ID"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:50
+#: pro/includes/fields/field-address.php:52
 msgid "Latitutde"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:51
+#: pro/includes/fields/field-address.php:53
 msgid "Longitude"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:95
+#: pro/includes/fields/field-address.php:97
 #: pro/includes/fields/field-countries.php:123
 #: pro/includes/fields/field-phone-number.php:177
 msgid "Allow Countries"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:96
+#: pro/includes/fields/field-address.php:98
 msgid "Limit the search to specific countries"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:106
+#: pro/includes/fields/field-address.php:108
 #: pro/includes/fields/field-countries.php:134
 msgid "All Countries"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:111
+#: pro/includes/fields/field-address.php:113
 msgid "Search Type"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:112
+#: pro/includes/fields/field-address.php:114
 msgid "Choose the allowed search type"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:118
+#: pro/includes/fields/field-address.php:120
 msgid "Geocode (non-business)"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:120
+#: pro/includes/fields/field-address.php:122
 msgid "Regions"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:121
+#: pro/includes/fields/field-address.php:123
 msgid "Cities"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:122
+#: pro/includes/fields/field-address.php:124
 msgid "Business"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:128
+#: pro/includes/fields/field-address.php:130
 msgid "Allow Geolocation"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:129
+#: pro/includes/fields/field-address.php:131
 msgid "Allow the user to find their current location"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:137
+#: pro/includes/fields/field-address.php:139
 msgid "Allow Custom Address"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:138
+#: pro/includes/fields/field-address.php:140
 msgid "Allow the user to enter an address not found in the Google Places API"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:164
+#: pro/includes/fields/field-address.php:166
 #: pro/includes/fields/field-google-map.php:317
 msgid "API Key"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:172
+#: pro/includes/fields/field-address.php:174
 msgid "Individual Sub Fields"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:175
+#: pro/includes/fields/field-address.php:177
 msgid ""
 "Choose which address component should be also saved as an individual sub "
 "field"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:177
+#: pro/includes/fields/field-address.php:179
 msgid "+ Add Subfield"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:325
+#: pro/includes/fields/field-address.php:327
 msgid "Search"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:327
+#: pro/includes/fields/field-address.php:329
 msgid "Clear location"
 msgstr ""
 
-#: pro/includes/fields/field-address.php:329
+#: pro/includes/fields/field-address.php:331
 msgid "Find current location"
 msgstr ""
 
@@ -5595,64 +5943,64 @@ msgstr ""
 msgid "AI Chat"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:243
+#: pro/includes/fields/field-ai-chat.php:238
 msgid "Something went wrong."
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:274
+#: pro/includes/fields/field-ai-chat.php:269
 msgid "Invalid command"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:308
-#: pro/includes/fields/field-ai-chat.php:376
+#: pro/includes/fields/field-ai-chat.php:303
+#: pro/includes/fields/field-ai-chat.php:371
 msgid "No provider/model available for text generation."
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:436
-#: pro/includes/fields/field-ai-chat.php:474
+#: pro/includes/fields/field-ai-chat.php:431
+#: pro/includes/fields/field-ai-chat.php:469
 msgid "No provider/model available for image generation."
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:561
+#: pro/includes/fields/field-ai-chat.php:556
 msgid "Allowed Mode"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:567
+#: pro/includes/fields/field-ai-chat.php:562
 msgid "Text"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:568
+#: pro/includes/fields/field-ai-chat.php:563
 #: pro/includes/fields/field-image-selector.php:121
 msgid "Image"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:569
+#: pro/includes/fields/field-ai-chat.php:564
 msgid "Text & Image"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:575
+#: pro/includes/fields/field-ai-chat.php:570
 msgid "Display"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:576
+#: pro/includes/fields/field-ai-chat.php:571
 msgid "How the chat should be displayed"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:581
+#: pro/includes/fields/field-ai-chat.php:576
 msgid "Inline"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:601
-#: pro/includes/fields/field-ai-chat.php:999
+#: pro/includes/fields/field-ai-chat.php:596
+#: pro/includes/fields/field-ai-chat.php:1015
 msgid "Open Chat"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:716
+#: pro/includes/fields/field-ai-chat.php:711
 msgid "Image: Model Preference"
 msgstr ""
 
-#: pro/includes/fields/field-ai-chat.php:982
-#: pro/includes/fields/field-ai-chat.php:1021
+#: pro/includes/fields/field-ai-chat.php:998
+#: pro/includes/fields/field-ai-chat.php:1037
 msgid "Clear history"
 msgstr ""
 
@@ -5739,22 +6087,22 @@ msgstr ""
 msgid "+ Add block"
 msgstr ""
 
-#: pro/includes/fields/field-block-editor.php:622
+#: pro/includes/fields/field-block-editor.php:629
 msgctxt "CSS Font Family for Editor Font"
 msgid "Noto Serif"
 msgstr ""
 
-#: pro/includes/fields/field-block-editor.php:654
+#: pro/includes/fields/field-block-editor.php:661
 #: pro/includes/fields/field-image-sizes.php:62
 #: pro/includes/fields/field-image-sizes.php:111
 msgid "Full Size"
 msgstr ""
 
-#: pro/includes/fields/field-block-editor.php:674
+#: pro/includes/fields/field-block-editor.php:681
 msgid "Add title"
 msgstr ""
 
-#: pro/includes/fields/field-block-editor.php:675
+#: pro/includes/fields/field-block-editor.php:682
 msgid "Start writing or type / to choose a block"
 msgstr ""
 
@@ -6330,15 +6678,15 @@ msgstr ""
 msgid "This field requires at least {min} {label} {identifier}"
 msgstr ""
 
-#: pro/includes/fields/field-flexible-content-locations.php:407
+#: pro/includes/fields/field-flexible-content-locations.php:409
 msgid "Location Rules"
 msgstr ""
 
-#: pro/includes/fields/field-flexible-content-locations.php:439
+#: pro/includes/fields/field-flexible-content-locations.php:441
 msgid "Add rule group"
 msgstr ""
 
-#: pro/includes/fields/field-flexible-content-locations.php:545
+#: pro/includes/fields/field-flexible-content-locations.php:547
 msgid "and"
 msgstr ""
 
@@ -6604,183 +6952,183 @@ msgstr ""
 msgid "Icons"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:20
+#: pro/includes/fields/field-payment.php:44
 msgid "Payment"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:27
+#: pro/includes/fields/field-payment.php:51
 msgid "PayPal Checkout"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:29
+#: pro/includes/fields/field-payment.php:53
 msgid "Pay now"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:54
+#: pro/includes/fields/field-payment.php:78
 msgid "Amount cannot be null"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:55
-#: pro/includes/fields/field-payment.php:56
-#: pro/includes/fields/field-payment.php:57
-#: pro/includes/fields/field-payment.php:59
+#: pro/includes/fields/field-payment.php:79
+#: pro/includes/fields/field-payment.php:80
+#: pro/includes/fields/field-payment.php:81
+#: pro/includes/fields/field-payment.php:83
 msgid "An error has occured"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:58
+#: pro/includes/fields/field-payment.php:82
 msgid "Payment failed"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:60
+#: pro/includes/fields/field-payment.php:84
 msgid "Your card number is invalid"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:61
+#: pro/includes/fields/field-payment.php:85
 msgid "Payment cancelled, please try again"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:93
+#: pro/includes/fields/field-payment.php:118
 msgid "Gateways"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:94
+#: pro/includes/fields/field-payment.php:119
 msgid "Choose your payment gateways"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:107
-#: pro/includes/fields/field-payment.php:489
-#: pro/includes/fields/field-payment.php:1457
+#: pro/includes/fields/field-payment.php:132
+#: pro/includes/fields/field-payment.php:514
+#: pro/includes/fields/field-payment.php:1848
 msgid "Amount"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:108
+#: pro/includes/fields/field-payment.php:133
 msgid "The amount to charge"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:116
+#: pro/includes/fields/field-payment.php:141
 msgid "Currency"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:117
+#: pro/includes/fields/field-payment.php:142
 msgid "The currency to use"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:130
+#: pro/includes/fields/field-payment.php:155
 msgid "A description attached to the payment. Useful for displaying to users"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:137
+#: pro/includes/fields/field-payment.php:162
 msgid "Paypal Button"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:138
+#: pro/includes/fields/field-payment.php:163
 msgid "The paypal checkout button text"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:152
+#: pro/includes/fields/field-payment.php:177
 msgid "Display Button"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:241
+#: pro/includes/fields/field-payment.php:266
 msgid "Stripe: Hide Postal Code"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:242
+#: pro/includes/fields/field-payment.php:267
 msgid ""
 "Hide Stripe's postal code field validation which can be displayed in "
 "specific cases"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:257
+#: pro/includes/fields/field-payment.php:282
 msgid "Stripe Test API"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:258
+#: pro/includes/fields/field-payment.php:283
 msgid "Your Stripe Test API Keys"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:271
-#: pro/includes/fields/field-payment.php:291
+#: pro/includes/fields/field-payment.php:296
+#: pro/includes/fields/field-payment.php:316
 msgid "Public key"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:277
+#: pro/includes/fields/field-payment.php:302
 msgid "Stripe Production API"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:278
+#: pro/includes/fields/field-payment.php:303
 msgid "Your Stripe Production API Keys"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:297
+#: pro/includes/fields/field-payment.php:322
 msgid "PayPal Test API"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:298
+#: pro/includes/fields/field-payment.php:323
 msgid "Your PayPal Sandbox Credentials"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:321
-#: pro/includes/fields/field-payment.php:361
+#: pro/includes/fields/field-payment.php:346
+#: pro/includes/fields/field-payment.php:386
 msgid "Signature"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:331
-#: pro/includes/fields/field-payment.php:371
+#: pro/includes/fields/field-payment.php:356
+#: pro/includes/fields/field-payment.php:396
 msgid "Merchant ID"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:337
+#: pro/includes/fields/field-payment.php:362
 msgid "PayPal Production API"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:338
+#: pro/includes/fields/field-payment.php:363
 msgid "Your PayPal Production Credentials"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:377
+#: pro/includes/fields/field-payment.php:402
 msgid "Mode"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:378
+#: pro/includes/fields/field-payment.php:403
 msgid "Switch API mode"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:383
-#: pro/includes/fields/field-payment.php:485
-#: pro/includes/fields/field-payment.php:1422
-#: pro/includes/fields/field-payment.php:1456
+#: pro/includes/fields/field-payment.php:408
+#: pro/includes/fields/field-payment.php:510
+#: pro/includes/fields/field-payment.php:1812
+#: pro/includes/fields/field-payment.php:1847
 msgid "Test"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:485
-#: pro/includes/fields/field-payment.php:1456
+#: pro/includes/fields/field-payment.php:510
+#: pro/includes/fields/field-payment.php:1847
 msgid "Gateway"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:494
-#: pro/includes/fields/field-payment.php:1459
+#: pro/includes/fields/field-payment.php:519
+#: pro/includes/fields/field-payment.php:1850
 msgid "Items"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:499
-#: pro/includes/fields/field-payment.php:1461
+#: pro/includes/fields/field-payment.php:524
+#: pro/includes/fields/field-payment.php:1852
 #: pro/includes/fields/field-post-field.php:49
 msgid "Date"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:503
-#: pro/includes/fields/field-payment.php:1462
+#: pro/includes/fields/field-payment.php:528
+#: pro/includes/fields/field-payment.php:1853
 msgid "IP Address"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:507
-#: pro/includes/fields/field-payment.php:1463
+#: pro/includes/fields/field-payment.php:532
+#: pro/includes/fields/field-payment.php:1854
 msgid "Payment ID"
 msgstr ""
 
-#: pro/includes/fields/field-payment.php:511
-#: pro/includes/fields/field-payment.php:512
+#: pro/includes/fields/field-payment.php:536
+#: pro/includes/fields/field-payment.php:537
 msgid "Payment Object"
 msgstr ""
 
@@ -7100,7 +7448,7 @@ msgid "WP Dashboard"
 msgstr ""
 
 #: pro/includes/locations/location-dashboard.php:35
-#: pro/includes/modules/template/module-template-features.php:66
+#: pro/includes/modules/template/module-template-features.php:71
 msgid "is equal to"
 msgstr ""
 
@@ -7447,77 +7795,81 @@ msgid "Deleted meta"
 msgstr ""
 
 #: pro/includes/modules/dev/module-dev-metabox.php:86
-#: pro/includes/modules/dev/module-dev-metabox.php:178
-#: pro/includes/modules/dev/module-dev-metabox.php:247
-#: pro/includes/modules/dev/module-dev-metabox.php:351
-#: pro/includes/modules/dev/module-dev-metabox.php:409
-#: pro/includes/modules/dev/module-dev-metabox.php:467
-#: pro/includes/modules/dev/module-dev-metabox.php:523
-msgid "Object data"
-msgstr ""
-
-#: pro/includes/modules/dev/module-dev-metabox.php:90
-#: pro/includes/modules/dev/module-dev-metabox.php:182
-#: pro/includes/modules/dev/module-dev-metabox.php:251
-#: pro/includes/modules/dev/module-dev-metabox.php:304
+#: pro/includes/modules/dev/module-dev-metabox.php:177
+#: pro/includes/modules/dev/module-dev-metabox.php:246
 #: pro/includes/modules/dev/module-dev-metabox.php:355
 #: pro/includes/modules/dev/module-dev-metabox.php:413
 #: pro/includes/modules/dev/module-dev-metabox.php:471
 #: pro/includes/modules/dev/module-dev-metabox.php:527
-#: pro/includes/modules/dev/module-dev-metabox.php:578
+msgid "Object data"
+msgstr ""
+
+#: pro/includes/modules/dev/module-dev-metabox.php:90
+#: pro/includes/modules/dev/module-dev-metabox.php:181
+#: pro/includes/modules/dev/module-dev-metabox.php:250
+#: pro/includes/modules/dev/module-dev-metabox.php:308
+#: pro/includes/modules/dev/module-dev-metabox.php:359
+#: pro/includes/modules/dev/module-dev-metabox.php:417
+#: pro/includes/modules/dev/module-dev-metabox.php:475
+#: pro/includes/modules/dev/module-dev-metabox.php:531
+#: pro/includes/modules/dev/module-dev-metabox.php:582
 msgid "Meta count"
 msgstr ""
 
 #: pro/includes/modules/dev/module-dev-metabox.php:93
-#: pro/includes/modules/dev/module-dev-metabox.php:185
-#: pro/includes/modules/dev/module-dev-metabox.php:254
-#: pro/includes/modules/dev/module-dev-metabox.php:307
-#: pro/includes/modules/dev/module-dev-metabox.php:358
-#: pro/includes/modules/dev/module-dev-metabox.php:416
-#: pro/includes/modules/dev/module-dev-metabox.php:474
-#: pro/includes/modules/dev/module-dev-metabox.php:530
-#: pro/includes/modules/dev/module-dev-metabox.php:581
+#: pro/includes/modules/dev/module-dev-metabox.php:184
+#: pro/includes/modules/dev/module-dev-metabox.php:253
+#: pro/includes/modules/dev/module-dev-metabox.php:311
+#: pro/includes/modules/dev/module-dev-metabox.php:362
+#: pro/includes/modules/dev/module-dev-metabox.php:420
+#: pro/includes/modules/dev/module-dev-metabox.php:478
+#: pro/includes/modules/dev/module-dev-metabox.php:534
+#: pro/includes/modules/dev/module-dev-metabox.php:585
 msgid "Clean"
 msgstr ""
 
 #: pro/includes/modules/dev/module-dev-metabox.php:99
-#: pro/includes/modules/dev/module-dev-metabox.php:191
-#: pro/includes/modules/dev/module-dev-metabox.php:260
-#: pro/includes/modules/dev/module-dev-metabox.php:313
-#: pro/includes/modules/dev/module-dev-metabox.php:364
-#: pro/includes/modules/dev/module-dev-metabox.php:422
-#: pro/includes/modules/dev/module-dev-metabox.php:480
-#: pro/includes/modules/dev/module-dev-metabox.php:536
-#: pro/includes/modules/dev/module-dev-metabox.php:587
+#: pro/includes/modules/dev/module-dev-metabox.php:190
+#: pro/includes/modules/dev/module-dev-metabox.php:259
+#: pro/includes/modules/dev/module-dev-metabox.php:317
+#: pro/includes/modules/dev/module-dev-metabox.php:368
+#: pro/includes/modules/dev/module-dev-metabox.php:426
+#: pro/includes/modules/dev/module-dev-metabox.php:484
+#: pro/includes/modules/dev/module-dev-metabox.php:540
+#: pro/includes/modules/dev/module-dev-metabox.php:591
 msgid "Performance"
 msgstr ""
 
-#: pro/includes/modules/dev/module-dev-metabox.php:121
+#: pro/includes/modules/dev/module-dev-metabox.php:120
 msgid "Post Object"
 msgstr ""
 
-#: pro/includes/modules/dev/module-dev-metabox.php:196
+#: pro/includes/modules/dev/module-dev-metabox.php:195
 msgid "Term Object"
 msgstr ""
 
-#: pro/includes/modules/dev/module-dev-metabox.php:265
+#: pro/includes/modules/dev/module-dev-metabox.php:242
+msgid "Roles"
+msgstr ""
+
+#: pro/includes/modules/dev/module-dev-metabox.php:264
 msgid "User Object"
 msgstr ""
 
-#: pro/includes/modules/dev/module-dev-metabox.php:369
+#: pro/includes/modules/dev/module-dev-metabox.php:373
 msgid "Options Page Object"
 msgstr ""
 
-#: pro/includes/modules/dev/module-dev-metabox.php:427
-#: pro/includes/modules/dev/module-dev-metabox.php:541
+#: pro/includes/modules/dev/module-dev-metabox.php:431
+#: pro/includes/modules/dev/module-dev-metabox.php:545
 msgid "Post Type Object"
 msgstr ""
 
-#: pro/includes/modules/dev/module-dev-metabox.php:485
+#: pro/includes/modules/dev/module-dev-metabox.php:489
 msgid "Taxonomy Object"
 msgstr ""
 
-#: pro/includes/modules/dev/module-dev-metabox.php:648
+#: pro/includes/modules/dev/module-dev-metabox.php:652
 msgid "Users"
 msgstr ""
 
@@ -7529,11 +7881,11 @@ msgstr ""
 msgid "Which ACF fields should have their values loaded"
 msgstr ""
 
-#: pro/includes/modules/form/module-form-ajax.php:149
+#: pro/includes/modules/form/module-form-ajax.php:161
 msgid "Ajax submission"
 msgstr ""
 
-#: pro/includes/modules/form/module-form-ajax.php:152
+#: pro/includes/modules/form/module-form-ajax.php:164
 msgid "Enable Ajax form submission"
 msgstr ""
 
@@ -7561,7 +7913,7 @@ msgstr ""
 
 #: pro/includes/modules/script/module-script-table.php:28
 #: pro/includes/modules/script/module-script.php:57
-#: pro/includes/modules/script/module-script.php:393
+#: pro/includes/modules/script/module-script.php:396
 msgid "Scripts"
 msgstr ""
 
@@ -7577,29 +7929,29 @@ msgstr ""
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: pro/includes/modules/script/module-script.php:295
+#: pro/includes/modules/script/module-script.php:298
 msgid "Total"
 msgstr ""
 
-#: pro/includes/modules/script/module-script.php:296
+#: pro/includes/modules/script/module-script.php:299
 msgid "Items left"
 msgstr ""
 
-#: pro/includes/modules/script/module-script.php:297
+#: pro/includes/modules/script/module-script.php:300
 msgid "Time left"
 msgstr ""
 
-#: pro/includes/modules/script/module-script.php:298
+#: pro/includes/modules/script/module-script.php:301
 msgid "Timer"
 msgstr ""
 
-#: pro/includes/modules/template/module-template-features.php:50
+#: pro/includes/modules/template/module-template-features.php:55
 #: pro/includes/modules/template/module-template-fields.php:33
 #: pro/includes/modules/template/module-template.php:26
 msgid "Template"
 msgstr ""
 
-#: pro/includes/modules/template/module-template-features.php:83
+#: pro/includes/modules/template/module-template-features.php:88
 msgid "No templates found"
 msgstr ""
 
@@ -7646,212 +7998,62 @@ msgstr ""
 msgid "Edit Template"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:29
+#: pro/includes/modules/template/module-template.php:30
 msgid "New Template"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:30
+#: pro/includes/modules/template/module-template.php:31
 msgid "Template Title"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:35
 #: pro/includes/modules/template/module-template.php:36
+#: pro/includes/modules/template/module-template.php:37
 msgid "Export Templates"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:37
+#: pro/includes/modules/template/module-template.php:38
 msgid "Select Templates"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:38
+#: pro/includes/modules/template/module-template.php:39
 msgid "No template available."
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:39
+#: pro/includes/modules/template/module-template.php:40
 msgid "No templates selected"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:40
+#: pro/includes/modules/template/module-template.php:41
 msgid "1 template exported"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:41
+#: pro/includes/modules/template/module-template.php:42
 #, php-format
 msgid "%s templates exported"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:43
 #: pro/includes/modules/template/module-template.php:44
+#: pro/includes/modules/template/module-template.php:45
 msgid "Import Templates"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:45
+#: pro/includes/modules/template/module-template.php:46
 msgid "1 template imported"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:46
+#: pro/includes/modules/template/module-template.php:47
 #, php-format
 msgid "%s templates imported"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:58
+#: pro/includes/modules/template/module-template.php:59
 msgid "Locations"
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:102
+#: pro/includes/modules/template/module-template.php:103
 msgid "You are currently editing a Dynamic Template."
 msgstr ""
 
-#: pro/includes/modules/template/module-template.php:325
+#: pro/includes/modules/template/module-template.php:338
 msgid "This template already exists"
-msgstr ""
-
-#: pro/includes/updater.php:253
-#, php-format
-msgid ""
-"There is a new version of %1$s available. %2$sView version %3$s details%4$s."
-msgstr ""
-
-#: pro/includes/updater.php:261
-#, php-format
-msgid ""
-"There is a new version of %1$s available. %2$sView version %3$s details%4$s "
-"or %5$supdate now%6$s."
-msgstr ""
-
-#: pro/includes/updater.php:510
-msgid "You do not have permission to install plugin updates"
-msgstr ""
-
-#: pro/includes/updater.php:510
-msgid "Error"
-msgstr ""
-
-#: pro/includes/updates.php:259
-msgid "Deactivate License"
-msgstr ""
-
-#: pro/includes/updates.php:259
-msgid "Activate License"
-msgstr ""
-
-#: pro/includes/updates.php:304
-msgid "ACF Extended: License Information"
-msgstr ""
-
-#: pro/includes/updates.php:314 pro/includes/updates.php:339
-#: pro/includes/updates.php:361
-msgid "License Key"
-msgstr ""
-
-#: pro/includes/updates.php:331
-msgid "Manage License"
-msgstr ""
-
-#: pro/includes/updates.php:337 pro/includes/updates.php:355
-#, php-format
-msgid ""
-"To unlock updates, please enter your license key below. If you don't have a "
-"licence key, please see <a href=\"%s\" target=\"_blank\">details & pricing</"
-"a>."
-msgstr ""
-
-#: pro/includes/updates.php:391
-#, php-format
-msgid "Don't have an ACF PRO license? %s"
-msgstr ""
-
-#: pro/includes/updates.php:414
-msgid "License Status"
-msgstr ""
-
-#: pro/includes/updates.php:422
-msgid "View pricing & purchase"
-msgstr ""
-
-#: pro/includes/updates.php:440
-msgid "ACF Extended: Update Information"
-msgstr ""
-
-#: pro/includes/updates.php:447
-msgid "Current Version"
-msgstr ""
-
-#: pro/includes/updates.php:456
-msgid "Latest Version"
-msgstr ""
-
-#: pro/includes/updates.php:465
-msgid "Update Available"
-msgstr ""
-
-#: pro/includes/updates.php:475 pro/includes/updates.php:502
-msgid "Update Plugin"
-msgstr ""
-
-#: pro/includes/updates.php:478 pro/includes/updates.php:505
-msgid "Please enter your license key above to unlock updates"
-msgstr ""
-
-#: pro/includes/updates.php:487
-msgid "Check Again"
-msgstr ""
-
-#: pro/includes/updates.php:509
-msgid "Check For Updates"
-msgstr ""
-
-#: pro/includes/updates.php:520
-msgid "Changelog"
-msgstr ""
-
-#: pro/includes/updates.php:567
-msgid "An error occurred, please try again."
-msgstr ""
-
-#: pro/includes/updates.php:571
-msgid "Your license key has expired."
-msgstr ""
-
-#: pro/includes/updates.php:575
-msgid "Your license key has been disabled."
-msgstr ""
-
-#: pro/includes/updates.php:579
-msgid "Licence key invalid."
-msgstr ""
-
-#: pro/includes/updates.php:583
-msgid "Your license is not active for this URL."
-msgstr ""
-
-#: pro/includes/updates.php:587
-msgid "This appears to be an invalid license key for ACF Extended Pro."
-msgstr ""
-
-#: pro/includes/updates.php:591
-msgid "Your license key has reached its activation limit."
-msgstr ""
-
-#: pro/includes/updates.php:595
-msgid "<b>Licence key activated</b>. Updates are now enabled."
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-msgid "Advanced Custom Fields: Extended PRO"
-msgstr ""
-
-#. Plugin URI of the plugin/theme
-#. Author URI of the plugin/theme
-msgid "https://www.acf-extended.com"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid ""
-"All-in-one enhancement suite that improves WordPress & Advanced Custom "
-"Fields."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "ACF Extended"
 msgstr ""

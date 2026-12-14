@@ -59,8 +59,8 @@ class acfe_module_form_field_groups{
      */
     function ajax_post_object_choices(){
     
-        // added in js
-        if(!acf_maybe_get_POST('is_form') || !acf_maybe_get_POST('field_key')){
+        // added in js on the form edit screen
+        if(!acf_maybe_get_POST('is_form') || !acf_maybe_get_POST('field_key') || !acf_current_user_can_admin()){
             return;
         }
         
@@ -89,8 +89,8 @@ class acfe_module_form_field_groups{
      */
     function ajax_taxonomy_terms_choices(){
     
-        // added in js
-        if(!acf_maybe_get_POST('is_form') || !acf_maybe_get_POST('field_key')){
+        // added in js on the form edit screen
+        if(!acf_maybe_get_POST('is_form') || !acf_maybe_get_POST('field_key') || !acf_current_user_can_admin()){
             return;
         }
         
@@ -122,8 +122,8 @@ class acfe_module_form_field_groups{
      */
     function ajax_post_author_choices(){
     
-        // added in js
-        if(!acf_maybe_get_POST('is_form') || !acf_maybe_get_POST('field_key')){
+        // added in js on the form edit screen
+        if(!acf_maybe_get_POST('is_form') || !acf_maybe_get_POST('field_key') || !acf_current_user_can_admin()){
             return;
         }
         
@@ -1114,7 +1114,7 @@ class acfe_module_form_field_groups{
             return false;
         }
     
-        _deprecated_function('ACF Extended: "Redirection" Forms setting', '0.8.7.5', "the Redirect Action (See documentation: https://www.acf-extended.com/features/modules/dynamic-forms)");
+        acfe_deprecated_setting('"Redirection" Forms setting', '0.8.7.5', "the Redirect Action (See documentation: https://www.acf-extended.com/features/modules/dynamic-forms)");
         
         return $field;
         

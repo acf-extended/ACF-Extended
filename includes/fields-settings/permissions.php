@@ -23,6 +23,7 @@ class acfe_permissions{
             }
         }
         
+        add_filter('acf/clone_field',   array($this, 'clone_field'), 10, 2);
         add_filter('acf/prepare_field', array($this, 'prepare_field'));
         
     }
@@ -64,6 +65,29 @@ class acfe_permissions{
     
     
     /**
+     * clone_field
+     *
+     * Collect the permissions of every clone the field is cloned through (nested clones included)
+     *
+     * @param $field
+     * @param $clone_field
+     *
+     * @return mixed
+     */
+    function clone_field($field, $clone_field){
+        
+        // clone field has permissions
+        if(!empty($clone_field['acfe_permissions'])){
+            $field['_acfe_clone_permissions'][] = $clone_field['acfe_permissions'];
+        }
+        
+        // return
+        return $field;
+        
+    }
+    
+    
+    /**
      * prepare_field
      *
      * @param $field
@@ -72,33 +96,35 @@ class acfe_permissions{
      */
     function prepare_field($field){
         
-        // default var
-        $target_field = $field;
+        // field permissions
+        if(!empty($field['acfe_permissions']) && !acfe_has_current_user_role($field['acfe_permissions'])){
+            return false;
+        }
         
-        // exception: clone field
+        // clone fields permissions
+        $clone_permissions = acfe_get($field, '_acfe_clone_permissions', array());
+        
+        // outermost clone field: read it again, its permissions may be added by a later acf/load_field filter
+        // or the clone may have been loaded before the clone_field filter was added
         if(!empty($field['_clone']) && acf_is_field_key($field['_clone'])){
             
-            // get clone field
             $clone_field = acf_get_field($field['_clone']);
             
-            // validate
-            if(!empty($clone_field)){
-                $target_field = $clone_field;
+            // clone field has permissions
+            if(!empty($clone_field['acfe_permissions'])){
+                $clone_permissions[] = $clone_field['acfe_permissions'];
             }
             
         }
         
-        // empty permissions: always render field
-        if(empty($target_field['acfe_permissions'])){
-            return $field;
-        }
-        
-        // check current user permissions
-        $has_role = acfe_has_current_user_role($target_field['acfe_permissions']);
-        
-        // bail early
-        if(!$has_role){
-            return false;
+        // loop clone permissions
+        foreach($clone_permissions as $roles){
+            
+            // user doesn't have the role
+            if(!acfe_has_current_user_role($roles)){
+                return false;
+            }
+            
         }
         
         // return field

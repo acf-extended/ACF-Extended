@@ -1138,7 +1138,96 @@ class acfe_field_flexible_content extends acfe_field_extend{
         return $return;
 
     }
-    
+
+
+    /**
+     * restrict_front_input
+     *
+     * acfe/form/restrict_input/type=flexible_content
+     *
+     * Keep rows with a known layout, and the layout sub fields keys + layout state keys in each row
+     * acf saves flexible content sub fields posted by key, then by name
+     *
+     * @param $value
+     * @param $field
+     * @param $form
+     *
+     * @return array
+     */
+    function restrict_front_input($value, $field, $form){
+
+        // no rows
+        if(!is_array($value)){
+            return $value;
+        }
+
+        // vars
+        $field_layouts = acfe_as_array($field['layouts']);
+        $allowed = array('acf_fc_layout', 'acf_fc_layout_disabled', 'acf_fc_layout_custom_label');
+        $layouts = array();
+        $rows = array();
+
+        // loop layouts
+        foreach($field_layouts as $layout){
+
+            // vars
+            $sub_fields = acfe_get($layout, 'sub_fields', array());
+            $sub_fields = acfe_as_array($sub_fields);
+            $layouts[ $layout['name'] ] = array();
+
+            // loop layout sub fields
+            foreach($sub_fields as $sub_field){
+                $layouts[ $layout['name'] ][ $sub_field['key'] ] = $sub_field;
+            }
+
+        }
+
+        // loop rows
+        foreach($value as $row_key => $row){
+
+            // vars
+            $row_key = (string) $row_key;
+
+            // invalid row or clone template (never saved)
+            if(!is_array($row) || $row_key === 'acfcloneindex'){
+                continue;
+            }
+
+            // unknown layout
+            // isset() is used instead of acfe_get(), which would read a submitted "layout.key" as a path
+            if(!isset($row['acf_fc_layout']) || !is_string($row['acf_fc_layout']) || !isset($layouts[ $row['acf_fc_layout'] ])){
+                continue;
+            }
+
+            // vars
+            $fields = $layouts[ $row['acf_fc_layout'] ];
+            $restricted = array();
+
+            // loop submitted keys
+            foreach($row as $key => $sub_value){
+
+                // vars
+                $key = (string) $key;
+
+                // layout sub field key
+                if(isset($fields[ $key ])){
+                    $restricted[ $key ] = acfe_form_restrict_input($sub_value, $fields[ $key ], $form);
+
+                // layout state key
+                }elseif(in_array($key, $allowed, true)){
+                    $restricted[ $key ] = $sub_value;
+                }
+
+            }
+
+            $rows[ $row_key ] = $restricted;
+
+        }
+
+        return $rows;
+
+    }
+
     
     /**
      * translate_field

@@ -6,7 +6,7 @@ if(!defined('ABSPATH')){
 
 if(!class_exists('acfe_field_hidden')):
 
-class acfe_field_hidden extends acf_field{
+class acfe_field_hidden extends acfe_field{
     
     /**
      * initialize

@@ -32,9 +32,53 @@ class acfe_performance_ultra_revisions{
         
         add_filter('_wp_post_revision_fields', array($this, 'revision_fields'), 10, 2);
         add_action('wp_restore_post_revision', array($this, 'wp_restore_post_revision'), 15, 2);
-        
+        add_filter('acfe/pre_copy_postmeta',   array($this, 'pre_copy_postmeta'), 10, 4);
+
     }
-    
+
+
+    /**
+     * pre_copy_postmeta
+     *
+     * Compile all meta copied to the destination and update the acf meta only once
+     * instead of updating the whole acf meta for each value
+     *
+     * @param $return
+     * @param $meta
+     * @param $from_post_id
+     * @param $to_post_id
+     *
+     * @hook acfe/pre_copy_postmeta
+     *
+     * @function acfe_copy_postmeta()
+     *
+     * @return mixed|true
+     */
+    function pre_copy_postmeta($return, $meta, $from_post_id, $to_post_id){
+
+        // validate engine of destination post_id
+        if(acfe_get_object_performance_engine_name($to_post_id) !== 'ultra'){
+            return $return;
+        }
+
+        // get engine
+        $engine = acfe_get_performance_engine('ultra');
+
+        // compile all meta and update only once
+        $engine->do_compile($to_post_id, function($meta, $to_post_id){
+
+            // loop meta
+            foreach($meta as $name => $value){
+                acf_update_metadata($to_post_id, $name, $value);
+            }
+
+        }, array($meta, $to_post_id));
+
+        // copy handled
+        return true;
+
+    }
+
     
     /**
      * wp_restore_post_revision

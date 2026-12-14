@@ -544,10 +544,10 @@ class acfe_dev{
     function render_meta_value($value){
         
         // raw
-        $raw = map_deep($value, '_wp_specialchars');
+        $raw = acfe_esc_print_r($value);
         
         // string (default)
-        $return = '<pre>' . print_r($raw, true) . '</pre>';
+        $return = '<pre>' . $raw . '</pre>';
         
         // empty value
         if(acf_is_empty($value)){
@@ -558,29 +558,24 @@ class acfe_dev{
         }elseif(is_serialized($value)){
             
             $value = maybe_unserialize($value);
+            $value = acfe_esc_print_r($value);
             
-            if(is_object($value) && is_a($value, '__PHP_Incomplete_Class')){
-                // do nothing
-            }else{
-                $value = @map_deep($value, '_wp_specialchars');
-            }
-            
-            $return = '<pre>' . print_r($value, true) . '</pre>';
-            $return .= '<pre class="raw">' . print_r($raw, true) . '</pre>';
+            $return = '<pre>' . $value . '</pre>';
+            $return .= '<pre class="raw">' . $raw . '</pre>';
             
         // html value
         }elseif(acfe_is_html($value)){
             
-            $return = '<pre>' . print_r($raw, true) . '</pre>';
+            $return = '<pre>' . $raw . '</pre>';
             
         // json value
         }elseif(acfe_is_json($value)){
             
             $value = json_decode($value);
-            $value = @map_deep($value, '_wp_specialchars');
+            $value = acfe_esc_print_r($value);
             
-            $return = '<pre>' . print_r($value, true) . '</pre>';
-            $return .= '<pre class="raw">' . print_r($raw, true) . '</pre>';
+            $return = '<pre>' . $value . '</pre>';
+            $return .= '<pre class="raw">' . $raw . '</pre>';
             
         }
         

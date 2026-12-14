@@ -3,9 +3,9 @@ Contributors: hwk-fr
 Donate link: https://www.acf-extended.com
 Tags: acf, custom fields, meta, admin, fields
 Requires at least: 4.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 0.9.2.8
+Stable tag: 0.9.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ All-in-one enhancement suite that improves WordPress & Advanced Custom Fields.
 
 🚀 All-in-one enhancement suite that improves WordPress & Advanced Custom Fields. This plugin aims to provide a powerful administration framework with a wide range of improvements & optimizations.
 
-**This plugin requires at least ACF Pro 5.8.**
+**This plugin requires at least ACF Pro 5.9.**
 If you don't already own [ACF Pro](https://www.advancedcustomfields.com/pro/), you should consider it. It's one of the most powerful WordPress plugin available.
 
 == ⭐ Highlight ==
@@ -494,6 +494,96 @@ The content of the upcoming patch and work in progress features are all listed o
 
 == Changelog ==
 
+= 0.9.3 =
+
+**Deprecation Notice:**
+
+Support of ACF Pro 5.9 (2020) will be dropped on March 2027. Please upgrade to ACF Pro 5.10 or higher to maintain compatibility with future versions of ACF Extended.
+
+**ACF Extended Pro 0.9.3:**
+
+* Field: Address - Added missing default format front value
+* Field: AI Chat - Fixed custom model selection not being correctly used
+* Field: AI Chat - Fixed model role declaration in chat history
+* Field: AI Chat - Delegated DOMPurify library to ACF after ACF 6.4.3
+* Field: File - Added nonce check for "Multi Upload" all ACF versions
+* Field: Payment - Added ACF 6.8.7+ encrypted data compatibility method
+* Field: Payment - Enabled PayPal SSL Verify by default with bundled WordPress CA
+* Location: Post Screen - Added compatibility with ACF 6.8.11+
+* Module: Form - Fixed Shortcode Preview css style
+* Module: Form - Ajax - Success response now requires to be validated (Pham Cong Lap)
+* Module: Form - Ajax - Fixed Tags being applied twice when redrawing the form
+* Module: Scripts - Fixed "Clean Orphan Meta" deleted meta count logs
+* Module: Templates - Fixed paginated Repeater rows being lost on save
+* Module: Templates - Disabled Repeater pagination when rows come from a template
+* Modules: Fixed "Review" link not working correctly in "Sync Available" tab
+* Updates: License key can now be defined with `ACFE_PRO_LICENSE` constant in wp-config
+* Updates: License is now displayed in the new ACF 6.8.12+ "Settings" tab
+* Updates: Enhanced plugin auto update integration with WP Cron & WP CLI
+* Updates: Enhanced "ACF > Updates" page layout on older ACF versions
+
+**ACF Extended Basic 0.9.3:**
+
+* Module: Form - Applied new ACF 6.8.11+ front fields restriction logic
+* Module: Form - Back-ported ACF 6.8.11+ front fields restriction to older ACF versions
+* Module: Form - Fixed WP 7.2+ Kses compatibility
+* Module: Form - Success Message is now only displayed after a valid submission (Pham Cong Lap)
+* Module: Form - Added missing escape in Success Message & Email content values (Askar)
+* Module: Form - Added case insensitive check on internal post types (Son Van, Maciej Komorowski, Askar)
+* Module: Form - Fixed nested values bypassing validation (Taegyeong Yun, Kevin Whelan)
+* Module: Form - Fixed `acfe/form/admin_column/action_label` filter not being used
+* Module: Form - Fixed backslashes being wrongly removed during post / user / term update
+* Module: Form - Fixed different Image / File uploader types usage on same page
+* Module: Form - Disabled missing shortcode deprecated args (yzx001)
+* Module: Form - Uploaded files are now private until attached to a post
+* Module: Form - Added `acfe/form/private_uploads` filter
+* Module: Form - Kses is now enforced for users without `unfiltered_html` capability
+* Module: Form - Email - "Delete file" setting now also applies to guests (Santh)
+* Module: Form - Post - Pre-inserted post doesn't assign a default category anymore
+* Module: Form - Post - Fixed term set via slug fallback to the correct post type and taxonomy
+* Module: Form - Term - Fixed default taxonomy fallback when no taxonomy is provided
+* Module: Form - Term - Fixed admin url action output
+* Module: Form - Tags - User tags no longer returns sensitive data (Askar)
+* Module: Dev Mode - Fixed HTML escape in meta values overview (Kuba)
+* Module: Dev Mode - Sidebar data is now hidden by default on WP Settings page if there's no data
+* Module: Dev Mode - Added `acfe/dev/show_empty_settings_data` filter to control this behavior
+* Module: Enhanced WP7 UI - Enhanced css integration with WP core and ACF 6.8.6+
+* Module: Enhanced WP7 UI - New integration allows to more easily overwrite css rules
+* Module: Enhanced WP7 UI - Module now respect the setting `acfe/modules/ui`
+* Module: Enhanced WP7 UI - Fixed "Single Attachment" view submit metabox
+* Module: Performance - Enhanced performance when deleting sub field values
+* Module: Performance - Enhanced performance when saving data to post revision
+* Module: Tweaks - Renamed "Settings" page to "Tweaks"
+* Module: Tweaks - Settings page is a now a native ACF admin page since ACF 6.8.12+
+* Module: WP Options - Added better capability check on update (Son Van, Maciej Komorowski)
+* Modules: Added ACF header menu to ACF Extended modules pages
+* Modules: Fixed slashed values in modules validation
+* Modules: Items are now unserialized without allowing PHP objects
+* Modules: Trashed items are now considered inactive
+* Field: Code Editor - Fixed `ran too early` JS warning on WP 7.0+
+* Field: Flexible Content - Fixed preview being applied to subsequent fields in forms
+* Field: Page Link - Added enforced front-end validation logic
+* Field: Post Status - Fixed value being saved as label instead of slug
+* Field: Post Status - Added back-compatibility in case a label was previously saved
+* Field: Taxonomy Terms - Applied ACF 6.8.13+ "Save Terms" permission check
+* Field: Taxonomy Terms - Added `acfe/fields/taxonomy_terms/allow_save_terms` filter
+* Field: Taxonomy Terms - Fixed "Save Terms" & "Load Terms" on Attachments & Menu Items
+* Field: Taxonomy Terms - Fixed front-end validation inside Seamless Clone
+* Field: Taxonomy Terms - Enhanced terms search with "Allow terms" and "All childs"
+* Fields: Image / File / Gallery - Added enforced front-end validation logic
+* Fields: Checkbox / Radio / Select - Fixed HTML escape in grouped choices (Andrew Nichols)
+* Field Settings: Bidirectional - Fixed orphan fields created in db when using local meta
+* Field Settings: Bidirectional - Fixed removed link not being properly propagated
+* Field Settings: Bidirectional - Added upgrade cleanup procedure for old orphan fields
+* Field Settings: Permissions - Fixed source field permissions on cloned fields
+* Field Group: Merge Hide on Screen - Added compatibility with ACF 6.8.11+
+* General: Back-ported DOMPurify library when using ACF < 6.4.3 version
+* General: Added tweaks and minor bugfixes to ACFE helpers
+* General: Enhanced `acfe_add_validation_error()` compatibility with `have_rows()` loops
+* General: Fixed slashed values in `acfe/validate_save` & `acfe/save` hooks
+* General: Fixed appended settings instructions display before ACF 6.0
+* General: Bumped minimum ACF version to ACF Pro 5.9
+
 = 0.9.2.8 =
 
 **ACF Extended Pro 0.9.2.8:**
@@ -502,13 +592,13 @@ The content of the upcoming patch and work in progress features are all listed o
 * Field: Image Selector - Fixed display with ACF 6.8.6+
 * Field: Phone Number - Fixed input display with Enhanced WP7 UI
 * Field: Flexible Content - Layout Locations - Enhanced WP 7.0+ CSS integration
-* Field: Relationship / Post Object: Enhanced WP 7.0+ CSS integration
+* Field: Relationship / Post Object - Enhanced WP 7.0+ CSS integration
 * Module: Enhanced Post UI - Enhanced "Save Draft" button integration on private posts
 
 **ACF Extended Basic 0.9.2.8:**
 
 * Module: Form - `[acfe_form]` shortcode arguments are now restricted by an allow list
-* Module: Form - Default allowed shortcode args: `ID`, `name`, `attributes_submit_value`, `success_mesage`
+* Module: Form - Default allowed shortcode args: `ID`, `name`, `attributes_submit_value`, `success_message`
 * Module: Form - Added shortcode filter `acfe/form/shortcode/allowed_args`
 * Module: Form - Template Tags usage is now disallowed in shortcode arguments (Karthik Ramakrishnan)
 * Module: Form - Fixed Template Tags security issue with `raw` context bypassing escape logic
@@ -521,10 +611,10 @@ The content of the upcoming patch and work in progress features are all listed o
 * Module: Enhanced WP7 UI - Enhanced post publish metabox buttons integration
 * Field: Advanced Link - Added "Post Status" field setting
 * Field: Flexible Content - Dynamic Preview - Added ACF 6.8.5+ nonce check
-* Field Settings: Validation - Functions are not passed through allowed list (Jakub Herman)
+* Field Settings: Validation - Functions are now passed through allowed list (Jakub Herman)
 * Field Settings: Validation - Added allowed functions filter `acfe/validate/allowed_functions`
-* Fields: Fixed "Advanced" Field Types not being listed in "Add Field" dropdown on non-english setup
-* General: Added ACF 6.8.5+ nonce check backward compatibility for all previous version of ACF
+* Fields: Fixed "Advanced" Field Types not being listed in "Add Field" dropdown on non-English setup
+* General: Added ACF 6.8.5+ nonce check backward compatibility for all previous versions of ACF
 * General: Fixed WP 7.1+ Metaboxes integration for WP order buttons and ACF cog button
 
 = 0.9.2.7 =
@@ -547,11 +637,11 @@ The content of the upcoming patch and work in progress features are all listed o
 
 **ACF Extended Pro 0.9.2.6:**
 
-* Field: AI Chat - New field that render a fully customizable LLM chat interface (WP 7.0+)
+* Field: AI Chat - New field that renders a fully customizable LLM chat interface (WP 7.0+)
 * Field: AI Chat - Compatible with Text and Images generation at the moment
 * Field: AI Chat - The field is fully integrated with the new WP 7.0 Connectors core API
 * Field: AI Chat - More than a dozen settings (Model preference, Agent instruction, Max tokens...)
-* Field Settings: AI Fill - Added "Fill with AI" setting that display a link to open a chat modal
+* Field Settings: AI Fill - Added "Fill with AI" setting that displays a link to open a chat modal
 * Field Settings: AI Fill - Any response can be applied or appended as value to the related field
 * Field Settings: AI Fill - Compatible with Code Editor, Text, Textarea and WYSIWYG fields
 
@@ -630,10 +720,10 @@ Support of ACF Pro 5.8 (2019) will be dropped on September 2026. Please upgrade 
 * Module: Forms - Success > Apply Shortcode setting is now disabled by default
 * Module: Forms - Added `$form` argument in the `acfe/form/format_value` hook
 * Module: Performance Ultra - Fixed slashes in Post Revisions
-* Global: Added `acfe/ready` hook triggered once everything is loaded after `acfe/init`
-* Global: Added ACF Pro 5.8 support drop warning on WP Admin > Plugins page
-* Global: Fixed ACF Taxonomy "Create Term" modal style
-* Global: Updated Translation
+* General: Added `acfe/ready` hook triggered once everything is loaded after `acfe/init`
+* General: Added ACF Pro 5.8 support drop warning on WP Admin > Plugins page
+* General: Fixed ACF Taxonomy "Create Term" modal style
+* General: Updated Translation
 
 = 0.9.2.3 =
 
@@ -672,7 +762,7 @@ Support of ACF Pro 5.8 (2019) will be dropped on September 2026. Please upgrade 
 * Module: Forms - Added `acfe/form/validate_value` hook to validate fields individually on front
 * Module: Forms - Added `acfe/form/pre_validate_value` hook to bypass enforced validation
 * Module: Enhanced UI - Fixed missing metabox when visiting its own profile via `user-edit.php`
-* Field Group - Fixed "Display Title" not being displayed on screens with Enhanced UI (ACF 6.6+)
+* Field Group: Fixed "Display Title" not being displayed on screens with Enhanced UI (ACF 6.6+)
 
 = 0.9.2.1 =
 
@@ -694,7 +784,7 @@ Support of ACF Pro 5.8 (2019) will be dropped on September 2026. Please upgrade 
 * Module: Performance Ultra - Fixed Post Revisions saving uncompressed meta with ACF 6.4+
 * Module: Form - Fixed Form render in the Flexible Content Dynamic Preview
 * Field Group: Fixed ACF popup box style on the Field Group screen
-* Global: Bump WP version up to 6.9
+* General: Bump WP version up to 6.9
 
 = 0.9.2 =
 
@@ -720,8 +810,8 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Enhanced UI - Added "Enhanced Post UI" to improve "Save Draft/Preview" integration
 * Module: Enhanced UI - Added `acfe/modules/post_ui` setting
 * Fields: Countries/Languages/Currency - Fixed field initialization when duplicated
-* Global: Updates - Enhanced integration with ACF 6.3+ styles
-* Global: Updates - Fixed issue with slovak language on updates page
+* General: Updates - Enhanced integration with ACF 6.3+ styles
+* General: Updates - Fixed issue with Slovak language on updates page
 
 **ACF Extended Basic 0.9.2:**
 
@@ -765,16 +855,16 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field Group: Migrated ACFE "Display Title" setting to the native ACF logic (ACF 6.6+)
 * Field Group: Added "Display Title" in the Field Group List view (ACF 6.6+)
 * Field Settings: Instruction Tooltip - Fixed tooltip remaining visible indefinitely (ACF 6.5+)
-* Global: Plugins > ACF Tab - Fixed deprecated notice on PHP 8.1+
-* Global: Fixed HTML escape on various ACFE tooltips
-* Global: Updated build tools
+* General: Plugins > ACF Tab - Fixed deprecated notice on PHP 8.1+
+* General: Fixed HTML escape on various ACFE tooltips
+* General: Updated build tools
 
 = 0.9.1.1 =
 
 **ACF Extended Pro 0.9.1.1:**
 
 * Field Group: Fixed error in the Field Group UI with ACF 6.5+
-* Field: Payment - Stripe gateway now use the wrapper text color as placeholder color
+* Field: Payment - Stripe gateway now uses the wrapper text color as placeholder color
 * Field: Post Object - Fixed "Inline Post Edit" feature with ACF 6.5+
 
 **ACF Extended Basic 0.9.1.1:**
@@ -786,12 +876,12 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Slug - Fixed PHP 8 warning during field validation
 * Fields: Instructions Tooltip - Enhanced text sanitization to allow custom HTML
 * Module: Form - Reset `$_FILES` as `array()` to respect PHP standards
-* Module: Options Pages - moved to "Tools" WP admin menu to avoid confusion with ACF Options Pages
+* Module: Options Pages - Moved to "Tools" WP admin menu to avoid confusion with ACF Options Pages
 * Module: Performance - Fixed "Save as Individual Meta" regression on post creation
 * Module: Performance - Fixed "Save as Individual Meta" revision restoration on an empty post
-* Global: Fixed PHP 8 warning during initial setup
-* Global: ACFE Modal - Small CSS tweaks
-* Global: Added compatibility with ACF 6.5+
+* General: Fixed PHP 8 warning during initial setup
+* General: ACFE Modal - Small CSS tweaks
+* General: Added compatibility with ACF 6.5+
 
 = 0.9.1 =
 
@@ -865,7 +955,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Performance - Ultra - Enhanced `acf` meta detection when the value is malformed
 * Field Group: Location - Fixed warning when using third party location that is later uninstalled
 * General: Enhanced `acfe_include()` helper
-* General: Fixed potentital PHP 8 warning with `acfe_starts_with()` helper
+* General: Fixed potential PHP 8 warning with `acfe_starts_with()` helper
 * General: Updated WP 6.7 metabox order handle positioning
 * General: Bump WP version up to 6.7
 
@@ -900,9 +990,9 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Form - Added safe guard logic for ACF fields in "Load" actions
 * Module: Form - Fixed outsourced Clone Seamless Fields values
 * Module: Form - Fixed Template Tags warning with PHP 8
-* Module: Form - User - Builtin Validation now check if email is already used
-* Module: Form - User - Builtin Validation now check the login during the insert
-* Module: Form - User - Builtin Validation now check the `illegal_user_logins` wp filter
+* Module: Form - User - Builtin Validation now checks if email is already used
+* Module: Form - User - Builtin Validation now checks the login during the insert
+* Module: Form - User - Builtin Validation now checks the `illegal_user_logins` wp filter
 * Module: Form - User - Updating user login now automatically re-log the user
 * General: Fixed Ajax Nonce verification compatibility with ACF 6.3.2
 
@@ -913,7 +1003,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field Group Location: Added "Dashboard > Widget" Location
 * Field Group Location: Dashboard Widget allows to update fields from the WP Dashboard
 * Field Group Location: Added "Woocommerce" Cart, Checkout, Account, Shop & Terms
-* Modules: AutoSync - `acfe/php` & `acfe/json` settings control the AutoSync metabox visbility
+* Modules: AutoSync - `acfe/php` & `acfe/json` settings control the AutoSync metabox visibility
 
 **ACF Extended Basic 0.9.0.5:**
 
@@ -929,7 +1019,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Form - Fixed Shortcode usage in Success Message
 * Module: Form - Fixed slashed text in Success Message template tags
 * Module: Form - Post - Fixed Image/File/Gallery "Uploaded to" filter in Media Modal
-* Module: Form - Post - Fixed Gallery attachement not being connected to created/updated post
+* Module: Form - Post - Fixed Gallery attachment not being connected to created/updated post
 * Module: Form - Post - Fixed Shortcode usage in Post Content
 * Module: Form - Post - Fixed current post not displaying new data if updated without redirect
 * Module: Form - Email - Fixed Shortcode usage in e-mail content/html
@@ -944,7 +1034,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Form - Added `acfe/form/validation_complete` JS hook to target front-end validation
 * Field Groups: Advanced Settings - Added ability to assign field's sub array settings using dot notation
 * Field Groups: AutoSync - Added ability to remove existing Json/PHP sync from the Field Group UI
-* Field Groups: AutoSync - `acfe/php` & `acfe/json` settings now control the sync metabox visbility
+* Field Groups: AutoSync - `acfe/php` & `acfe/json` settings now control the sync metabox visibility
 * Field Groups: AutoSync - Added `acfe/settings/should_delete_php` hook to control the file removal
 * Field Groups: AutoSync - Added `acfe/settings/should_delete_json` hook to control the file removal
 * Field Groups: AutoSync - Fixed Json files not being correctly deleted when Field Group use a custom path
@@ -991,7 +1081,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Form - Minor CSS compatibility tweaks for mac
 * Module: Form - User Action - Fixed the "Roles" load value as raw array
 * Module: AutoSync - Fixed PHP files not being correctly deleted when Field Group was removed using a custom path
-* Field Groups - Local - Fixed missing "Local" tab when there are only AutoSync PHP files
+* Field Groups: Local - Fixed missing "Local" tab when there are only AutoSync PHP files
 * Field Groups: Minor CSS tweaks
 * Field: reCaptcha - Reworked & enhanced code logic
 * Settings UI: Fixed missing reCaptcha ACF settings in the "Fields" tab
@@ -1014,7 +1104,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Form - Enhanced multiple forms on single page support
 * Module: Form - Added missing `wpautop()` on email content when using "Content Editor"
 * Module: Form - Fixed Taxonomy "Load Terms" & Image "Featured Thumbnail" compatibility
-* Fields Condition - Enhanced `acf.newCondition` closer to native ACF logic
+* Fields Condition: Enhanced `acf.newCondition` closer to native ACF logic
 * General: Updated French translation
 
 = 0.9.0.1 =
@@ -1030,7 +1120,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Forms - Added Json & PHP Sync feature
 * Module: Forms - PHP sync files are saved/loaded from `/my-theme/acfe-php/forms`
 * Module: Forms - Json sync files are saved/loaded from `/my-theme/acf-json/forms`
-* Modules: "View" link in posts list view is now removed when the item disabled
+* Modules: "View" link in posts list view is now removed when the item is disabled
 * Field: Block Editor - Fixed Woocommerce `get_current_screen()` usage on front-end
 * Field: Block Editor - Fixed crash when used within a Flexible Content with Woocommerce
 * Field: Block Editor - Enhanced Woocommerce compatibility
@@ -1054,7 +1144,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Forms - Reworked form arguments for better readability and usability
 * Module: Forms - All hooks have been deprecated and renamed. New hooks are simplified and provide more context
 * Module: Forms - Added `acfe/modules/forms/top_level` setting to set the "Forms" admin menu as top level
-* Module: Performance Mode - Deprecated `acfe_is_single_meta_enabled()` now allow generic call (without id)
+* Module: Performance Mode - Deprecated `acfe_is_single_meta_enabled()` now allows generic call (without id)
 * Module: Added safeguard logic to double-check `WP_Post` object in `add_meta_boxes`
 * Field: Advanced Link - Fixed URL value in Flexible Content Preview Mode
 * Field: Flexible Content - Toggle Layout - Enhanced CSS effect to allow fields edit
@@ -1084,7 +1174,6 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Payment Cart - Added quotes compatibility in Items name
 * Field: Phone Number - Updated Intl Tel Input library and Utilities with latest area codes
 
-
 **ACF Extended Basic 0.8.9.5:**
 
 * Field: Google reCaptcha v3 - Added token refresh logic
@@ -1092,7 +1181,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Options UI - Enhanced handle of incomplete class in options values
 * Module: Performance Ultra - Fixed slash values in WP Preview & WP Revisions
 * General: Bump WP version up to 6.4
-* General: Updated french translation
+* General: Updated French translation
 * General: Enhanced internal tools
 
 = 0.8.9.4 =
@@ -1199,11 +1288,11 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Code Editor - Added `nl2br()` "Return Format" setting
 * Field Groups: Added `acfe/default_field_group` filter to define default Field Group configuration
 * Field Groups: ACF 6.0 - Fixed Field Groups tabs CSS when there are many categories
-* Field Settings: Bidirectional - Added control to avoid updating values when prevewing changes
+* Field Settings: Bidirectional - Added control to avoid updating values when previewing changes
 * Module: Block Types - Fixed an edge case where an error could be thrown when editing a post
 * Module: Post Types - Admin Archive - Added `acfe/validate_post_type_archive` hook
 * Module: Post Types - Admin Archive - Deprecated `acfe/post_type_archive_capability` hook
-* Module: Post Types - Admin Archive - Added `show_in_menu`  custom page compatibility
+* Module: Post Types - Admin Archive - Added `show_in_menu` custom page compatibility
 * Module: Post Types - Admin Archive - Added Post Type `post` "Edit Archive" adminbar compatibility
 * Module: Settings - Fixed warning when using an old ACF version which doesn't handle newer ACF settings
 * Modules: Fixed "Enter" keypress breaking the creating of new item
@@ -1383,7 +1472,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Enhanced UI - Added Attachment Enhanced UI
 * Module: Enhanced UI - Fixed WordPress 6.0 User Profile PHP notice
 * Module: Form - Fixed "Library: Attached to this post" front-end Media Modal
-* Module: Form - Enhanced `acfe/form/load` to allow hidding field
+* Module: Form - Enhanced `acfe/form/load` to allow hiding field
 * Module: Form - User - Added builtin Insert/Update User Email validation
 * Module: Form - Post Action - Fixed post parent setting which could break in some edge cases
 * Module: Form - PHP Success hook
@@ -1401,7 +1490,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Flexible Content - Select Modal - Fixed Layout Category showing in all categories when there is no category set
 * Field: Flexible Content - Edit Modal - Fixed usage with `acf/fields/flexible_content/layout_title`
 * Field: Group - Fixed Modal Edit title when in repeater table
-* Field: Post Statuses - slugs are only shown when duplicated labels
+* Field: Post Statuses - Slugs are only shown when duplicated labels
 * Field: Select - Enhanced Select2 "on clear" logic by closing selection
 * Field: Taxonomy Terms - Enhanced Radio Field Type when using Load Terms with specific allowed terms
 * Field Settings: Validation - Added regex unicode compatibility
@@ -1460,7 +1549,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * General: Fixed native ACF 5.11 bug with multiple front-end forms which wrongly trigger validation when one field was required
 * General: Fixed `acfe/validate_save_post` to correctly work with `acfe_add_validation_error()` helper
 * General: Enhanced Select2 CSS integration for ACF 5.10/5.11.3/5.11.4 and YOAST
-* General: Enhanced french translation
+* General: Enhanced French translation
 * General: Code Cleanup & Formatting
 
 = 0.8.8.6 =
@@ -1492,7 +1581,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * General: Enhanced `acfe_is_json()` helper
 * General: Added `acfe_is_block_editor()` helper
 * General: Fixed typo in changelog
-* General: Enhanced french translation
+* General: Enhanced French translation
 * General: Enhanced readme
 
 = 0.8.8.5 =
@@ -1509,7 +1598,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Scripts UI - Added "Count Posts", "Export Posts" & "Import Posts" example scripts for developers
 * Module: Developer Mode - Reworked and enhanced the module logic
 * Module: Developer Mode - Enhanced & moved "Object Overview" Metabox into the respective object submit box
-* Module: Developer Mode - Added "Meta Count", "Meta Clean" & "Single Meta Status" infos on all objects
+* Module: Developer Mode - Added "Meta Count", "Meta Clean" & "Single Meta Status" info on all objects
 * Module: Developer Mode - Added module on "Attachment List", "User List" and "WP Settings" locations
 * Module: Developer Mode - Fixed potential warning if the ACF Options Page `menu_slug` wasn't found
 * Module: Force Sync - Added "Deleted File Sync" setting `acfe/modules/force_sync/delete` to automatically sync deleted json files to DB
@@ -1575,7 +1664,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Single Meta - Enhanced revision meta compilation
 * Module: Single Meta - Enhanced "Clean orphan Meta" logic
 * Module: Single Meta - Enhanced "Clean orphan Meta" metabox. Now only available when the "Developer Mode" module is enabled
-* Module: Single Meta - Meta conversion to "Single Meta" no more delete native ACF meta in the process. Users have to click on "Clean Orphan Meta" action manually
+* Module: Single Meta - Meta conversion to "Single Meta" no longer deletes native ACF meta in the process. Users have to click on "Clean Orphan Meta" action manually
 * Module: Single Meta - Added "User Object" type compatibility
 * Module: Single Meta - Added `acfe/modules/single_meta/users` hook to filter specific user roles
 * Fields: Bidirectional Setting - Field Groups Json/PHP files are now automatically synced when a new bidirectional is setup
@@ -1583,7 +1672,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * General: ACFE Modal - Enhanced "Field Label" in the "Modal Title" to avoid using third party dev code
 * General: ACFE Modal - Added an easy way for developers to trigger a custom ACFE Modal
 * General: Added plugin localization compatibility with pot/mo files
-* General: Added french translation
+* General: Added French translation
 * General: Updated Readme and Tested Up To version
 
 = 0.8.8.4 =
@@ -1609,7 +1698,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Color Picker - Fixed RGBA library not being correctly initialized in the Gutenberg Editor
 * Field: Date Range Picker - Fixed the JS not being correctly initialized in the Gutenberg Editor
 * Field: Date Range Picker - Enhanced CSS Style of invalid dates to match the ACF Date Picker style
-* Field: WYSIWYG - Fixed potential PHP warning when using an un-existent toolbar
+* Field: WYSIWYG - Fixed potential PHP warning when using a non-existent toolbar
 * Module: Force Sync - Fixed json file timestamp update during the sync
 * Field Settings: Required message - It is now recommended to use `{label}` to display the field label instead of the previous `%s`, for consistency (`%s` will still work)
 
@@ -1623,7 +1712,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Flexible Content - Added missing "Hide Collapse" action setting
 * Field: Flexible Content - Fixed "Locked" layout handle cursor CSS
 * Field: Forms - Added missing "Search placeholder" setting when using "Select" Field Type
-* Field: ReCaptcha - Value are now updated silently to avoid triggering the `acf_changed` popup logic
+* Field: ReCaptcha - Value is now updated silently to avoid triggering the `acf_changed` popup logic
 * Field: Select2 - Enhanced various CSS Style
 * Field: Taxonomy Terms - Added missing "Search placeholder" setting when using "Select" Field Type
 * Field: Text - Fixed input wrap overflow CSS (while waiting for ACF to fix it)
@@ -1633,8 +1722,8 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Options Pages - Fixed PHP notice when using a Sub Options Page with the latest ACF Pro 5.9.6 update
 * Module: Settings UI - Fixed "Modification in code" not being correctly rendered
 * Field Groups: Hide On Screen - Fixed Classic Content Editor appearing when should be hidden, while using a second Field Group Hide on Screen and selecting a category
-* Compatibility: GraphQL: Fixed typo in Taxonomy Terms field registration
-* Compatibility: GraphQL: Added basic field values resolvers (while waiting for official third party implementation documentation)
+* Compatibility: GraphQL - Fixed typo in Taxonomy Terms field registration
+* Compatibility: GraphQL - Added basic field values resolvers (while waiting for official third party implementation documentation)
 * General: Added `acfe_is_gutenberg()` helper
 * General: Enhanced Readme
 
@@ -1662,7 +1751,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Module: Forms - Fixed potential slashes in e-mail content & fields
 * Module: Forms - Added context & variations to the `acfe/form/render` hooks
 * Module: Multilang - Enhanced WPML String Translation Registration for all modules
-* Module: Dev Mode - The module now check the `acf_current_user_can_admin()` function
+* Module: Dev Mode - The module now checks the `acf_current_user_can_admin()` function
 * Module: Dev Mode - Tweaked CSS margin of the Bulk Action select
 * Module: Single Meta Save - Disabled "Save as individual meta" on Column, Google reCaptcha & Dynamic Message fields
 * Module: Single Meta Save - Fixed WP Revisions Comparison compatibility
@@ -1861,24 +1950,24 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 
 **ACF Extended Pro 0.8.7.5:**
 
-* Module: Added Enhanced Field Group UI module.
+* Module: Added Enhanced Field Group UI module
 * Module: Added Classic Editor module. Disabled by default, can be enabled using `acf_update_setting('acfe/modules/classic_editor', true)`
 * Fields: Added "Instruction Placement" override setting. This will allow to set specific instruction placement for any field. The Advanced Field Group Setting must be enabled
 * Fields: Added "Instructions Read More" setting allowing to add collapsed instructions. You may use the `---` or `---Learn more---` template tags to split the instruction
-* Fields: Added Quick Visibility Settings widget allowing hide the field, label, instructions or required settings based on the screen: Everywhere, administration or front-end. The Advanced Field Group Setting must be enabled
+* Fields: Added Quick Visibility Settings widget allowing to hide the field, label, instructions or required settings based on the screen: Everywhere, administration or front-end. The Advanced Field Group Setting must be enabled
 * Fields: Added inline hooks callbacks for the `acf_add_local_field_group()` function. Allowing to hook in `load_field`, `prepare_field`, `render_field`, `load_value`, `update_value`, `format_value`, `validate_value`, `delete_value`
 * Module: Global Fields Condition can now be used as a specific field conditional logic
-* Field Groups: Added new "Hide on Screen" settings: "Hide Title", "Hide save draft", "Hide preview", "Hide post status", "Hide visibility", 'Hide publish date", "Hide move to trash", "Hide publish", "Hide minor publishing actions", "Hide misc publishing actions" & "Hide major publishing actions"
+* Field Groups: Added new "Hide on Screen" settings: "Hide Title", "Hide save draft", "Hide preview", "Hide post status", "Hide visibility", "Hide publish date", "Hide move to trash", "Hide publish", "Hide minor publishing actions", "Hide misc publishing actions" & "Hide major publishing actions"
 * Field: File - Added "Allow Multiple Upload", "Preview Style", "File Count", "Min/max allowed files", "Custom Upload Folder", "Stylised Button" (for Browser uploader) and built-in dropzone (for Browser uploader)
 * Field: WYSIWYG - Added "Disable Native WP Style", "Custom Stylesheet Enqueue", "AutoResize", "Max Height", "Codemirror as Source Editor via the `source_code` button" & "Valid Elements" settings
 * Field: WYSIWYG - Added a new "Basic Enhanced" Toolbar which automatically includes the new `source_code` (Code Mirror source editor) and `wp_add_media` buttons
 * Field: WYSIWYG - Fixed the "Path" render when using the "Transparent Background" setting
 * Field: Post Field - Added "Instructions" setting
 * Field: Tab - Added "No Preference Save" setting to not save latest opened tab when refreshing the page
-* Field: Datepicker: Added "Placeholder", "Min/max Date" & "No Weekends" settings
-* Field: Datetime picker: Added "Placeholder", "Min/max Date", "Min/max Time", "Min/max H:i:s" & "No Weekends" settings
-* Field: Time picker: Added "Placeholder", "Min/max Time" & "Min/max H:i:s" settings
-* Core: Added the `ACFE_PRO_KEY` constant allowing to set the licence key in PHP
+* Field: Datepicker - Added "Placeholder", "Min/max Date" & "No Weekends" settings
+* Field: Datetime picker - Added "Placeholder", "Min/max Date", "Min/max Time", "Min/max H:i:s" & "No Weekends" settings
+* Field: Time picker - Added "Placeholder", "Min/max Time" & "Min/max H:i:s" settings
+* Core: Added the `ACFE_PRO_KEY` constant allowing to set the license key in PHP
 
 **ACF Extended Basic 0.8.7.5:**
 
@@ -1988,6 +2077,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field Groups: Description column is now hidden by default
 * Field Groups: Local - Added Export PHP, Export Json & Sync to database to bulk actions
 * Field Groups: Categories - Added `acfe/modules/categories` setting to disable the custom taxonomy
+* Field: Taxonomy - Added "Value equal", "Value not equal", "Pattern match" & "Contains" to the native ACF field conditional rules
 * Field: Post Object - Fixed undefined PHP function when using the "Allow custom value" setting with ACF version below 5.8.10
 * Field: Columns - Fixed "Endpoint" description typo
 * General: Settings - Fixed postbox header CSS
@@ -2132,8 +2222,8 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * General: Readme - Added Donators section
 
 = 0.8.6.3 =
-* Module - Enhanced UI - Added WP User & WP Settings UI enhancements
-* Module - Enhanced UI - Taxonomies UI enhancements were moved in the general Enhancement module. The setting `acf_update_setting('acfe/modules/taxonomies')` has been replaced by `acf_update_setting('acfe/modules/ui')`
+* Module: Enhanced UI - Added WP User & WP Settings UI enhancements
+* Module: Enhanced UI - Taxonomies UI enhancements were moved in the general Enhancement module. The setting `acf_update_setting('acfe/modules/taxonomies')` has been replaced by `acf_update_setting('acfe/modules/ui')`
 * Module: Dev Mode - Added "Field Type" column on ACF meta overview
 * Module: Dev Mode - Added "Autoload" column on Options meta overview
 * Module: Dev Mode - Added "Delete" action for each meta & options fields
@@ -2260,7 +2350,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Flexible Content - Added "Hide: Remove Layout Button" setting
 * Field: Flexible Content - Added "Lock Flexible Content" (sortable) setting
 * Field: Flexible Content - Flexible Content can now be completely locked and all actions removed from the field settings
-* Field: Flexible Content - Layout Settings modal now allow multiple clones
+* Field: Flexible Content - Layout Settings modal now allows multiple clones
 * Field: Flexible Content - Layout Settings modal size can now be selected for each layout (small/medium/large/extra large/full)
 * Field: Flexible Content - Fixed "Force State: Open" not working correctly in some specific cases
 * Field: Flexible Content - Fixed Modal Selection z-index problem on attachment screen
@@ -2329,7 +2419,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Flexible Content - Fixed PHP `Undefined index: acfe_flexible_modal` notice
 * Fields: Select2 CSS Enhanced - Fixed forced height when in multiple mode
 * Fields: Select2 CSS Enhanced - Global standardization of generic select input & select2 style
-* Module: Dynamic Forms - Added missing hook `filter('acfe/form/load/action=my-action-alias',  $args, $post_id);`
+* Module: Dynamic Forms - Added missing hook `filter('acfe/form/load/action=my-action-alias', $args, $post_id);`
 * General: Fixed typo in Readme
 
 = 0.8.3 =
@@ -2381,12 +2471,12 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Flexible Content - Updated JS filters & added variations `acf.doAction('acfe/fields/flexible_content/preview/name=my_flexible&layout=my_layout', response, flexible.$el, $layout, ajaxData)`
 * Field: Flexible Content - Fixed "Remove Collapse" setting not working on newly added layout (Moved RemoveCollapse from acf-extended-fc-control.js to acf-extended-fc.js (acfe/flexible/layouts))
 * Fields: Fields are now registered using `acf_register_field_type()`. This will allow developers to use `acf_get_field_type('acfe_field')`
-* Fields settings: Bidirectional - Added filter which allow to force related field to be updated when migrating from already existing values
+* Fields settings: Bidirectional - Added filter which allows to force related field to be updated when migrating from already existing values
 * Fields settings: Bidirectional - Added `filter('acfe/bidirectional/force_update/name=my_field', true, $field, $post_id)` (available with /type & /key) (Feature request: @anjanphukan)
 * Field Groups: Fixed CSS which wrongly hide instructions when there's no field label (Thanks @Damien C.)
 * Field Groups: Third Party - Added PHP filter to change source column output `filter('acfe/field_groups_third_party/source', $source, $post_id, $field_group)`
 * General: Added `filter('acfe/field_wrapper_attributes/type=$field_type', $wrapper, $field)` (also with /name & /key variations)
-* General: Splitted CSS for front-end/back-end
+* General: Split CSS for front-end/back-end
 * General: Fixed ACF Setting Tab "Module: Taxonomies Enhancements" title (thanks @doublesharp)
 
 = 0.8.1 =
@@ -2519,7 +2609,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Bidirectional - Values are now saved as string when Post Object & User "Allow multiple values" setting is disabled (Thanks @screamingdev)
 * Fields Groups: Added `word-break` on field description
 * Fields Groups: Fixed PHP Notice when group location is an attachment (Thanks @herrschuessler)
-* General: Added multiples settings in order to disable specific plugin's modules. See FAQ (Feature request: @Matt H.)
+* General: Added multiple settings in order to disable specific plugin's modules. See FAQ (Feature request: @Matt H.)
 * General: Added `ACFE_VERSION` constant to force cache flush on plugin update
 * General: PHP Strict Type checks globally (Thanks @Liam S.)
 * General: Added Flexible Content Dynamic Preview Video in readme
@@ -2537,7 +2627,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field: Flexible Content - Added Inline Layout Title Edition
 * Field: Flexible Content - Added Auto scroll + Modal edit on One Click layout
 * Field: Flexible Content - Removed native "Controls Icons" visibility being visible on all sub flexible content fields (better readability)
-* Field: Flexible Content - Added WP Unslash on preview values to prevent backlashes on values (thanks @Dam)
+* Field: Flexible Content - Added WP Unslash on preview values to prevent backslashes on values (thanks @Dam)
 * Field: Flexible Content - Added compatibility for layouts that have been synced and not manually created (thanks @T. Dubois)
 * Field: Flexible Content - Copy/Paste functionality is now a Flexible Content setting (Default: Disabled) (Feature request: @louiswalch)
 * Field: Flexible Content - 'Close Button' (collapse) on layouts is now a Flexible Content setting(Default: Disabled)
@@ -2692,7 +2782,7 @@ This patch fixes a vulnerability affecting users running versions 0.9.0.5 throug
 * Field Groups: Added a 'Third party' status (just like 'Sync available') in order to display local field groups that are loaded by ACF, but not available in the ACF field group administration. Example: a field group is registered locally in the `functions.php` file.
 * Dynamic Post Type: Added a configuration button next to the post type title, if the post type was generated by the Dynamic Post Type tool.
 * Dynamic Taxonomy: Added a configuration button next to the taxonomy title, if the taxonomy was generated by the Dynamic Taxonomy tool.
-* Field Groups: Better 'Load' column data source. Now display: DB, Json or PHP.
+* Field Groups: Better 'Load' column data source. Now displays: DB, Json or PHP.
 * Field Groups: Now forcing Json / PHP Sync if local files are loaded by ACF. In order to disable it, and if the setting is already enabled, you must manually delete the `group_xxxxxxxxx` file in your theme folder. This behavior is applied to avoid any data desync.
 * Field: Fixed a PHP notice in the Advanced Validation setting update.
 * Field Groups: Taxonomy acf-field-group-category - Better exclusion from ACF taxonomy selection (location & fields)

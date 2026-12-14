@@ -282,34 +282,61 @@ class acfe_bidirectional{
         }
         
         $values = acfe_as_array($field['value']);
-        $r_fields = array();
-        $r_field_update = false;
         
-        foreach($values as $i => $value){
+        // loop related keys
+        // never update the setting here: the field is a prepared setting, not a real field
+        foreach($values as $value){
             
+            // get related field from db
             $r_field = acf_get_field($value);
             
+            // fallback to local field (json/php)
+            // the local filter is disabled on the field group screen
+            if(!$r_field){
+                $r_field = $this->get_local_field($value);
+            }
+            
+            // related field found
             if($r_field){
-                $r_fields[] = $r_field;
+                $field['choices'][ $r_field['key'] ] = (!empty($r_field['label']) ? $r_field['label'] : $r_field['name']) . ' (' . $r_field['key'] . ')';
                 
+            // related field not found: keep the raw key, so the link isn't lost
             }else{
-                
-                unset($values[$i]);
-                $r_field_update = true;
-                
+                $field['choices'][ $value ] = $value;
             }
             
         }
         
-        if($r_field_update){
-            
-            $field['value'] = $values;
-            acf_update_field($field);
-            
+        return $field;
+        
+    }
+    
+    
+    /**
+     * get_local_field
+     *
+     * Retrieve a local field (json/php), even when the local filter is disabled
+     *
+     * @param $key
+     *
+     * @return array|false|null
+     */
+    function get_local_field($key){
+        
+        // check local filter
+        $is_local = acf_is_filter_enabled('local');
+        
+        // enable filter
+        if(!$is_local){
+            acf_enable_filter('local');
         }
         
-        foreach($r_fields as $r_field){
-            $field['choices'][ $r_field['key'] ] = (!empty($r_field['label']) ? $r_field['label'] : $r_field['name']) . ' (' . $r_field['key'] . ')';
+        // read the local store directly (doesn't store an ID-less copy in the acf fields store)
+        $field = acf_get_local_field($key);
+        
+        // restore filter
+        if(!$is_local){
+            acf_disable_filter('local');
         }
         
         return $field;
@@ -340,50 +367,9 @@ class acfe_bidirectional{
             // get related bidirectional related
             $r_fields = acfe_as_array($_field['acfe_bidirectional']['acfe_bidirectional_related']);
             
+            // loop related fields
             foreach($r_fields as $r_field_key){
-                
-                $r_field = acf_get_field($r_field_key);
-                
-                if(!$this->has_field_bidirectional($r_field)){
-                    continue;
-                }
-                
-                $r_field_related = acfe_as_array($r_field['acfe_bidirectional']['acfe_bidirectional_related']);
-                
-                if(in_array($field['key'], $r_field_related)){
-                    
-                    foreach($r_field_related as $i => $r_field_r){
-                        
-                        if($r_field_r !== $field['key']){
-                            continue;
-                        }
-                        
-                        unset($r_field_related[$i]);
-                        
-                    }
-                    
-                    $r_field['acfe_bidirectional']['acfe_bidirectional_related'] = $r_field_related;
-                    
-                    if(empty($r_field_related)){
-                        
-                        $r_field['acfe_bidirectional']['acfe_bidirectional_enabled'] = false;
-                        $r_field['acfe_bidirectional']['acfe_bidirectional_related'] = false;
-                        
-                    }
-                    
-                    acf_enable_filter('acfe/bidirectional_setting');
-                    
-                        // Update related bidirectional
-                        acf_update_field($r_field);
-                        
-                        // Update field group (json/php sync)
-                        $field_group = acfe_get_field_group_from_field($r_field);
-                        acf_update_field_group($field_group);
-                    
-                    acf_disable_filter('acfe/bidirectional_setting');
-                    
-                }
-                
+                $this->remove_related_field($field, $r_field_key);
             }
             
         }
@@ -391,12 +377,32 @@ class acfe_bidirectional{
         // turning on (or already on) - add related field
         elseif(($this->has_field_bidirectional($_field) && $this->has_field_bidirectional($field)) || (!$this->has_field_bidirectional($_field) && $this->has_field_bidirectional($field))){
             
+            // related fields removed from the list while still on
+            if($this->has_field_bidirectional($_field)){
+                
+                $old_keys = acfe_as_array($_field['acfe_bidirectional']['acfe_bidirectional_related']);
+                $new_keys = acfe_as_array($field['acfe_bidirectional']['acfe_bidirectional_related']);
+                $removed_keys = array_diff($old_keys, $new_keys);
+                
+                // loop removed related fields
+                foreach($removed_keys as $r_field_key){
+                    $this->remove_related_field($field, $r_field_key);
+                }
+                
+            }
+            
             // get related bidirectional related
             $r_fields = acfe_as_array($field['acfe_bidirectional']['acfe_bidirectional_related']);
             
             foreach($r_fields as $r_field_key){
                 
                 $r_field = acf_get_field($r_field_key);
+                
+                // related field not in db (local json/php only, or deleted)
+                // never create a blank field
+                if(empty($r_field['ID'])){
+                    continue;
+                }
                 
                 // reset related bidirectional related
                 $r_field['acfe_bidirectional']['acfe_bidirectional_enabled'] = true;
@@ -419,10 +425,14 @@ class acfe_bidirectional{
                 
                     // update related bidirectional
                     acf_update_field($r_field);
-        
-                    // update field group (json/php sync)
+                    
+                    // get related field group
                     $field_group = acfe_get_field_group_from_field($r_field);
-                    acf_update_field_group($field_group);
+                    
+                    // update field group (json/php sync)
+                    if($field_group){
+                        acf_update_field_group($field_group);
+                    }
                 
                 acf_disable_filter('acfe/bidirectional_setting');
                 
@@ -432,6 +442,70 @@ class acfe_bidirectional{
         
         // return
         return $field;
+        
+    }
+    
+    
+    /**
+     * remove_related_field
+     *
+     * Remove the field key from the related field bidirectional setting,
+     * and turn it off when no related field remains
+     *
+     * @param $field
+     * @param $r_field_key
+     */
+    function remove_related_field($field, $r_field_key){
+        
+        $r_field = acf_get_field($r_field_key);
+        
+        // related field not in db (local json/php only, or deleted)
+        if(empty($r_field['ID'])){
+            return;
+        }
+        
+        if(!$this->has_field_bidirectional($r_field)){
+            return;
+        }
+        
+        $r_field_related = acfe_as_array($r_field['acfe_bidirectional']['acfe_bidirectional_related']);
+        
+        if(!in_array($field['key'], $r_field_related)){
+            return;
+        }
+        
+        // loop related keys
+        foreach($r_field_related as $i => $r_field_r){
+            
+            if($r_field_r === $field['key']){
+                unset($r_field_related[ $i ]);
+            }
+            
+        }
+        
+        $r_field['acfe_bidirectional']['acfe_bidirectional_related'] = $r_field_related;
+        
+        if(empty($r_field_related)){
+            
+            $r_field['acfe_bidirectional']['acfe_bidirectional_enabled'] = false;
+            $r_field['acfe_bidirectional']['acfe_bidirectional_related'] = false;
+            
+        }
+        
+        acf_enable_filter('acfe/bidirectional_setting');
+            
+            // update related bidirectional
+            acf_update_field($r_field);
+            
+            // get related field group
+            $field_group = acfe_get_field_group_from_field($r_field);
+            
+            // update field group (json/php sync)
+            if($field_group){
+                acf_update_field_group($field_group);
+            }
+            
+        acf_disable_filter('acfe/bidirectional_setting');
         
     }
     
@@ -453,8 +527,9 @@ class acfe_bidirectional{
         foreach($r_fields as $r_field_key){
             
             $r_field = acf_get_field($r_field_key);
-    
-            if(!$r_field){
+            
+            // related field not in db (local json/php only, or deleted)
+            if(empty($r_field['ID'])){
                 continue;
             }
             
@@ -483,10 +558,14 @@ class acfe_bidirectional{
                 
                 // update related bidirectional
                 acf_update_field($r_field);
-    
-                // update field group (json/php sync)
+                
+                // get related field group
                 $field_group = acfe_get_field_group_from_field($r_field);
-                acf_update_field_group($field_group);
+                
+                // update field group (json/php sync)
+                if($field_group){
+                    acf_update_field_group($field_group);
+                }
                 
             }
             

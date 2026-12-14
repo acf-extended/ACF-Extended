@@ -94,19 +94,19 @@ class acfe_module_post_type_features{
         $admin_meta_key = acfe_get($object, 'acfe_admin_meta_key');
         $admin_meta_type = acfe_get($object, 'acfe_admin_meta_type');
         
-        if($admin_order_by && !acfe_maybe_get_REQUEST('orderby')){
+        if($admin_order_by && !acf_request_arg('orderby')){
             $query->set('orderby', $admin_order_by);
         }
         
-        if($admin_order && !acfe_maybe_get_REQUEST('order')){
+        if($admin_order && !acf_request_arg('order')){
             $query->set('order', $admin_order);
         }
         
-        if($admin_meta_key && !acfe_maybe_get_REQUEST('meta_key')){
+        if($admin_meta_key && !acf_request_arg('meta_key')){
             $query->set('meta_key', $admin_meta_key);
         }
         
-        if($admin_meta_type && !acfe_maybe_get_REQUEST('meta_type')){
+        if($admin_meta_type && !acf_request_arg('meta_type')){
             $query->set('meta_type', $admin_meta_type);
         }
         

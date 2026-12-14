@@ -28,7 +28,7 @@ class acfe_module_form extends acfe_module{
                 'singular_name' => __('Form', 'acfe'),
                 'menu_name'     => __('Forms', 'acfe'),
                 'edit_item'     => __('Edit Form', 'acfe'),
-                'add_new'       => __('New Form', 'acfe'),
+                'add_new'       => __('Add New', 'acfe'),
                 'add_new_item'  => __('New Form', 'acfe'),
                 'enter_title'   => __('Form Title', 'acfe'),
             ),
@@ -135,6 +135,7 @@ class acfe_module_form extends acfe_module{
         $this->add_action('register_post_type_args', array($this, 'register_post_type_args'), 10, 2);
         
         $this->add_module_action('acfe/module/prepare_item_for_export', array($this, 'prepare_for_export'));
+        $this->add_module_action('acfe/module/prepare_item_for_import', array($this, 'prepare_for_import'));
         
     }
     
@@ -421,7 +422,14 @@ class acfe_module_form extends acfe_module{
         
             // validate action
             if($instance){
-                $item['actions'][] = $instance->validate_item($action);
+                
+                // acfe/module/validate_item_action
+                // the action type validates the action on the /type= variation (see acfe_module_form_action)
+                $action = $this->apply_item_action_filters('acfe/module/validate_item_action', $action, $item, $instance);
+                
+                // append
+                $item['actions'][] = $action;
+                
             }
         
         }
@@ -433,6 +441,8 @@ class acfe_module_form extends acfe_module{
     
     /**
      * prepare_item_for_export
+     *
+     * acfe/module/prepare_item_for_export
      *
      * @param $item
      *
@@ -452,8 +462,65 @@ class acfe_module_form extends acfe_module{
             
             // prepare action for export
             if($instance){
-                $item['actions'][] = $instance->prepare_action_for_export($action);
+                
+                // acfe/module/prepare_item_action_for_export
+                // the action type prepares the action on the /type= variation (see acfe_module_form_action)
+                $action = $this->apply_item_action_filters('acfe/module/prepare_item_action_for_export', $action, $item, $instance);
+                
+                // append
+                $item['actions'][] = $action;
+                
             }
+            
+        }
+        
+        return $item;
+        
+    }
+    
+    
+    /**
+     * prepare_for_import
+     *
+     * acfe/module/prepare_item_for_import
+     *
+     * Also used by add_local_item() on every request for local forms (PHP/Json), before validation
+     * Legacy formats are converted before by acfe_module_form_compatibility (priority 5 & 6)
+     *
+     * @param $item
+     *
+     * @return array|mixed
+     */
+    function prepare_for_import($item = array()){
+        
+        // bail early
+        if(empty($item['actions']) || !is_array($item['actions'])){
+            return $item;
+        }
+        
+        // extract actions
+        $actions = $item['actions'];
+        $item['actions'] = array();
+        
+        // loop actions
+        foreach($actions as $action){
+            
+            // get instance
+            $type = acfe_get($action, 'action', '');
+            $instance = acfe_get_form_action_type($type);
+            
+            // prepare action for import
+            // unknown action types are kept untouched, as they might be registered later
+            if($instance){
+                
+                // acfe/module/prepare_item_action_for_import
+                // the action type prepares the action on the /type= variation (see acfe_module_form_action)
+                $action = $this->apply_item_action_filters('acfe/module/prepare_item_action_for_import', $action, $item, $instance);
+                
+            }
+            
+            // append
+            $item['actions'][] = $action;
             
         }
         
@@ -562,8 +629,10 @@ class acfe_module_form extends acfe_module{
                 // layout name
                 $action = array_merge(array('acf_fc_layout' => $action['action']), $action);
     
-                // prepare action
-                $action = $instance->prepare_load_action($action);
+                // acfe/module/prepare_load_item_action
+                // the action type prepares the action on the /type= variation (see acfe_module_form_action)
+                // before keys are prefixed
+                $action = $this->apply_item_action_filters('acfe/module/prepare_load_item_action', $action, $item, $instance);
                 
                 // prefix all array keys
                 if($instance->prefix){
@@ -664,7 +733,14 @@ class acfe_module_form extends acfe_module{
             
             // prepare save action
             if($instance){
-                $item['actions'][] = $instance->prepare_save_action($action);
+                
+                // acfe/module/prepare_save_item_action
+                // the action type prepares the action on the /type= variation (see acfe_module_form_action)
+                $action = $this->apply_item_action_filters('acfe/module/prepare_save_item_action', $action, $item, $instance);
+                
+                // append
+                $item['actions'][] = $action;
+                
             }
         
         }
@@ -840,7 +916,7 @@ class acfe_module_form extends acfe_module{
             
             // do not show if empty label
             if(!empty($label)){
-                $render[] = $action_type->title_alt;
+                $render[] = $label;
             }
             
         }
@@ -875,6 +951,81 @@ class acfe_module_form extends acfe_module{
      */
     function export_code($code, $args){
         return "acfe_register_form({$code});";
+    }
+    
+    
+    /**
+     * apply_item_action_filters
+     *
+     * Apply an item action filter. Variations are applied at priority 9 of the generic filter
+     * (see apply_item_action_variations()), so the execution order is:
+     *
+     * {$tag}                       priority < 9: before everything
+     * {$tag}/type={action type}    priority 10: the action type itself (see acfe_module_form_action)
+     * {$tag}/form={form name}
+     * {$tag}/action={action name}
+     * {$tag}                       priority >= 10: after everything
+     *
+     * @param $tag
+     * @param $action
+     * @param $item
+     * @param $instance
+     *
+     * @return mixed
+     */
+    function apply_item_action_filters($tag, $action, $item, $instance){
+        
+        // variations
+        // add_filter() ignores an already registered callback with the same priority
+        add_filter($tag, array($this, 'apply_item_action_variations'), 9, 3);
+        
+        // apply filters
+        return apply_filters($tag, $action, $item, $instance);
+        
+    }
+    
+    
+    /**
+     * apply_item_action_variations
+     *
+     * acfe/module/validate_item_action:9
+     * acfe/module/prepare_load_item_action:9
+     * acfe/module/prepare_save_item_action:9
+     * acfe/module/prepare_item_action_for_export:9
+     * acfe/module/prepare_item_action_for_import:9
+     *
+     * @param $action
+     * @param $item
+     * @param $instance
+     *
+     * @return mixed
+     */
+    function apply_item_action_variations($action, $item = array(), $instance = null){
+        
+        // filter applied outside apply_item_action_filters()
+        // optional args: a direct apply_filters() call might pass fewer arguments
+        if(!$instance instanceof acfe_module_form_action){
+            return $action;
+        }
+        
+        // vars
+        $tag = current_filter();
+        
+        // action type
+        $action = apply_filters("{$tag}/type={$instance->name}", $action, $item, $instance);
+        
+        // form name
+        if(!empty($item['name'])){
+            $action = apply_filters("{$tag}/form={$item['name']}", $action, $item, $instance);
+        }
+        
+        // action name
+        if(!empty($action['name'])){
+            $action = apply_filters("{$tag}/action={$action['name']}", $action, $item, $instance);
+        }
+        
+        return $action;
+        
     }
     
 }

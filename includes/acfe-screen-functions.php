@@ -15,6 +15,7 @@ function acfe_is_admin(){
     return !acfe_is_front();
 }
 
+
 /**
  * acfe_is_front
  *
@@ -24,6 +25,55 @@ function acfe_is_admin(){
  */
 function acfe_is_front(){
     return !is_admin() || (is_admin() && wp_doing_ajax() && (acf_maybe_get_POST('_acf_screen') === 'acfe_form' || acf_maybe_get_POST('_acf_screen') === 'acf_form'));
+}
+
+
+/**
+ * acfe_is_internal_page
+ *
+ * @param $plugin
+ *
+ * @return bool
+ */
+function acfe_is_internal_page($plugin = ''){
+    $plugin = !empty($plugin) ? "{$plugin}_" : "";
+    return (bool) acf_is_filter_enabled("acfe/{$plugin}internal_page");
+}
+
+
+/**
+ * acfe_is_internal_post_type
+ *
+ * @param $plugin
+ *
+ * @return bool
+ */
+function acfe_is_internal_post_type($plugin = ''){
+    $plugin = !empty($plugin) ? "{$plugin}_" : "";
+    return (bool) acf_is_filter_enabled("acfe/{$plugin}internal_post_type");
+}
+
+
+/**
+ * acfe_is_internal_taxonomy
+ *
+ * @param $plugin
+ *
+ * @return bool
+ */
+function acfe_is_internal_taxonomy($plugin = ''){
+    $plugin = !empty($plugin) ? "{$plugin}_" : "";
+    return (bool) acf_is_filter_enabled("acfe/{$plugin}internal_taxonomy");
+}
+
+
+/**
+ * acfe_get_global_navigation_path
+ *
+ * @return string
+ */
+function acfe_get_global_navigation_path(){
+    return acfe_is_acf('6.1') ? 'global/navigation' : 'html-admin-navigation';
 }
 
 
@@ -38,15 +88,13 @@ function acfe_is_front(){
  */
 function acfe_get_acf_screen_id($page = ''){
     
-    $prefix = sanitize_title(__("Custom Fields", 'acf'));
+    // get acf menu name
+    $acf = sanitize_title(__('Custom Fields', 'acf'));
     
-    if(empty($page)){
-        return $prefix;
-    }
-    
-    return "{$prefix}_page_{$page}";
+    return empty($page) ? $acf : "{$acf}_page_{$page}";
     
 }
+
 
 /**
  * acfe_is_admin_screen
@@ -100,6 +148,7 @@ function acfe_is_admin_screen($modules = false){
     
 }
 
+
 /**
  * acfe_match_location_rules
  *
@@ -143,6 +192,7 @@ function acfe_match_location_rules($location, $screen){
     
 }
 
+
 /**
  * acfe_is_dynamic_preview
  *
@@ -176,6 +226,7 @@ function acfe_is_dynamic_preview(){
     
 }
 
+
 /**
  * acfe_is_block_editor
  *
@@ -185,8 +236,18 @@ function acfe_is_dynamic_preview(){
  */
 function acfe_is_block_editor(){
     
-    // check block editor screen or ajax fetch (block edit mode)
-    return acf_is_block_editor() || acf_maybe_get_POST('action') === 'acf/ajax/fetch-block';
+    // vars
+    $is_block_editor = false;
+    
+    // check block editor screen
+    // get_current_screen() returns null outside admin pages (ajax, front-end with wp-admin/includes/screen.php loaded)
+    // acf_is_block_editor() doesn't check it before ACF 5.9.5: method_exists(null) throws a fatal error on PHP 8
+    if(function_exists('get_current_screen') && get_current_screen()){
+        $is_block_editor = acf_is_block_editor();
+    }
+    
+    // check ajax fetch (block edit mode)
+    return $is_block_editor || acf_maybe_get_POST('action') === 'acf/ajax/fetch-block';
     
 }
 
@@ -200,5 +261,6 @@ function acfe_is_block_editor(){
  * @deprecated
  */
 function acfe_is_gutenberg(){
+    acfe_deprecated_function('acfe_is_gutenberg', '0.8.8.6', 'acfe_is_block_editor');
     return acfe_is_block_editor();
 }

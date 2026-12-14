@@ -360,7 +360,7 @@ class acfe_module_form_action_user extends acfe_module_form_action{
             // check if submitted role exist in WP
             foreach($save_roles as $r){
                 if(!wp_roles()->is_role($r)){
-                    return acfe_add_validation_error('', $errors['generic']);
+                    return acfe_add_validation_error($errors['generic']);
                 }
             }
             
@@ -375,7 +375,7 @@ class acfe_module_form_action_user extends acfe_module_form_action{
             
                 // check 'promote_users' capability for insert/update administrator role
                 if((in_array('administrator', $save_roles, true) || in_array('super_admin', $save_roles, true)) && !current_user_can('promote_users')){
-                    return acfe_add_validation_error('', $errors['generic']);
+                    return acfe_add_validation_error($errors['generic']);
                 }
                 
             }
@@ -386,13 +386,13 @@ class acfe_module_form_action_user extends acfe_module_form_action{
                 // target user ID must be set at this point
                 $target_user_id = (int) $action['save']['target'];
                 if(empty($target_user_id)){
-                    return acfe_add_validation_error('', $errors['generic']);
+                    return acfe_add_validation_error($errors['generic']);
                 }
                 
                 // target user must exist at this point
                 $target_user = get_userdata($target_user_id);
                 if(empty($target_user)){
-                    return acfe_add_validation_error('', $errors['generic']);
+                    return acfe_add_validation_error($errors['generic']);
                 }
                 
                 // validate admin role
@@ -400,7 +400,7 @@ class acfe_module_form_action_user extends acfe_module_form_action{
                     
                     // check if current user can edit target admin user
                     if((in_array('administrator', $target_user->roles, true) || in_array('super_admin', $target_user->roles, true)) && !current_user_can('edit_user', $target_user_id)){
-                        return acfe_add_validation_error('', $errors['generic']);
+                        return acfe_add_validation_error($errors['generic']);
                     }
                     
                 }
@@ -416,7 +416,7 @@ class acfe_module_form_action_user extends acfe_module_form_action{
                     
                     // check if current user can edit target user
                     if(!current_user_can('edit_user', $target_user_id)){
-                        return acfe_add_validation_error('', $errors['generic']);
+                        return acfe_add_validation_error($errors['generic']);
                     }
                     
                 }
@@ -442,30 +442,30 @@ class acfe_module_form_action_user extends acfe_module_form_action{
                     
                     // login too long
                     if(mb_strlen($action['save']['user_login']) > 60){
-                        return acfe_add_validation_error('', $errors['long_username']);
+                        return acfe_add_validation_error($errors['long_username']);
                         
                     // login already exists
                     // note: username_exists() returns user ID if exists
                     }elseif(username_exists($action['save']['user_login'])){
-                        return acfe_add_validation_error('', $errors['used_username']);
+                        return acfe_add_validation_error($errors['used_username']);
                     }
                     
                     // illegal login
                     $illegal_logins = (array) apply_filters('illegal_user_logins', array());
                     
                     if(in_array(strtolower($action['save']['user_login']), array_map('strtolower', $illegal_logins), true)){
-                        return acfe_add_validation_error('', $errors['invalid_username']);
+                        return acfe_add_validation_error($errors['invalid_username']);
                     }
                     
                 }
     
                 // empty email
                 if(empty($action['save']['user_email']) || !is_email($action['save']['user_email'])){
-                    return acfe_add_validation_error('', $errors['invalid_email']);
+                    return acfe_add_validation_error($errors['invalid_email']);
         
                 // email exists
                 }elseif(email_exists($action['save']['user_email'])){
-                    return acfe_add_validation_error('', $errors['used_email']);
+                    return acfe_add_validation_error($errors['used_email']);
                 }
             
                 break;
@@ -479,19 +479,19 @@ class acfe_module_form_action_user extends acfe_module_form_action{
         
                     // login too long
                     if(mb_strlen($action['save']['user_login']) > 60){
-                        return acfe_add_validation_error('', $errors['long_username']);
+                        return acfe_add_validation_error($errors['long_username']);
             
                     // login already exists
                     // note: username_exists() returns user ID if exists
                     }elseif(username_exists($action['save']['user_login']) && username_exists($action['save']['user_login']) !== (int) $action['save']['target']){
-                        return acfe_add_validation_error('', $errors['used_username']);
+                        return acfe_add_validation_error($errors['used_username']);
                     }
                     
                     // illegal login
                     $illegal_logins = (array) apply_filters('illegal_user_logins', array());
                     
                     if(in_array(strtolower($action['save']['user_login']), array_map('strtolower', $illegal_logins), true)){
-                        return acfe_add_validation_error('', $errors['invalid_username']);
+                        return acfe_add_validation_error($errors['invalid_username']);
                     }
         
                 }
@@ -501,12 +501,12 @@ class acfe_module_form_action_user extends acfe_module_form_action{
                     
                     // invalid email
                     if(!is_email($action['save']['user_email'])){
-                        return acfe_add_validation_error('', $errors['invalid_email']);
+                        return acfe_add_validation_error($errors['invalid_email']);
                         
                     // email already exists
                     // note: email_exists() returns user ID if exists
                     }elseif(email_exists($action['save']['user_email']) && email_exists($action['save']['user_email']) !== (int) $action['save']['target']){
-                        return acfe_add_validation_error('', $errors['used_email']);
+                        return acfe_add_validation_error($errors['used_email']);
                     }
                     
                 }
@@ -523,7 +523,7 @@ class acfe_module_form_action_user extends acfe_module_form_action{
     
                 // empty login or pass
                 if(empty($login) || empty($pass)){
-                    return acfe_add_validation_error('', $errors['empty_user_pass']);
+                    return acfe_add_validation_error($errors['empty_user_pass']);
                 }
                 
                 // switch login type
@@ -534,14 +534,14 @@ class acfe_module_form_action_user extends acfe_module_form_action{
                         
                         // already sanitized
                         if(empty($login) || !is_email($login)){
-                            return acfe_add_validation_error('', $errors['invalid_email']);
+                            return acfe_add_validation_error($errors['invalid_email']);
                         }
                         
                         // get user
                         $user = get_user_by('email', $login);
     
                         if(!$user || !wp_check_password($pass, $user->data->user_pass, $user->ID)){
-                            return acfe_add_validation_error('', $errors['invalid_email_password']);
+                            return acfe_add_validation_error($errors['invalid_email_password']);
                         }
                         
                         break;
@@ -552,14 +552,14 @@ class acfe_module_form_action_user extends acfe_module_form_action{
                         
                         // already sanitized
                         if(empty($login)){
-                            return acfe_add_validation_error('', $errors['invalid_username']);
+                            return acfe_add_validation_error($errors['invalid_username']);
                         }
                         
                         // get user
                         $user = get_user_by('login', $login);
     
                         if(!$user || !wp_check_password($pass, $user->data->user_pass, $user->ID)){
-                            return acfe_add_validation_error('', $errors['invalid_username_password']);
+                            return acfe_add_validation_error($errors['invalid_username_password']);
                         }
         
                         break;
@@ -573,14 +573,14 @@ class acfe_module_form_action_user extends acfe_module_form_action{
                             
                             // already sanitized
                             if(empty($login)){
-                                return acfe_add_validation_error('', $errors['invalid_email']);
+                                return acfe_add_validation_error($errors['invalid_email']);
                             }
                             
                             // get user
                             $user = get_user_by('email', $login);
         
                             if(!$user || !wp_check_password($pass, $user->data->user_pass, $user->ID)){
-                                return acfe_add_validation_error('', $errors['invalid_email_password']);
+                                return acfe_add_validation_error($errors['invalid_email_password']);
                             }
         
                         // username
@@ -588,14 +588,14 @@ class acfe_module_form_action_user extends acfe_module_form_action{
                             
                             // already sanitized
                             if(empty($login)){
-                                return acfe_add_validation_error('', $errors['invalid_username']);
+                                return acfe_add_validation_error($errors['invalid_username']);
                             }
                             
                             // get user
                             $user = get_user_by('login', $login);
         
                             if(!$user || !wp_check_password($pass, $user->data->user_pass, $user->ID)){
-                                return acfe_add_validation_error('', $errors['invalid_username_password']);
+                                return acfe_add_validation_error($errors['invalid_username_password']);
                             }
         
                         }
@@ -755,14 +755,20 @@ class acfe_module_form_action_user extends acfe_module_form_action{
             case 'insert_user':{
                 
                 // fallback for empty password
-                // this should exist, but can be manually deleted within filter above
-                // and throw a notice
+                // this should exist, but can be manually deleted within filter above and throw a notice
                 if(!isset($args['user_pass'])){
                     $args['user_pass'] = '';
                 }
                 
+                // slash data
+                // wp_insert_user() expects slashed data, $args stays unslashed for hooks and output
+                $data = wp_slash($args);
+                
+                // password is not slashed (hashed as is)
+                $data['user_pass'] = $args['user_pass'];
+                
                 // insert user
-                $user_id = wp_insert_user($args);
+                $user_id = wp_insert_user($data);
                 
                 // validate
                 if(!$user_id || is_wp_error($user_id)){
@@ -792,8 +798,17 @@ class acfe_module_form_action_user extends acfe_module_form_action{
             // update user
             case 'update_user':{
                 
+                // slash data
+                // wp_update_user() expects slashed data, $args stays unslashed for hooks and output
+                $data = wp_slash($args);
+                
+                // password is not slashed (hashed as is)
+                if(isset($args['user_pass'])){
+                    $data['user_pass'] = $args['user_pass'];
+                }
+                
                 // update user
-                $user_id = wp_update_user($args);
+                $user_id = wp_update_user($data);
                 
                 // validate
                 if(!$user_id || is_wp_error($user_id)){
@@ -974,36 +989,9 @@ class acfe_module_form_action_user extends acfe_module_form_action{
      */
     function get_user_array($user_id){
         
-        // bail early if user id is 0
-        if(!$user_id){
-            return false;
-        }
-        
-        // user object
-        $user = get_user_by('ID', $user_id);
-        
-        // validate
-        if(!$user){
-            return false;
-        }
-        
-        // cast as array
-        $user = (array) $user->data;
-        
-        // user meta
-        $user_meta = get_user_meta($user_id);
-        foreach($user_meta as $k => $v){
-            if(isset($v[0])){
-                $user[ $k ] = $v[0];
-            }
-        }
-        
-        // additional fields
-        $user['permalink'] = get_author_posts_url($user_id);
-        $user['admin_url'] = admin_url("user-edit.php?user_id=$user_id");
-        
-        // return
-        return $user;
+        // template tags user array
+        // sensitive data are emptied: password hash, password reset key, login sessions...
+        return acf_get_instance('acfe_template_tags')->get_user_array($user_id);
         
     }
     
@@ -1038,7 +1026,7 @@ class acfe_module_form_action_user extends acfe_module_form_action{
     /**
      * prepare_load_action
      *
-     * acfe/module/prepare_load_action
+     * acfe/module/prepare_load_item > prepare_load_action
      *
      * @param $action
      *
@@ -1112,7 +1100,7 @@ class acfe_module_form_action_user extends acfe_module_form_action{
     /**
      * prepare_save_action
      *
-     * acfe/module/prepare_save_action
+     * acfe/module/prepare_save_item > prepare_save_action
      *
      * @param $action
      * @param $item

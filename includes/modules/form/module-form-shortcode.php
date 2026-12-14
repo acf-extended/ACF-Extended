@@ -18,9 +18,6 @@ class acfe_module_form_shortcode{
         add_filter('mce_external_plugins',                  array($this, 'mce_plugins'));
         add_filter('mce_css',                               array($this, 'mce_css'));
 
-        // shortcode
-        add_filter('acfe/form/shortcode/allowed_args',      array($this, 'allowed_args'), 5);
-
         // ajax
         add_action('wp_ajax_acfe/form/shortcode',           array($this, 'ajax_shortcode'), 20);
         add_action('wp_ajax_nopriv_acfe/form/shortcode',    array($this, 'ajax_shortcode'), 20);
@@ -56,58 +53,51 @@ class acfe_module_form_shortcode{
         // allowed array keys
         $args = $this->get_args();
         
-        // allow array atts
-        foreach(array_keys($atts) as $key){
-
-            // get value
-            $value = $atts[ $key ];
-
+        // form args
+        // built from allowed and custom keys only: a disallowed key can't remove an allowed value
+        $form = array();
+        
+        // loop atts
+        foreach($atts as $key => $value){
+            
             // clear template tags
             $value = acfe_clear_tags($value);
-
-            // allowed/disallowed: remove from atts
-            if(isset($args['allowed'][ $key ]) || isset($args['disallowed'][ $key ])){
-                unset($atts[ $key ]);
-            }
-
-            // allowed: add the correct path to atts
+            
+            // allowed: add the value to its path
             if(isset($args['allowed'][ $key ])){
-                acfe_set($atts, $args['allowed'][ $key ], $value);
+                acfe_set($form, $args['allowed'][ $key ], $value);
+                
+            // custom key: [acfe_form my_key="12"], read with {form:my_key} or $form['my_key']
+            // positional atts (numeric keys) and keys a shortcode can't produce (dots, uppercase) are removed
+            }elseif(!isset($args['disallowed'][ $key ]) && is_string($key) && sanitize_key($key) === $key){
+                $form[ $key ] = $value;
             }
             
         }
 
         // escape success message
-        if(!empty($atts['success']['message'])){
-            $atts['success']['message'] =  acf_esc_html($atts['success']['message']);
+        if(!empty($form['success']['message'])){
+            
+            // escape
+            $message = acf_esc_html($form['success']['message']);
+
+            // refuse the message if clearing the tags again doesn't match escape
+            if(acfe_clear_tags($message) !== $message){
+                $message = '';
+            }
+
+            // assign
+            $form['success']['message'] = $message;
+            
         }
         
         // render
         ob_start();
 
-        acfe_form_shortcode($atts);
+        acfe_form_shortcode($form);
         
         return ob_get_clean();
         
-    }
-
-
-    /**
-     * allowed_args
-     *
-     * @return string[]
-     */
-    function allowed_args($args){
-
-        $args[] = 'ID';
-        $args[] = 'name';
-        $args[] = 'attributes.submit.value';
-        $args[] = 'attributes.form.class';
-        $args[] = 'attributes.form.id';
-        $args[] = 'success.message';
-
-        return $args;
-
     }
     
     
@@ -125,10 +115,10 @@ class acfe_module_form_shortcode{
     function mce_plugins($plugins){
 
         // suffix
-        $suffix = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
+        $min = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
 
         // add script
-        $plugins['acfe_form'] = acfe_get_url('assets/inc/tinymce/acfe-form' . $suffix . '.js');
+        $plugins['acfe_form'] = acfe_get_url("assets/inc/tinymce/acfe-form{$min}.js");
 
         // return
         return $plugins;
@@ -146,11 +136,11 @@ class acfe_module_form_shortcode{
     function mce_css($css){
 
         // suffix
-        $suffix = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
+        $min = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
 
         // add stylesheet
         $css .= !empty($css) ? ',' : '';
-        $css .= acfe_get_url('assets/inc/tinymce/acfe-form' . $suffix . '.css');
+        $css .= acfe_get_url("assets/inc/tinymce/acfe-form{$min}.css");
 
         // return
         return $css;
@@ -172,26 +162,23 @@ class acfe_module_form_shortcode{
         
         // vars
         $args = acf_maybe_get_POST('args', array());
-        $title = '';
-        
-        // loop thru args
-        foreach(array('name', 'id') as $key){
-            if(acfe_get($args, $key)){
-                $title = acfe_get($args, $key);
-                break;
-            }
+        $args = acfe_as_array($args);
+
+        // title
+        $title = __('Form', 'acfe');
+
+        // args name
+        if(!empty($args['name']) && is_string($args['name'])){
+            $title .= ' "' . sanitize_title($args['name']) . '"';
+
+        // args id
+        }elseif(!empty($args['id']) && is_numeric($args['id'])){
+            $title .= ' #' . $args['id'];
         }
 
-        // sanitize title
-        $title = is_numeric($title) ? "#{$title}" : "\"{$title}\"";
-        $title = esc_attr($title);
-        
-        ob_start();
-        ?>
-        <div><?php _e('Form', 'acfe'); ?> <?php echo $title; ?></div>
-        <?php echo ob_get_clean();
-        
-        die();
+        // render
+        echo '<div class="acfe-form-placeholder">' . esc_attr($title) . '</div>';
+        die;
         
     }
 
@@ -205,12 +192,23 @@ class acfe_module_form_shortcode{
 
         // prepare args
         $args = array(
-            'ID'          => 'ID',
-            'post_id'     => 'post_id',
-            'uniqid'      => 'uniqid',
-            'cid'         => 'cid',
-            'map'         => 'map',
-            'map_default' => 'map_default',
+            'ID'                    => 'ID',
+            'id'                    => 'ID', // shortcode attribute names are lowercased
+            'post_id'               => 'post_id',
+            'uniqid'                => 'uniqid',
+            'cid'                   => 'cid',
+            'map'                   => 'map',
+
+            // internal keys: never accepted from args
+            'render_id'             => false,
+            'label'                 => false,
+            'modified'              => false,
+            'local'                 => false,
+            'local_file'            => false,
+            '_acfe_render_args'     => false,
+            '_acfe_token_issued_at' => false,
+            '_valid'                => false,
+            'acfe_autosync'         => false,
         );
 
         // get module
@@ -225,59 +223,17 @@ class acfe_module_form_shortcode{
             // collapse
             $key = str_replace('.', '_', $path);
 
-            // append
+            /**
+             * append paths:
+             *
+             * $args['settings_location'] = 'settings.location';
+             * $args['attributes_submit'] = 'attributes.submit';
+             * $args['validation_messages'] = 'validation.messages';
+             * ...
+             */
             $args[ $key ] = $path;
 
         }
-
-        /**
-         * $args = array(
-         *     'ID'                              => 'ID',
-         *     'name'                            => 'name',
-         *     'title'                           => 'title',
-         *     'active'                          => 'active',
-         *     'field_groups'                    => 'field_groups',
-         *     'settings'                        => 'settings',
-         *     'attributes'                      => 'attributes',
-         *     'validation'                      => 'validation',
-         *     'success'                         => 'success',
-         *     'actions'                         => 'actions',
-         *     'render'                          => 'render',
-         *     'settings_location'               => 'settings.location',
-         *     'settings_honeypot'               => 'settings.honeypot',
-         *     'settings_kses'                   => 'settings.kses',
-         *     'settings_uploader'               => 'settings.uploader',
-         *     'attributes_form'                 => 'attributes.form',
-         *     'attributes_fields'               => 'attributes.fields',
-         *     'attributes_submit'               => 'attributes.submit',
-         *     'validation_hide_error'           => 'validation.hide_error',
-         *     'validation_hide_revalidation'    => 'validation.hide_revalidation',
-         *     'validation_hide_unload'          => 'validation.hide_unload',
-         *     'validation_errors_position'      => 'validation.errors_position',
-         *     'validation_errors_class'         => 'validation.errors_class',
-         *     'validation_messages'             => 'validation.messages',
-         *     'success_hide_form'               => 'success.hide_form',
-         *     'success_scroll'                  => 'success.scroll',
-         *     'success_shortcode'               => 'success.shortcode',
-         *     'success_message'                 => 'success.message',
-         *     'success_wrapper'                 => 'success.wrapper',
-         *     'attributes_form_element'         => 'attributes.form.element',
-         *     'attributes_form_class'           => 'attributes.form.class',
-         *     'attributes_form_id'              => 'attributes.form.id',
-         *     'attributes_fields_element'       => 'attributes.fields.element',
-         *     'attributes_fields_wrapper_class' => 'attributes.fields.wrapper_class',
-         *     'attributes_fields_class'         => 'attributes.fields.class',
-         *     'attributes_fields_label'         => 'attributes.fields.label',
-         *     'attributes_fields_instruction'   => 'attributes.fields.instruction',
-         *     'attributes_submit_value'         => 'attributes.submit.value',
-         *     'attributes_submit_button'        => 'attributes.submit.button',
-         *     'attributes_submit_spinner'       => 'attributes.submit.spinner',
-         *     'validation_messages_failure'     => 'validation.messages.failure',
-         *     'validation_messages_success'     => 'validation.messages.success',
-         *     'validation_messages_error'       => 'validation.messages.error',
-         *     'validation_messages_errors'      => 'validation.messages.errors',
-         * );
-         */
 
         // append deprecated args
         $args = array_merge($args, array(
@@ -288,7 +244,7 @@ class acfe_module_form_shortcode{
             'html_after_fields'               => 'render',
 
             // attributes
-            'form_submit'                     => null,
+            'form_submit'                     => false,
             'submit_value'                    => 'attributes.submit.value',
             'html_submit_button'              => 'attributes.submit.button',
             'html_submit_spinner'             => 'attributes.submit.spinner',
@@ -312,9 +268,11 @@ class acfe_module_form_shortcode{
             'updated_message'                 => 'success.message',
             'html_updated_message'            => 'success.wrapper',
             'updated_hide_form'               => 'success.hide_form',
+            'return'                          => false,
 
             // settings
             'field_groups_rules'              => 'settings.location',
+            'post_field_groups'               => false,
             'honeypot'                        => 'settings.honeypot',
             'kses'                            => 'settings.kses',
             'uploader'                        => 'settings.uploader',
@@ -324,8 +282,19 @@ class acfe_module_form_shortcode{
             'instruction_placement'           => 'attributes.fields.instruction',
         ));
 
+        // default allowed paths
+        $allowed_args = array(
+            'ID',
+            'name',
+            'attributes.submit.value',
+            'attributes.form.class',
+            'attributes.form.id',
+            'success.message',
+        );
+
         // get allowed paths
-        $allowed_args = (array) apply_filters('acfe/form/shortcode/allowed_args', array());
+        $allowed_args = (array) apply_filters('acfe/form/shortcode/allowed_args', $allowed_args);
+        $allowed_args = array_filter($allowed_args, 'is_string'); // keep string paths only
 
         // prepare allowed/disallowed arrays
         $allowed = array();

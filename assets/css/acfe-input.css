@@ -181,6 +181,11 @@ tr.acf-field.acf-field-clone[data-acfe-clone-modal="1"]>.acf-input>.acfe-modal>.
     border-width: 0
 }
 
+.acf-admin-7-0 .acf-field-acfe-code-editor>.acf-input>.acf-input-wrap>.CodeMirror-wrap.cm-s-default {
+    border-color: #949494;
+    border-radius: 2px
+}
+
 .acf-field-acfe-code-editor>.acf-input>.acf-input-wrap>.CodeMirror-wrap {
     height: auto
 }

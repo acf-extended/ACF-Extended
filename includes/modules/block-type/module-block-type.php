@@ -28,6 +28,7 @@ class acfe_module_block_type extends acfe_module{
                 'singular_name' => __('Block Type', 'acfe'),
                 'menu_name'     => __('Block Types', 'acfe'),
                 'edit_item'     => __('Edit Block Type', 'acfe'),
+                'add_new'       => __('Add New', 'acfe'),
                 'add_new_item'  => __('New Block Type', 'acfe'),
                 'enter_title'   => __('Block Type Title', 'acfe'),
             ),

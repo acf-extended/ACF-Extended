@@ -6,7 +6,7 @@ if(!defined('ABSPATH')){
 
 if(!class_exists('acfe_field_advanced_link')):
 
-class acfe_field_advanced_link extends acf_field{
+class acfe_field_advanced_link extends acfe_field{
     
     /**
      * initialize
@@ -697,7 +697,18 @@ class acfe_field_advanced_link extends acf_field{
 
         // post status
         if(!empty($field['post_status'])){
-            $args['post_status'] = acfe_as_array($field['post_status']);
+            
+            // keep registered post statuses only
+            // an unregistered post status makes WP_Query drop the post status clause entirely
+            $post_statuses = acfe_as_array($field['post_status']);
+            $post_statuses = array_filter($post_statuses, 'get_post_status_object');
+            $post_statuses = array_values($post_statuses);
+            
+            // empty: fallback to readable post statuses (see acf_ensure_perm_readable_post_status())
+            if(!empty($post_statuses)){
+                $args['post_status'] = $post_statuses;
+            }
+            
         }
         
         // taxonomy

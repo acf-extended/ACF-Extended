@@ -163,6 +163,9 @@ class acfe_module{
     /**
      * update_item
      *
+     * The item must be unslashed (real values), like an item retrieved from the database or a json file.
+     * Submitted data are unslashed in acfe_module_acf::save_post()
+     *
      * @param $item
      *
      * @return array
@@ -181,7 +184,6 @@ class acfe_module{
         $item = $this->validate_item($item);
         
         // prepare item
-        $item = wp_unslash($item);
         $item = acfe_parse_types($item);
         // todo: do not parse types on 'values' => array()
     
@@ -312,8 +314,20 @@ class acfe_module{
             return false;
         }
         
+        // forget the item read in the trash (inactive)
+        $this->flush_cache($item);
+        
         // untrash
+        // the previous status is restored by acfe_module_post::untrash_post_status()
         wp_untrash_post($item['ID']);
+        
+        // get item again with its restored status
+        $item = $this->get_item($item['ID'], 'db');
+        
+        // bail early
+        if(!$item){
+            return false;
+        }
         
         // update item (new status etc...)
         $this->update_item($item);
@@ -535,7 +549,7 @@ class acfe_module{
         }
         
         // unserialize post content
-        $item = maybe_unserialize($post->post_content);
+        $item = acfe_maybe_unserialize($post->post_content);
         $item = acfe_as_array($item); // cast as array
         
         // prepend id
@@ -544,6 +558,12 @@ class acfe_module{
             'name'  => $post->post_name,
             'label' => $post->post_title,
         ));
+        
+        // inactive when not published (trash, draft...), like acf internal post types
+        // auto-draft stays active, so a new item starts active
+        if(!in_array($post->post_status, array('publish', 'auto-draft'), true)){
+            $item['active'] = false;
+        }
         
         // return
         return $item;
@@ -563,10 +583,13 @@ class acfe_module{
         // get post if numeric
         if(is_numeric($id)){
             
-            return get_post($id);
+            // positive id only
+            if($id > 0){
+                return get_post($id);
+            }
             
-        // search posts if string
-        }elseif(is_string($id)){
+        // search posts if non-empty string
+        }elseif(is_string($id) && trim($id) !== ''){
             
             // try cache
             $cache_key = acf_cache_key("{$this->post_type}_post:name:$id");
@@ -1430,7 +1453,7 @@ function acfe_is_module_v2_item($post_id){
     }
     
     // get post content
-    $post_content = maybe_unserialize($post->post_content);
+    $post_content = acfe_maybe_unserialize($post->post_content);
     $post_content = acfe_as_array($post_content);
     
     // post content already set

@@ -127,33 +127,28 @@ class ACFE_Admin_Options_List extends WP_List_Table{
         elseif($column_name === 'option_value'){
             
             // raw
-            $raw = map_deep($item['option_value'], '_wp_specialchars');
+            $raw = acfe_esc_print_r($item['option_value']);
             
             // serialized
             if(is_serialized($item['option_value'])){
                 
                 $value = maybe_unserialize($item['option_value']);
+                $value = acfe_esc_print_r($value);
                 
-                if(is_object($value) && is_a($value, '__PHP_Incomplete_Class')){
-                    // do nothing
-                }else{
-                    $value = @map_deep($value, '_wp_specialchars');
-                }
-                
-                return '<pre style="max-height:200px; overflow:auto; white-space: pre;">' . print_r($value, true) . '</pre><pre style="max-height:200px; overflow:auto; white-space: pre; margin-top:10px;">' . print_r($raw, true) . '</pre>';
+                return '<pre style="max-height:200px; overflow:auto; white-space: pre;">' . $value . '</pre><pre style="max-height:200px; overflow:auto; white-space: pre; margin-top:10px;">' . $raw . '</pre>';
                 
             // html
             }elseif($item['option_value'] != strip_tags($item['option_value'])){
     
-                return '<pre style="max-height:200px; overflow:auto; white-space: pre;">' . print_r($raw, true) . '</pre>';
+                return '<pre style="max-height:200px; overflow:auto; white-space: pre;">' . $raw . '</pre>';
                 
             // json
             }elseif(acfe_is_json($item['option_value'])){
                 
                 $value = json_decode($item['option_value']);
-                $value = @map_deep($value, '_wp_specialchars');
+                $value = acfe_esc_print_r($value);
                 
-                return '<pre style="max-height:200px; overflow:auto; white-space: pre;">' . print_r($value, true) . '</pre><pre style="max-height:200px; overflow:auto; white-space: pre; margin-top:10px;">' . print_r($raw, true) . '</pre>';
+                return '<pre style="max-height:200px; overflow:auto; white-space: pre;">' . $value . '</pre><pre style="max-height:200px; overflow:auto; white-space: pre; margin-top:10px;">' . $raw . '</pre>';
                 
             // default
             }else{
@@ -170,7 +165,7 @@ class ACFE_Admin_Options_List extends WP_List_Table{
             
         }else{
             
-            return print_r($item, true);
+            return acfe_esc_print_r($item);
             
         }
         

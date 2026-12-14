@@ -119,7 +119,11 @@ class acfe_hooks{
         }
         
         // setup meta
-        acfe_setup_meta($_POST['acf'], 'acfe/save', true);
+        // field keys only, never used as literal meta
+        $values = $_POST['acf'];
+        $values = wp_unslash($values);
+        $values = acfe_filter_values($values);
+        acfe_setup_meta($values, 'acfe/save', true);
     
         foreach($all_hooks as $all_hook){
             do_action($all_hook, $post_id, $object);
@@ -142,7 +146,7 @@ class acfe_hooks{
         $rows = array();
         
         // acf
-        $acf = acf_maybe_get_POST('acf');
+        $acf = acf_maybe_get($_POST, 'acf');
         
         if(!empty($acf)){
     
@@ -154,7 +158,7 @@ class acfe_hooks{
         }
         
         // menu items
-        $menu_items = acf_maybe_get_POST('menu-item-acf');
+        $menu_items = acf_maybe_get($_POST, 'menu-item-acf');
         
         if(!empty($menu_items)){
             foreach($menu_items as $post_id => $fields){
@@ -204,7 +208,10 @@ class acfe_hooks{
             }
             
             // setup meta
-            acfe_setup_meta($acf, 'acfe/validate_save', true);
+            // field keys only, never used as literal meta
+            $values = wp_unslash($acf);
+            $values = acfe_filter_values($values);
+            acfe_setup_meta($values, 'acfe/validate_save', true);
     
             foreach($all_hooks as $all_hook){
                 do_action($all_hook, $post_id, $object);

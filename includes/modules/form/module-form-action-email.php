@@ -103,7 +103,7 @@ class acfe_module_form_action_email extends acfe_module_form_action{
         acfe_apply_tags($action['email']['cc']);
         acfe_apply_tags($action['email']['bcc']);
         acfe_apply_tags($action['email']['subject']);
-        acfe_apply_tags($action['email']['content'], array('unformat' => 'wysiwyg'));
+        acfe_apply_tags($action['email']['content'], array('unformat' => 'wysiwyg', 'escape_shortcodes' => true));
         
         acfe_delete_context(array('context'));
         
@@ -306,8 +306,12 @@ class acfe_module_form_action_email extends acfe_module_form_action{
                         // delete file
                         if($delete){
                             
-                            // check the current user can delete the attachment
-                            if(current_user_can('delete_post', $attachment_id)){
+                            // vars
+                            $uploaded_files = acfe_get_form_uploaded_files();
+                            $is_uploaded = in_array((int) $attachment_id, $uploaded_files, true);
+                            
+                            // the file was uploaded by this submission, or the current user can delete it
+                            if($is_uploaded || current_user_can('delete_post', $attachment_id)){
                                 $delete_files[] = $attachment_id;
                             }
                             
@@ -424,7 +428,7 @@ class acfe_module_form_action_email extends acfe_module_form_action{
     /**
      * prepare_load_action
      *
-     * acfe/module/prepare_load_action
+     * acfe/module/prepare_load_item > prepare_load_action
      *
      * @param $action
      *
@@ -484,7 +488,7 @@ class acfe_module_form_action_email extends acfe_module_form_action{
     /**
      * prepare_save_action
      *
-     * acfe/module/prepare_save_action
+     * acfe/module/prepare_save_item > prepare_save_action
      *
      * @param $action
      * @param $item

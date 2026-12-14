@@ -38,6 +38,14 @@ class acfe_module_form_action{
         $this->add_action("acfe/form/make_{$this->name}",            array($this, 'make_action'),     9, 2);
         $this->add_filter("acfe/form/register_layout_{$this->name}", array($this, 'register_layout'), 9);
         
+        // item action filters
+        // priority 10 of the /type= variation, so developers can hook before and after (see acfe_module_form::apply_item_action_filters())
+        $this->add_filter("acfe/module/validate_item_action/type={$this->name}",           array($this, 'validate_item'),             10);
+        $this->add_filter("acfe/module/prepare_load_item_action/type={$this->name}",       array($this, 'prepare_load_action'),       10);
+        $this->add_filter("acfe/module/prepare_save_item_action/type={$this->name}",       array($this, 'prepare_save_action'),       10);
+        $this->add_filter("acfe/module/prepare_item_action_for_export/type={$this->name}", array($this, 'prepare_action_for_export'), 10);
+        $this->add_filter("acfe/module/prepare_item_action_for_import/type={$this->name}", array($this, 'prepare_action_for_import'), 10);
+        
     }
     
     
@@ -144,6 +152,20 @@ class acfe_module_form_action{
     
     
     /**
+     * prepare_action_for_import
+     *
+     * @param $action
+     *
+     * @return mixed
+     */
+    function prepare_action_for_import($action){
+        
+        return $action;
+        
+    }
+    
+    
+    /**
      * validate_item
      *
      * @param $action
@@ -202,9 +224,6 @@ class acfe_module_form_action{
      */
     function load_acf_values($form, $post_id, $acf_fields, $acf_fields_exclude){
         
-        // get meta values for $post_id
-        $acf = acfe_get_fields($post_id);
-    
         // load acf fields
         foreach($acf_fields as $field_key){
         
@@ -219,17 +238,24 @@ class acfe_module_form_action{
             }
         
             // get field & value
+            // find the meta name referencing the field key on $post_id, null when not saved
+            $value = null; // default
             $field = acf_get_field($field_key);
-            $value = acfe_get_value_from_acf_values_by_key($acf, $field_key);
+            
+            // get field object using field key
+            $field_object = acfe_get_field_object($field_key, $post_id, false, true); // format_value = false, load_value = true
+            if(!empty($field_object)){
+                $value = $field_object['value'];
+            }
             
             // value is null (doesn't exist in database for $post_id)
             // might be a "taxonomy field" with "load values" enabled
             if($field && $value === null){
                 
                 // remove stored field value
-                // values are stored via acfe_get_fields($post_id) above
+                // the value might have been stored by a previous acf_get_value() call with another field using the same name
                 // this workaround allow to use a different field key, but with same name to be loaded
-                // for example when a field group is duplicated, so one field group is used for front-end and the other for back-end
+                // for example when a field group is duplicated, so one field group is used for front-end and the other for back-end, both using same field name
                 $store = acf_get_store('values');
                 if($store->has("{$post_id}:{$field['name']}")){
                     $store->remove("{$post_id}:{$field['name']}");
@@ -246,7 +272,11 @@ class acfe_module_form_action{
             
             if($field && $field['type'] === 'clone' && $field['display'] === 'seamless'){
                 
-                foreach(acfe_as_array($value) as $sub_field_key => $sub_field_value){
+                // seamless clone value: sub fields values by composite keys
+                $sub_values = acfe_as_array($value);
+                
+                // loop sub fields values
+                foreach($sub_values as $sub_field_key => $sub_field_value){
                     $form['map'][ $sub_field_key ]['value'] = $sub_field_value;
                 }
                 
@@ -279,14 +309,25 @@ class acfe_module_form_action{
         $acf = $_POST['acf'];
         $acf = acfe_as_array($acf);
         
-        // check if fields to save are in the $_POST['acf'] dataset
-        $values = acfe_filter_acf_values_by_keys($acf, $acf_fields);
+        // allowed fields tree: top level fields and group parents of sub fields
+        $tree = acfe_get_acf_fields_tree($acf_fields, array('group'));
+        
+        // only keep allowed fields from the $_POST['acf'] dataset
+        $values = acfe_filter_values_by_tree($acf, $tree);
         
         // acf fields
         if($values){
             
+            // flag the save as a front-end form save, like acf_form()
+            // acf 6.8.13+: taxonomy fields with save terms can then save on posts without the assign_terms capability
+            $was_saving_form = acf_get_data('acf_saving_front_end_form');
+            acf_set_data('acf_saving_front_end_form', true);
+            
             // save meta fields
             acf_save_post($post_id, $values);
+            
+            // restore flag
+            acf_set_data('acf_saving_front_end_form', $was_saving_form);
             
             // restore original acf
             $_POST['acf'] = $acf;
@@ -443,7 +484,7 @@ function acfe_register_form_action_type($class){
 
 /**
  * acfe_get_form_action_types
- * @return array|mixed|null
+ * @return acfe_module_form_action[]
  */
 function acfe_get_form_action_types(){
     return acf_get_store('acfe-module-form-actions')->get();
@@ -455,7 +496,7 @@ function acfe_get_form_action_types(){
  *
  * @param $name
  *
- * @return array|mixed|null
+ * @return acfe_module_form_action|null
  */
 function acfe_get_form_action_type($name){
     return acf_get_store('acfe-module-form-actions')->get($name);
@@ -467,7 +508,7 @@ function acfe_get_form_action_type($name){
  *
  * @param $query
  *
- * @return false|mixed
+ * @return acfe_module_form_action|false
  */
 function acfe_query_form_action_type($query = array()){
     

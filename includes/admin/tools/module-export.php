@@ -503,7 +503,7 @@ class acfe_module_export extends ACF_Admin_Tool{
     function get_action(){
         
         // vars
-        $action = acfe_maybe_get_REQUEST('action');
+        $action = acf_request_arg('action');
         
         // check allowed
         if(!in_array($action, $this->module->export_actions)){

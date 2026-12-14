@@ -37,7 +37,17 @@ class acfe_field_radio extends acfe_field_extend{
         
         // loop values
         foreach($value as $v){
-            $array[] = acfe_get($field['choices'], $v, $v);
+            
+            // choice key of the submitted value (kses version included)
+            // unknown values keep the previous lookup
+            $key = acfe_form_get_choice_key($v, $field['choices']);
+            if($key === null){
+                $key = $v;
+            }
+            
+            // label
+            $array[] = acfe_get($field['choices'], $key, $v);
+            
         }
         
         // merge
@@ -73,14 +83,26 @@ class acfe_field_radio extends acfe_field_extend{
         $value = acfe_as_array($value);
         $choices = acfe_as_array($field['choices']);
         
+        // acf passes the slashed $_POST values to the validation
+        // unslash before comparing, like acf_strlen() or the acf email validation
+        $value = wp_unslash($value);
+        
         // empty choices
         if(empty($choices)){
             return false; // value is always invalid as there no choice is allowed
         }
         
-        // check values against choices
-        if(!empty(array_diff($value, array_keys($choices)))){
-            return false;
+        // loop values
+        foreach($value as $v){
+            
+            // choice key of the submitted value (kses version included)
+            $key = acfe_form_get_choice_key($v, $choices);
+            
+            // not a choice
+            if($key === null){
+                return false;
+            }
+            
         }
         
         // return

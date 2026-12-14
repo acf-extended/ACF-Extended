@@ -66,12 +66,16 @@ class acfe_screen{
             'post_id'  => acfe_get($data, 'post_id', 0),
             'location' => $location ?: false,
         );
-        
+
+        // encrypt for the "acfe_screen" context
+        $encrypt = json_encode($encrypt);
+        $encrypt = acfe_encrypt($encrypt, 'acfe_screen');
+
         // render input
         acf_hidden_input(array(
             'id'	=> "_acfe_data",
             'name'	=> "_acfe_data",
-            'value'	=> acf_encrypt(json_encode($encrypt))
+            'value'	=> $encrypt
         ));
     
     }
@@ -86,26 +90,53 @@ class acfe_screen{
         
         // get data
         $data = acf_maybe_get_POST('_acfe_data');
-        if(empty($data)){
+        if(empty($data) || !is_string($data)){
             return;
         }
-        
+
         // decrypt data
-        $decrypt = json_decode(acf_decrypt($data), true);
+        // tokens encrypted for another use (form token...) are rejected
+        $data = wp_unslash($data);
+        $decrypt = acfe_decrypt($data, 'acfe_screen');
+
+        if(!is_string($decrypt)){
+            return;
+        }
+
+        // decode
+        $decrypt = json_decode($decrypt, true);
+
         if(empty($decrypt) || !is_array($decrypt)){
             return;
         }
-        
+
         // default
         $decrypt = wp_parse_args($decrypt, array(
             'screen'   => 'post',
             'post_id'  => 0,
             'location' => false,
         ));
-        
+
+        // allowed keys
+        $decrypt = array(
+            'screen'   => $decrypt['screen'],
+            'post_id'  => $decrypt['post_id'],
+            'location' => $decrypt['location'],
+        );
+
+        // vars
+        // acf posts the screen and post id of the same acf_form_data() call (_acf_screen, _acf_post_id)
+        $screen = acf_maybe_get_POST('_acf_screen');
+        $post_id = acf_maybe_get_POST('_acf_post_id');
+
+        // data rendered for another screen or object: ignore it
+        if(!is_scalar($screen) || !is_scalar($post_id) || (string) $decrypt['screen'] !== (string) $screen || (string) $decrypt['post_id'] !== (string) $post_id){
+            return;
+        }
+
         // store data for later use in acf/save_post
         $this->data = $decrypt;
-        
+
         // loop allowed keys
         foreach($decrypt as $key => $value){
             acf_set_form_data($key, $value);

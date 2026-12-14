@@ -264,7 +264,7 @@ class acfe_module_form_action_term extends acfe_module_form_action{
         
         // check permission
         if($is_reserved && !current_user_can(acf_get_setting('capability'))){
-            return acfe_add_validation_error('', __('An error has occured. Please try again', 'acfe'));
+            return acfe_add_validation_error(__('An error has occured. Please try again', 'acfe'));
         }
         
     }
@@ -290,12 +290,21 @@ class acfe_module_form_action_term extends acfe_module_form_action{
         // pre-insert term
         if($action['type'] === 'insert_term'){
             
-            if(empty($action['save']['taxonomy'])){
-                $action['save']['taxonomy'] = 'category';
+            // default taxonomy
+            if(empty($save['taxonomy'])){
+                
+                // assign default category
+                $save['taxonomy'] = 'category';
+                $action['save']['taxonomy'] = $save['taxonomy'];
+                
             }
             
+            // slash name
+            // wp_insert_term() expects slashed data
+            $name = wp_slash($save['name']);
+            
             // insert
-            $insert = wp_insert_term($save['name'], $save['taxonomy']);
+            $insert = wp_insert_term($name, $save['taxonomy']);
             
             // invalid insert
             if($insert && !is_wp_error($insert)){
@@ -354,8 +363,12 @@ class acfe_module_form_action_term extends acfe_module_form_action{
         
         }
     
+        // slash data
+        // wp_update_term() expects slashed data, $args stays unslashed for hooks and output
+        $data = wp_slash($args);
+        
         // update term
-        $update = wp_update_term($args['ID'], $args['taxonomy'], $args);
+        $update = wp_update_term($args['ID'], $args['taxonomy'], $data);
     
         // bail early
         if(!$update || is_wp_error($update)){
@@ -384,7 +397,7 @@ class acfe_module_form_action_term extends acfe_module_form_action{
         // term array
         $term = get_term($term_id, $args['taxonomy'], ARRAY_A);
         $term['permalink'] = get_term_link($term_id, $args['taxonomy']);
-        $term['admin_url'] = admin_url("edit-tags.php?taxonomy={$args['taxonomy']}&tag_ID=1{$term_id}");
+        $term['admin_url'] = admin_url("edit-tags.php?taxonomy={$args['taxonomy']}&tag_ID={$term_id}");
     
         // filters
         $term = apply_filters("acfe/form/submit_term_output",                          $term, $args, $form, $action);
@@ -400,7 +413,7 @@ class acfe_module_form_action_term extends acfe_module_form_action{
     /**
      * prepare_load_action
      *
-     * acfe/module/prepare_load_action
+     * acfe/module/prepare_load_item > prepare_load_action
      *
      * @param $action
      *

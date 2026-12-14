@@ -18,7 +18,15 @@ class acfe_field_group_hide_on_screen{
         
         // post metaboxes
         add_action('acf/add_meta_boxes',            array($this, 'acf_add_meta_boxes'), 10, 3);
-        add_action('wp_ajax_acf/ajax/check_screen', array($this, 'ajax_check_screen'), 9);
+
+        // acf 6.8.1+ exposes the check screen response
+        if(acfe_is_acf('6.8.1')){
+            add_filter('acf/ajax/check_screen/response', array($this, 'check_screen_response'), 10, 3);
+
+        // older acf versions
+        }else{
+            add_action('wp_ajax_acf/ajax/check_screen', array($this, 'ajax_check_screen'), 9);
+        }
         
         // hide block editor
         add_action('load-post.php',                 array($this, 'hide_block_editor'));
@@ -96,9 +104,47 @@ class acfe_field_group_hide_on_screen{
     
     
     /**
+     * check_screen_response
+     *
+     * Merges hide on screen settings of all field groups instead of using the first field group style only
+     * Uses the field groups matched by ACF, so the styles always match the returned field groups
+     *
+     * acf/ajax/check_screen/response (ACF 6.8.1+)
+     *
+     * @param $response
+     * @param $field_groups
+     * @param $args
+     *
+     * @return mixed
+     */
+    function check_screen_response($response, $field_groups, $args){
+
+        // bail early if no field groups
+        if(empty($field_groups)){
+            return $response;
+        }
+
+        // reset style to merge all field groups styles instead of using the first one only
+        $response['style'] = '';
+
+        // merge styles
+        foreach($field_groups as $field_group){
+            $response['style'] .= acf_get_field_group_style($field_group);
+        }
+
+        return $response;
+
+    }
+
+
+    /**
      * ajax_check_screen
      *
-     * Merges hide on screen settings instead of using the first field group style only
+     * Merges hide on screen settings of all field groups instead of using the first field group style only
+     * Replaces the ACF "acf/ajax/check_screen" ajax handler, which doesn't expose its response before ACF 6.8.1
+     * Field groups are matched again with the raw request args, like ACF does in these versions
+     *
+     * wp_ajax_acf/ajax/check_screen:9 (ACF < 6.8.1)
      */
     function ajax_check_screen(){
         

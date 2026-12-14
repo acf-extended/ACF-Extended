@@ -420,6 +420,7 @@ function acfe_save_post_revision($post_id = 0){
 	if($revision){
 		acfe_copy_postmeta($post_id, $revision->ID);
 	}
+ 
 }
 
 
@@ -442,15 +443,22 @@ function acfe_copy_postmeta($from_post_id = 0, $to_post_id = 0){
 	$meta = acf_get_meta($from_post_id);
 
 	// Check meta.
-	if($meta){
-
-		// Slash data. WP expects all data to be slashed and will unslash it (fixes '\' character issues).
-		$meta = wp_slash($meta);
-
-		// Loop over meta.
-		foreach($meta as $name => $value){
-			acf_update_metadata($to_post_id, $name, $value);
-		}
-  
+	if(!$meta){
+		return;
 	}
+
+	// Slash data. WP expects all data to be slashed and will unslash it (fixes '\' character issues).
+	$meta = wp_slash($meta);
+
+	// allow performance engines to handle the copy
+	$pre = apply_filters('acfe/pre_copy_postmeta', null, $meta, $from_post_id, $to_post_id);
+	if($pre !== null){
+		return;
+	}
+
+	// Loop over meta.
+	foreach($meta as $name => $value){
+		acf_update_metadata($to_post_id, $name, $value);
+	}
+ 
 }

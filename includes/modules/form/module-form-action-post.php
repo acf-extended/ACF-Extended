@@ -240,30 +240,21 @@ class acfe_module_form_action_post extends acfe_module_form_action{
                 }
                 
                 // localize data
+                // the js media popup attaches the files uploaded in these fields to the post
                 if(!empty($field_keys)){
                     
-                    add_filter('acfe/form/set_form_data', function($data, $displayed_form) use($post_id, $field_keys, $form){
-                        
-                        if($displayed_form['cid'] === $form['cid']){
-                            
-                            // retrieve media
-                            $media = acfe_get($data, 'media');
-                            $media = acfe_as_array($media);
-                            
-                            // append
-                            $media[] = array(
-                                'post_id' => $post_id,
-                                'fields'  => $field_keys
-                            );
-                            
-                            // assign
-                            $data['media'] = $media;
-                            
-                        }
-                        
-                        return $data;
-                        
-                    }, 10, 2);
+                    // retrieve media
+                    $media = acfe_get_form_data($form, 'media');
+                    $media = acfe_as_array($media);
+                    
+                    // append
+                    $media[] = array(
+                        'post_id' => $post_id,
+                        'fields'  => $field_keys
+                    );
+                    
+                    // assign
+                    acfe_set_form_data($form, 'media', $media);
                     
                 }
                 
@@ -482,7 +473,7 @@ class acfe_module_form_action_post extends acfe_module_form_action{
         
         // check permission
         if($is_reserved && !current_user_can(acf_get_setting('capability'))){
-            return acfe_add_validation_error('', __('An error has occured. Please try again', 'acfe'));
+            return acfe_add_validation_error(__('An error has occured. Please try again', 'acfe'));
         }
     
     }
@@ -512,7 +503,8 @@ class acfe_module_form_action_post extends acfe_module_form_action{
         if($action['type'] === 'insert_post'){
             
             $post_id = wp_insert_post(array(
-                'post_title' => 'Post'
+                'post_title'  => 'Post',       // bypass wp_insert_post empty content check
+                'post_status' => 'auto-draft'  // bypass wp assigning default post category
             ));
             
         }
@@ -549,7 +541,7 @@ class acfe_module_form_action_post extends acfe_module_form_action{
         // bail early
         if($args === false){
         
-            // delete pre-insert post
+            // delete pre-inserted post
             if($action['type'] === 'insert_post'){
                 wp_delete_post($post_id, true);
             }
@@ -557,9 +549,18 @@ class acfe_module_form_action_post extends acfe_module_form_action{
             return false;
         
         }
+        
+        // update pre-inserted post status if none was set
+        if($action['type'] === 'insert_post' && empty($args['post_status'])){
+            $args['post_status'] = 'draft';
+        }
     
+        // slash data
+        // wp_update_post() expects slashed data, $args stays unslashed for hooks and output
+        $data = wp_slash($args);
+        
         // update post
-        $post_id = wp_update_post($args);
+        $post_id = wp_update_post($data);
     
         // bail early
         if(!$post_id || is_wp_error($post_id)){
@@ -611,7 +612,7 @@ class acfe_module_form_action_post extends acfe_module_form_action{
                 if(!$taxonomy){
                 
                     // try to retrieve taxonomy from the created post
-                    $post_type = acfe_get($args, 'post_type', 'post');
+                    $post_type = acfe_get($args, 'post_type', get_post_type($post_id));
                     $taxonomies = get_object_taxonomies($post_type);
                     $taxonomy = array_shift($taxonomies);
                 
@@ -636,6 +637,10 @@ class acfe_module_form_action_post extends acfe_module_form_action{
             $append_terms = apply_filters_deprecated("acfe/form/submit/post_append_terms",                          array($append_terms, $post_id, $terms, $taxonomy, $form, $action['name']), '0.9', "acfe/form/prepare_post");
             $append_terms = apply_filters_deprecated("acfe/form/submit/post_append_terms/form={$form['name']}",     array($append_terms, $post_id, $terms, $taxonomy, $form, $action['name']), '0.9', "acfe/form/prepare_post/form={$form['name']}");
             $append_terms = apply_filters_deprecated("acfe/form/submit/post_append_terms/action={$action['name']}", array($append_terms, $post_id, $terms, $taxonomy, $form, $action['name']), '0.9', "acfe/form/prepare_post/action={$action['name']}");
+            
+            // slash term names
+            // wp_set_object_terms() expects slashed names when it searches or creates terms
+            $terms = wp_slash($terms);
             
             wp_set_object_terms($post_id, $terms, $taxonomy, $append_terms);
         
@@ -712,7 +717,7 @@ class acfe_module_form_action_post extends acfe_module_form_action{
     /**
      * prepare_load_action
      *
-     * acfe/module/prepare_load_action
+     * acfe/module/prepare_load_item > prepare_load_action
      *
      * @param $action
      *

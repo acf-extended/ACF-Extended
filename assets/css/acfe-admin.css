@@ -72,6 +72,14 @@
     overflow: hidden
 }
 
+.acf-admin-toolbar {
+    z-index: 1020
+}
+
+.acf-headerbar {
+    z-index: 1010
+}
+
 .acfe-icon-info {
     -webkit-mask-image: url(../images/icons/icon-info.svg);
     mask-image: url(../images/icons/icon-info.svg)
@@ -85,6 +93,15 @@ body:not(.acf-admin-single-field-group) .acf-tooltip {
     .acf-admin-toolbar i.acf-icon {
         display: none !important
     }
+}
+
+.acf-admin-single-options-page .acf-headerbar-inner,
+.acf-admin-single-options-page .postbox-container,
+.acf-admin-single-post-type .acf-headerbar-inner,
+.acf-admin-single-post-type .postbox-container,
+.acf-admin-single-taxonomy .acf-headerbar-inner,
+.acf-admin-single-taxonomy .postbox-container {
+    max-width: 100%
 }
 
 code,
@@ -296,6 +313,20 @@ html[dir=rtl] .acf-columns-2 .acf-column-2 {
     content: "\f17b";
     font-size: 19px;
     width: 15px;
+    margin-left: 1px
+}
+
+.misc-pub-acfe-code::before {
+    content: "\f475";
+    font-size: 19px;
+    width: 17px;
+    margin-left: 1px
+}
+
+.misc-pub-acfe-tag::before {
+    content: "\f323";
+    font-size: 17px;
+    width: 17px;
     margin-left: 1px
 }
 
@@ -517,6 +548,19 @@ html[dir=rtl] .acf-columns-2 .acf-column-2 {
         -ms-flex: 1 1 100%;
         flex: 1 1 100%
     }
+}
+
+.acfe-headerbar #wpbody-content .wrap {
+    margin-top: 48px
+}
+
+.acfe-headerbar #wpbody-content .wrap .wp-heading-inline+.page-title-action,
+.acfe-headerbar #wpbody-content .wrap>h1 {
+    display: none
+}
+
+.acfe-headerbar .acf-headerbar-field-editor .acf-headerbar-inner {
+    max-width: 100%
 }
 
 .acf-settings-wrap .acf-box {
@@ -939,6 +983,13 @@ ul.acfe-module-export-choices {
     font-size: 12px
 }
 
+#acfe-admin-settings .inside>.acf-field>.acf-input .acfe-settings-local {
+    color: #888;
+    margin-left: 7px;
+    vertical-align: 6px;
+    font-size: 11px
+}
+
 #acfe-admin-settings .inside>.acf-field>.acf-input .dashicons-saved {
     font-size: 21px;
     display: inline
@@ -1124,7 +1175,7 @@ html[dir=rtl] .acfe-postbox-left>.inside>.acf-field>.acf-input {
 
 body.acfe-wp-6-5 .postbox .handle-actions .acf-hndle-cog {
     line-height: 9px;
-    height: 16px;
+    height: 15px;
     vertical-align: baseline
 }
 

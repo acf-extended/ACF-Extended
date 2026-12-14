@@ -159,11 +159,19 @@ class acfe_enhanced_ui_term extends acfe_enhanced_ui{
     function terms_footer(){
     
         global $tax;
-        $can_edit_terms = current_user_can($tax->cap->edit_terms);
-    
+        
+        // add new button
+        $show_button = current_user_can($tax->cap->edit_terms);
+        
+        // button already rendered in the acf 6.0+ headerbar (see acfe_admin_header::taxonomy_headerbar())
+        // a second button would make the polylang/wpml click() below toggle the form twice
+        if(acf_is_filter_enabled('acfe/acf_headerbar')){
+            $show_button = false;
+        }
+        
         ?>
         <script type="text/html" id="tmpl-button-add-term">
-        <?php if($can_edit_terms){ ?>
+        <?php if($show_button){ ?>
             <a href="#" class="page-title-action acfe-bt-admin-button-add"><?php echo $tax->labels->add_new_item; ?></a>
         <?php } ?>
         </script>

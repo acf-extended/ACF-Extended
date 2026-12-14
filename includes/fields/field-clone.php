@@ -235,10 +235,60 @@ class acfe_field_clone extends acfe_field_extend{
         
         // return
         return $field;
-        
+
     }
-    
-    
+
+
+    /**
+     * restrict_front_input
+     *
+     * acfe/form/restrict_input/type=clone
+     *
+     * Keep sub fields keys only (seamless display: composite keys "{clone_key}_{field_key}")
+     * acf saves clone sub fields posted by key, then by name
+     *
+     * @param $value
+     * @param $field
+     * @param $form
+     *
+     * @return array
+     */
+    function restrict_front_input($value, $field, $form){
+
+        // no sub values
+        if(!is_array($value)){
+            return $value;
+        }
+
+        // vars
+        $sub_fields = acfe_get($field, 'sub_fields');
+        $sub_fields = acfe_as_array($sub_fields);
+        $fields = array();
+        $restricted = array();
+
+        // loop sub fields
+        foreach($sub_fields as $sub_field){
+            $fields[ $sub_field['key'] ] = $sub_field;
+        }
+
+        // loop submitted keys
+        foreach($value as $key => $sub_value){
+
+            // vars
+            $key = (string) $key;
+
+            // sub field key
+            if(isset($fields[ $key ])){
+                $restricted[ $key ] = acfe_form_restrict_input($sub_value, $fields[ $key ], $form);
+            }
+
+        }
+
+        return $restricted;
+
+    }
+
+
     /**
      * translate_field
      *

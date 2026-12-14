@@ -257,7 +257,7 @@ class acfe_module_posts{
     
         global $module;
         
-        $post_ids = acfe_maybe_get_REQUEST('post');
+        $post_ids = acf_request_arg('post');
         
         if(!$post_ids){
             return $redirect;

@@ -259,8 +259,11 @@ class acfe_field_flexible_content_preview{
             return;
         }
         
-        // vars
+        // preview mode
+        // enabled during the enqueue only, then restored
+        // so fields rendered after the flexible content (front-end forms) are not affected
         global $is_preview;
+        $previous = $is_preview;
         $is_preview = true;
     
         // render: global enqueue
@@ -273,6 +276,9 @@ class acfe_field_flexible_content_preview{
             acfe_flexible_render_layout_enqueue($layout, $field);
         
         }
+        
+        // restore preview mode
+        $is_preview = $previous;
         
     }
     

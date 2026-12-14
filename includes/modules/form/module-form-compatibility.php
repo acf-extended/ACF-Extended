@@ -14,8 +14,9 @@ class acfe_module_form_compatibility{
     function __construct(){
         
         // import
-        add_filter('acfe/module/prepare_item_for_import/module=form', array($this, 'import_0_9'),   20);
-        add_filter('acfe/module/prepare_item_for_import/module=form', array($this, 'import_0_8_5'), 10);
+        // runs before the module default prepare_for_import (priority 10)
+        add_filter('acfe/module/prepare_item_for_import/module=form', array($this, 'import_0_9'),   6);
+        add_filter('acfe/module/prepare_item_for_import/module=form', array($this, 'import_0_8_5'), 5);
         
     }
     
@@ -25,7 +26,7 @@ class acfe_module_form_compatibility{
      *
      * ACF Extended: 0.9
      *
-     * acfe/module/prepare_item_for_import/module=form
+     * acfe/module/prepare_item_for_import/module=form:6
      *
      * @param $item
      *
@@ -67,7 +68,7 @@ class acfe_module_form_compatibility{
     /**
      * acfe_form_import
      *
-     * acfe/module/prepare_item_for_import/module=form
+     * acfe/module/prepare_item_for_import/module=form:5
      *
      * Module Dynamic Forms: Upgrade previous versions
      *

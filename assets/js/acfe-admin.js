@@ -610,7 +610,7 @@
 
                     // we must escape to let user re-order
                     var $selection = $('<span class="acf-selection"></span>');
-                    $selection.html(acf.escHtml(state.text));
+                    $selection.html(acfe.escHtml(state.text));
                     $selection.data('element', state.element);
 
                     return $selection;
@@ -856,7 +856,7 @@
                         if (labels.length) {
 
                             labels.map(function(label, i) {
-                                field.$control().find('> li:eq(' + i + ')').prepend('<strong>' + label + '</strong>');
+                                field.$control().find('> li:eq(' + i + ')').prepend($('<strong />').text(label));
                             });
 
                         }

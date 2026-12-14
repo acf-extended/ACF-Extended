@@ -7,12 +7,20 @@ if(!defined('ABSPATH')){
 if(!class_exists('acfe_module_form_front_render')):
 
 class acfe_module_form_front_render{
-    
+
+    // vars
+    var $uploader = array();
+    var $uploader_saved = false;
+
     /**
      * __construct
      */
     function __construct(){
-        // ...
+
+        // restore the global uploader state after the form render, or when the form render is cancelled
+        add_filter('acfe/form/prepare_form',      array($this, 'prepare_form_uploader'), 999);
+        add_action('acfe/form/render_after_form', array($this, 'restore_uploader'),      999);
+
     }
     
     
@@ -64,8 +72,7 @@ class acfe_module_form_front_render{
         acfe_set_form_data($form, 'success', true);
         
         $data = array();
-        $data = apply_filters("acfe/form/submit_success_data",                      $data, $form);
-        $data = apply_filters("acfe/form/submit_success_data/form={$form['name']}", $data, $form);
+        $data = apply_filters("acfe/form/submit_success_data", $data, $form);
         
         // add success data
         acfe_set_form_data($form, 'success_data', $data);
@@ -118,6 +125,9 @@ class acfe_module_form_front_render{
         add_filter('acf/prepare_field', array($this, 'prepare_field_attributes'), 15);
         
         // uploader (always set in case of multiple forms on the page)
+        // the global state is saved first, and restored after the form render (restore_uploader())
+        $this->save_uploader();
+
         acf_disable_filter('acfe/form/uploader');
         
         if($form['settings']['uploader'] !== 'default'){
@@ -252,13 +262,20 @@ class acfe_module_form_front_render{
         // form data
         // do not set form data in preview mode
         if(!acfe_is_dynamic_preview()){
-            
+
+            // form token
+            // the issue time is checked by acfe_get_form_sent(), which removes it
+            $token = $form;
+            $token['_acfe_token_issued_at'] = time();
+            $token = json_encode($token);
+            $token = acfe_encrypt($token, 'acfe_form');
+
             acf_form_data(array(
                 'screen'  => 'acfe_form',
                 'post_id' => $form['post_id'],
-                'form'    => acf_encrypt(json_encode($form))
+                'form'    => $token
             ));
-            
+
         }
         
     }
@@ -298,7 +315,11 @@ class acfe_module_form_front_render{
      * @param $form
      */
     function render_fields($form){
-    
+
+        // vars
+        // the render id signs the list of rendered fields, verified on submission
+        $render_id = acfe_get($form, 'render_id', false);
+
         // honeypot
         // ACF automatically validate that field in:
         // advanced-custom-fields-pro/includes/forms/form-front.php:218
@@ -316,7 +337,7 @@ class acfe_module_form_front_render{
             ));
             
             $honeypot = array(acf_get_field('_validate_email'));
-            acf_render_fields($honeypot, $form['uniqid'], $form['attributes']['fields']['element'], $form['attributes']['fields']['instruction']);
+            acf_render_fields($honeypot, $form['uniqid'], $form['attributes']['fields']['element'], $form['attributes']['fields']['instruction'], array('render_id' => $render_id));
             
         }
         
@@ -328,7 +349,7 @@ class acfe_module_form_front_render{
         }else{
             
             $fields = $this->get_allowed_fields($form);
-            acf_render_fields($fields, $form['uniqid'], $form['attributes']['fields']['element'], $form['attributes']['fields']['instruction']);
+            acf_render_fields($fields, $form['uniqid'], $form['attributes']['fields']['element'], $form['attributes']['fields']['instruction'], array('render_id' => $render_id));
             
         }
         
@@ -397,12 +418,10 @@ class acfe_module_form_front_render{
         echo "</{$element}>";
         
         // form is loaded in ajax
-        // append form data manually
+        // acf.data is not printed: append the form js data manually
         if(acf_is_ajax() && !acfe_is_dynamic_preview()){
             
-            $data = array();
-            $data = apply_filters("acfe/form/set_form_data",                      $data, $form);
-            $data = apply_filters("acfe/form/set_form_data/form={$form['name']}", $data, $form);
+            $data = acfe_get_form_data($form);
             
             if($data){
                 ?>
@@ -560,23 +579,7 @@ class acfe_module_form_front_render{
     
         // vars
         $field_groups = array();
-    
-        // post field groups
-        // deprecated
-        if(acfe_get($form, 'post_field_groups')){
-    
-            _deprecated_function('ACF Extended: "Post Field Groups" Form setting', '0.8.7.5');
-        
-            // Override Field Groups
-            $post_field_groups = acf_get_field_groups(array(
-                'post_id' => $form['post_field_groups']
-            ));
-        
-            // re-assign post field groups
-            $form['field_groups'] = wp_list_pluck($post_field_groups, 'key');
-        
-        }
-    
+
         // form field groups
         foreach($form['field_groups'] as $key){
         
@@ -722,9 +725,83 @@ class acfe_module_form_front_render{
         }
         
         return $selector;
-        
+
     }
-    
+
+
+    /**
+     * save_uploader
+     *
+     * Save the global uploader state (acf setting + acfe/form/uploader filter) before the form updates it
+     */
+    function save_uploader(){
+
+        $this->uploader[] = array(
+            'setting' => acf_get_setting('uploader'),
+            'filter'  => acf_is_filter_enabled('acfe/form/uploader'),
+        );
+
+        // saved during this prepare_form, checked by prepare_form_uploader()
+        $this->uploader_saved = true;
+
+    }
+
+
+    /**
+     * prepare_form_uploader
+     *
+     * acfe/form/prepare_form:999
+     *
+     * A filter returned false after prepare_form(): the form is not rendered, so render_after_form never runs.
+     * Restore the uploader state saved by this prepare_form
+     *
+     * @param $form
+     *
+     * @return mixed
+     */
+    function prepare_form_uploader($form){
+
+        if($form === false && $this->uploader_saved){
+            $this->restore_uploader();
+        }
+
+        $this->uploader_saved = false;
+
+        return $form;
+
+    }
+
+
+    /**
+     * restore_uploader
+     *
+     * acfe/form/render_after_form:999
+     *
+     * Restore the global uploader state saved before the form render, so the next forms and acf renders
+     * on the page use their own uploader
+     */
+    function restore_uploader(){
+
+        // nothing saved
+        if(!$this->uploader){
+            return;
+        }
+
+        // vars
+        $state = array_pop($this->uploader);
+
+        // setting
+        acf_update_setting('uploader', $state['setting']);
+
+        // filter
+        if($state['filter']){
+            acf_enable_filter('acfe/form/uploader');
+        }else{
+            acf_disable_filter('acfe/form/uploader');
+        }
+
+    }
+
 }
 
 acf_new_instance('acfe_module_form_front_render');

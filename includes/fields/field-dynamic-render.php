@@ -6,7 +6,7 @@ if(!defined('ABSPATH')){
 
 if(!class_exists('acfe_field_dynamic_render')):
 
-class acfe_field_dynamic_render extends acf_field{
+class acfe_field_dynamic_render extends acfe_field{
     
     /**
      * initialize

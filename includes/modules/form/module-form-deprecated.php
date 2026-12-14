@@ -450,6 +450,11 @@ class acfe_module_form_deprecated{
      */
     function prepare_custom($action, $form){
         
+        // action already skipped by a previous filter
+        if(!$action){
+            return $action;
+        }
+        
         // deprecated
         $prepare = true;
         $prepare = apply_filters_deprecated("acfe/form/prepare/{$action['name']}",                      array($prepare, $form, $form['post_id'], $action['name']), '0.9', "acfe/form/prepare_{$action['name']}");
@@ -540,6 +545,11 @@ class acfe_module_form_deprecated{
      */
     function prepare_action($action, $form){
         
+        // action already skipped by a previous filter
+        if(!$action){
+            return $action;
+        }
+        
         // deprecated
         $prepare = true;
         $prepare = apply_filters_deprecated("acfe/form/prepare/{$action['action']}",                          array($prepare, $form, $form['post_id'], $action['name']), '0.9', "acfe/form/prepare_{$action['action']}");
@@ -573,7 +583,28 @@ class acfe_module_form_deprecated{
      * @param $form
      */
     function load_form($form){
+        
+        // deprecated "post_field_groups" argument
+        // converted on load: the loaded form is used by the template tags context and the success message
+        if($form && isset($form['post_field_groups'])){
+            
+            acfe_deprecated_setting('"Post Field Groups" Form setting', '0.8.7.5');
+            
+            // use the field groups located on the post
+            if(!empty($form['post_field_groups'])){
                 
+                $field_groups = acf_get_field_groups(array(
+                    'post_id' => $form['post_field_groups']
+                ));
+                
+                $form['field_groups'] = wp_list_pluck($field_groups, 'key');
+                
+            }
+            
+            unset($form['post_field_groups']);
+            
+        }
+        
         // deprecated
         if($form){$form = apply_filters_deprecated("acfe/form/load",                      array($form, $form['post_id']), '0.9', "acfe/form/load_form");}
         if($form){$form = apply_filters_deprecated("acfe/form/load/form={$form['name']}", array($form, $form['post_id']), '0.9', "acfe/form/load_form/form={$form['name']}");}
@@ -746,30 +777,30 @@ class acfe_module_form_deprecated{
         
         // deprecated {field_group:group_61642cb824d8a}
         if(strpos($render, '{field:') !== false){
-            _deprecated_function('ACF Extended: {field:field_625e53aa1a791} template tag in form render', '0.9', 'the template tag {render:field_625e53aa1a791}');
+            acfe_deprecated_setting('{field:field_625e53aa1a791} template tag in form render', '0.9', 'the template tag {render:field_625e53aa1a791}');
             $render = str_replace('{field:', '{render:', $render);
         }
     
         // deprecated {field_group:group_61642cb824d8a} to render field
         if(strpos($render, '{field_group:') !== false){
-            _deprecated_function('ACF Extended: {field_group:group_61642cb824d8a} template tag in form render', '0.9', 'the template tag {render:group_61642cb824d8a}');
+            acfe_deprecated_setting('{field_group:group_61642cb824d8a} template tag in form render', '0.9', 'the template tag {render:group_61642cb824d8a}');
             $render = str_replace('{field_group:', '{render:', $render);
         }
     
         if(isset($item['custom_html_enabled'])){
-            _deprecated_function('ACF Extended: "custom_html_enabled" form argument', '0.9', 'the "render" argument');
+            acfe_deprecated_setting('"custom_html_enabled" form argument', '0.9', 'the "render" argument');
         }
         
         if(isset($item['custom_html'])){
-            _deprecated_function('ACF Extended: "custom_html" form argument', '0.9', 'the "render" argument');
+            acfe_deprecated_setting('"custom_html" form argument', '0.9', 'the "render" argument');
         }
         
         if(isset($item['html_before_fields'])){
-            _deprecated_function('ACF Extended: "html_before_fields" form argument', '0.9', 'the "render" argument');
+            acfe_deprecated_setting('"html_before_fields" form argument', '0.9', 'the "render" argument');
         }
         
         if(isset($item['html_after_fields'])){
-            _deprecated_function('ACF Extended: "html_after_fields" form argument', '0.9', 'the "render" argument');
+            acfe_deprecated_setting('"html_after_fields" form argument', '0.9', 'the "render" argument');
         }
         
         // cleanup keys
@@ -784,71 +815,71 @@ class acfe_module_form_deprecated{
          * attributes
          */
         if(isset($item['form_submit'])){
-            _deprecated_function('ACF Extended: "form_submit" form argument', '0.9');
+            acfe_deprecated_setting('"form_submit" form argument', '0.9');
             unset($item['form_submit']);
         }
     
         if(isset($item['submit_value'])){
-            _deprecated_function('ACF Extended: "submit_value" form argument', '0.9', 'the "attributes > submit > value" argument');
+            acfe_deprecated_setting('"submit_value" form argument', '0.9', 'the "attributes > submit > value" argument');
             $item['attributes']['submit']['value'] = $item['submit_value'];
             unset($item['submit_value']);
         }
     
         if(isset($item['html_submit_button'])){
-            _deprecated_function('ACF Extended: "html_submit_button" form argument', '0.9', 'the "attributes > submit > button" argument');
+            acfe_deprecated_setting('"html_submit_button" form argument', '0.9', 'the "attributes > submit > button" argument');
             $item['attributes']['submit']['button'] = $item['html_submit_button'];
             unset($item['html_submit_button']);
         }
     
         if(isset($item['html_submit_spinner'])){
-            _deprecated_function('ACF Extended: "html_submit_spinner" form argument', '0.9', 'the "attributes > submit > spinner" argument');
+            acfe_deprecated_setting('"html_submit_spinner" form argument', '0.9', 'the "attributes > submit > spinner" argument');
             $item['attributes']['submit']['spinner'] = $item['html_submit_spinner'];
             unset($item['html_submit_spinner']);
         }
     
         if(isset($item['field_el'])){
-            _deprecated_function('ACF Extended: "field_el" form argument', '0.9', 'the "attributes > fields > element" argument');
+            acfe_deprecated_setting('"field_el" form argument', '0.9', 'the "attributes > fields > element" argument');
             $item['attributes']['fields']['element'] = $item['field_el'];
             unset($item['field_el']);
         }
     
         if(isset($item['fields_attributes']['wrapper_class'])){
-            _deprecated_function('ACF Extended: "fields_attributes > wrapper_class" form argument', '0.9', 'the "attributes > fields > wrapper_class" argument');
+            acfe_deprecated_setting('"fields_attributes > wrapper_class" form argument', '0.9', 'the "attributes > fields > wrapper_class" argument');
             $item['attributes']['fields']['wrapper_class'] = $item['fields_attributes']['wrapper_class'];
             unset($item['fields_attributes']['wrapper_class']);
         }
     
         if(isset($item['fields_attributes']['class'])){
-            _deprecated_function('ACF Extended: "fields_attributes > class" form argument', '0.9', 'the "attributes > fields > class" argument');
+            acfe_deprecated_setting('"fields_attributes > class" form argument', '0.9', 'the "attributes > fields > class" argument');
             $item['attributes']['fields']['class'] = $item['fields_attributes']['class'];
             unset($item['fields_attributes']['class']);
         }
     
         if(isset($item['fields_attributes'])){
-            _deprecated_function('ACF Extended: "fields_attributes" form argument', '0.9', 'the "attributes > fields" argument');
+            acfe_deprecated_setting('"fields_attributes" form argument', '0.9', 'the "attributes > fields" argument');
             unset($item['fields_attributes']);
         }
     
         if(isset($item['form'])){
-            _deprecated_function('ACF Extended: "form" form argument', '0.9', 'the "attributes > form > element" argument');
+            acfe_deprecated_setting('"form" form argument', '0.9', 'the "attributes > form > element" argument');
             $item['attributes']['form']['element'] = $item['form'] ? 'form' : 'div';
             unset($item['form']);
         }
     
         if(isset($item['form_attributes']['id'])){
-            _deprecated_function('ACF Extended: "form_attributes > id" form argument', '0.9', 'the "attributes > form > id" argument');
+            acfe_deprecated_setting('"form_attributes > id" form argument', '0.9', 'the "attributes > form > id" argument');
             $item['attributes']['form']['id'] = $item['form_attributes']['id'];
             unset($item['form_attributes']['id']);
         }
     
         if(isset($item['form_attributes']['class'])){
-            _deprecated_function('ACF Extended: "form_attributes > class" form argument', '0.9', 'the "attributes > form > class" argument');
+            acfe_deprecated_setting('"form_attributes > class" form argument', '0.9', 'the "attributes > form > class" argument');
             $item['attributes']['form']['class'] = $item['form_attributes']['class'];
             unset($item['form_attributes']['class']);
         }
     
         if(isset($item['form_attributes'])){
-            _deprecated_function('ACF Extended: "form_attributes" form argument', '0.9', 'the "attributes > form" argument');
+            acfe_deprecated_setting('"form_attributes" form argument', '0.9', 'the "attributes > form" argument');
             unset($item['form_attributes']);
         }
     
@@ -856,31 +887,31 @@ class acfe_module_form_deprecated{
          * validation
          */
         if(isset($item['hide_error'])){
-            _deprecated_function('ACF Extended: "hide_error" form argument', '0.9', 'the "validation > hide_error" argument');
+            acfe_deprecated_setting('"hide_error" form argument', '0.9', 'the "validation > hide_error" argument');
             $item['validation']['hide_error'] = $item['hide_error'];
             unset($item['hide_error']);
         }
     
         if(isset($item['hide_unload'])){
-            _deprecated_function('ACF Extended: "hide_unload" form argument', '0.9', 'the "validation > hide_unload" argument');
+            acfe_deprecated_setting('"hide_unload" form argument', '0.9', 'the "validation > hide_unload" argument');
             $item['validation']['hide_unload'] = $item['hide_unload'];
             unset($item['hide_unload']);
         }
     
         if(isset($item['hide_revalidation'])){
-            _deprecated_function('ACF Extended: "hide_revalidation" form argument', '0.9', 'the "validation > hide_revalidation" argument');
+            acfe_deprecated_setting('"hide_revalidation" form argument', '0.9', 'the "validation > hide_revalidation" argument');
             $item['validation']['hide_revalidation'] = $item['hide_revalidation'];
             unset($item['hide_revalidation']);
         }
     
         if(isset($item['errors_position'])){
-            _deprecated_function('ACF Extended: "errors_position" form argument', '0.9', 'the "validation > errors_position" argument');
+            acfe_deprecated_setting('"errors_position" form argument', '0.9', 'the "validation > errors_position" argument');
             $item['validation']['errors_position'] = $item['errors_position'];
             unset($item['errors_position']);
         }
     
         if(isset($item['errors_class'])){
-            _deprecated_function('ACF Extended: "errors_class" form argument', '0.9', 'the "validation > errors_class" argument');
+            acfe_deprecated_setting('"errors_class" form argument', '0.9', 'the "validation > errors_class" argument');
             $item['validation']['errors_class'] = $item['errors_class'];
             unset($item['errors_class']);
         }
@@ -889,62 +920,83 @@ class acfe_module_form_deprecated{
          * success
          */
         if(isset($item['updated_message'])){
-            _deprecated_function('ACF Extended: "updated_message" form argument', '0.9', 'the "success > message" argument');
+            acfe_deprecated_setting('"updated_message" form argument', '0.9', 'the "success > message" argument');
             $item['success']['message'] = $item['updated_message'];
             unset($item['updated_message']);
         }
     
         if(isset($item['html_updated_message'])){
-            _deprecated_function('ACF Extended: "html_updated_message" form argument', '0.9', 'the "success > wrapper" argument');
+            acfe_deprecated_setting('"html_updated_message" form argument', '0.9', 'the "success > wrapper" argument');
             $item['success']['wrapper'] = $item['html_updated_message'];
             unset($item['html_updated_message']);
         }
     
         if(isset($item['updated_hide_form'])){
-            _deprecated_function('ACF Extended: "updated_hide_form" form argument', '0.9', 'the "success > hide_form" argument');
+            acfe_deprecated_setting('"updated_hide_form" form argument', '0.9', 'the "success > hide_form" argument');
             $item['success']['hide_form'] = $item['updated_hide_form'];
             unset($item['updated_hide_form']);
         }
         
         if(isset($item['return'])){
-            _deprecated_function('ACF Extended: "Redirection" form setting', '0.8.7.5', "the Redirect Action (See documentation: https://www.acf-extended.com/features/modules/dynamic-forms)");
+            
+            acfe_deprecated_setting('"Redirection" form setting', '0.8.7.5', "the Redirect Action (See documentation: https://www.acf-extended.com/features/modules/dynamic-forms)");
+            
+            // add a redirect action after the form actions
+            // an empty url would redirect to the current page: skip it
+            if(!empty($item['return'])){
+                
+                $actions = acfe_get($item, 'actions', array());
+                $actions = acfe_as_array($actions);
+                
+                $actions[] = array(
+                    'action' => 'redirect',
+                    'name'   => '',
+                    'url'    => $item['return'],
+                );
+                
+                $item['actions'] = $actions;
+                
+            }
+            
+            unset($item['return']);
+            
         }
     
         /**
          * settings
          */
         if(isset($item['field_groups_rules'])){
-            _deprecated_function('ACF Extended: "field_groups_rules" form argument', '0.9', 'the "settings > location" argument');
+            acfe_deprecated_setting('"field_groups_rules" form argument', '0.9', 'the "settings > location" argument');
             $item['settings']['location'] = $item['field_groups_rules'];
             unset($item['field_groups_rules']);
         }
         
         if(isset($item['honeypot'])){
-            _deprecated_function('ACF Extended: "honeypot" form argument', '0.9', 'the "settings > honeypot" argument');
+            acfe_deprecated_setting('"honeypot" form argument', '0.9', 'the "settings > honeypot" argument');
             $item['settings']['honeypot'] = $item['honeypot'];
             unset($item['honeypot']);
         }
     
         if(isset($item['kses'])){
-            _deprecated_function('ACF Extended: "kses" form argument', '0.9', 'the "settings > kses" argument');
+            acfe_deprecated_setting('"kses" form argument', '0.9', 'the "settings > kses" argument');
             $item['settings']['kses'] = $item['kses'];
             unset($item['kses']);
         }
     
         if(isset($item['uploader'])){
-            _deprecated_function('ACF Extended: "uploader" form argument', '0.9', 'the "settings > uploader" argument');
+            acfe_deprecated_setting('"uploader" form argument', '0.9', 'the "settings > uploader" argument');
             $item['settings']['uploader'] = $item['uploader'];
             unset($item['uploader']);
         }
     
         if(isset($item['label_placement'])){
-            _deprecated_function('ACF Extended: "label_placement" form argument', '0.9', 'the "attributes > field > label" argument');
+            acfe_deprecated_setting('"label_placement" form argument', '0.9', 'the "attributes > field > label" argument');
             $item['attributes']['fields']['label'] = $item['label_placement'];
             unset($item['label_placement']);
         }
         
         if(isset($item['instruction_placement'])){
-            _deprecated_function('ACF Extended: "instruction_placement" form argument', '0.9', 'the "attributes > fields > instruction" argument');
+            acfe_deprecated_setting('"instruction_placement" form argument', '0.9', 'the "attributes > fields > instruction" argument');
             $item['attributes']['fields']['instruction'] = $item['instruction_placement'];
             unset($item['instruction_placement']);
         }
@@ -961,30 +1013,129 @@ endif;
 
 
 /**
- * acfe_import_forms
+ * acfe_form_format_value_array
  *
- * @param $forms
+ * @param $value
  *
- * @return array|mixed|WP_Error
+ * @return mixed|string
+ *
+ * @deprecated
  */
-function acfe_import_forms($forms){
-    _deprecated_function('ACF Extended: acfe_import_forms()', '0.8.8.2', 'acfe_import_form()');
-    return acfe_import_form($forms);
+function acfe_form_format_value_array($value){
+    
+    // deprecated notice
+    acfe_deprecated_function('acfe_form_format_value_array()', '0.9.3');
+    
+    // bail early
+    if(!is_array($value)){
+        return $value;
+    }
+    
+    // vars
+    $return = array();
+    
+    // loop value
+    foreach($value as $i => $v){
+        
+        $key = !is_numeric($i) ? "$i: " : '';
+        
+        if(is_object($v)){
+            $v = (array) $v;
+        }
+        
+        $return[] = $key . acfe_form_format_value_array($v);
+        
+    }
+    
+    return implode(', ', $return);
+    
 }
 
 
 /**
- * acfe_import_dynamic_form
+ * acfe_form_unique_action_id
  *
- * @param $forms
+ * Make actions names unique
+ *
+ * @param $form
+ * @param $type
+ *
+ * @return string
  *
  * @deprecated
- *
- * @return array|mixed|WP_Error
  */
-function acfe_import_dynamic_form($forms = false){
-    _deprecated_function('ACF Extended: acfe_import_dynamic_form()', '0.8.8.2', 'acfe_import_form()');
-    return acfe_import_form($forms);
+function acfe_form_unique_action_id($form, $type){
+    
+    // deprecated notice
+    acfe_deprecated_function('acfe_form_unique_action_id()', '0.9');
+    
+    // global
+    global $acfe_form_uniqid;
+    $acfe_form_uniqid = acfe_as_array($acfe_form_uniqid);
+    
+    $name = "{$form['name']}-{$type}";
+    
+    if(!isset($acfe_form_uniqid[ $type ])){
+        $acfe_form_uniqid[ $type ] = 1;
+    }
+    
+    if($acfe_form_uniqid[ $type ] > 1){
+        $name = "{$name}-{$acfe_form_uniqid[ $type ]}";
+    }
+    
+    $acfe_form_uniqid[ $type ]++;
+    
+    return $name;
+    
+}
+
+
+/**
+ * acfe_form_get_actions
+ *
+ * Retrieve all actions output
+ *
+ * @return array|string[]
+ *
+ * @deprecated
+ */
+function acfe_form_get_actions(){
+    acfe_deprecated_function('acfe_form_get_actions()', '0.9.0.5', 'acfe_get_form_actions()');
+    return acfe_get_form_actions();
+}
+
+
+/**
+ * acfe_form_get_action
+ *
+ * Retrieve the latest action output
+ *
+ * @param false $name
+ * @param false $key
+ *
+ * @return false|mixed|null
+ *
+ * @deprecated
+ */
+function acfe_form_get_action($name = false, $key = false){
+    acfe_deprecated_function('acfe_form_get_action()', '0.9.0.5', 'acfe_get_form_action()');
+    $name = !$key ? $name : "{$name}.{$key}"; // append key to path
+    return acfe_get_form_action($name);
+}
+
+
+/**
+ * acfe_form_decrypt_args
+ *
+ * Wrapper to decrypt ACF & ACFE Forms arguments
+ *
+ * @return array|false
+ *
+ * @deprecated
+ */
+function acfe_form_decrypt_args(){
+    acfe_deprecated_function('acfe_form_decrypt_args()', '0.9.0.5', "acfe_get_form_sent()");
+    return acfe_get_form_sent();
 }
 
 
@@ -999,7 +1150,7 @@ function acfe_import_dynamic_form($forms = false){
  * @return array|mixed
  */
 function acfe_form_map_fields_values($data = array(), $array = array()){
-    _deprecated_function('ACF Extended: acfe_form_map_fields_values()', '0.9');
+    acfe_deprecated_function('acfe_form_map_fields_values()', '0.9');
     return $data;
 }
 
@@ -1016,7 +1167,7 @@ function acfe_form_map_fields_values($data = array(), $array = array()){
  * @return mixed
  */
 function acfe_form_map_field_value($field, $post_id = 0, $form = array()){
-    _deprecated_function('ACF Extended: acfe_form_map_field_value()', '0.9');
+    acfe_deprecated_function('acfe_form_map_field_value()', '0.9');
     return $field;
 }
 
@@ -1033,7 +1184,7 @@ function acfe_form_map_field_value($field, $post_id = 0, $form = array()){
  * @return mixed
  */
 function acfe_form_map_field_value_load($field, $post_id = 0, $form = array()){
-    _deprecated_function('ACF Extended: acfe_form_map_field_value_load()', '0.9');
+    acfe_deprecated_function('acfe_form_map_field_value_load()', '0.9');
     return $field;
 }
 
@@ -1049,7 +1200,7 @@ function acfe_form_map_field_value_load($field, $post_id = 0, $form = array()){
  * @return mixed
  */
 function acfe_form_filter_meta($meta, $acf){
-    _deprecated_function('ACF Extended: acfe_form_filter_meta()', '0.9');
+    acfe_deprecated_function('acfe_form_filter_meta()', '0.9');
     return $meta;
 }
 
@@ -1067,6 +1218,81 @@ function acfe_form_filter_meta($meta, $acf){
  * @return mixed
  */
 function acfe_form_map_vs_fields($map, $fields, $post_id = 0, $form = array()){
-    _deprecated_function('ACF Extended: acfe_form_map_vs_fields()', '0.9');
+    acfe_deprecated_function('acfe_form_map_vs_fields()', '0.9');
     return $map;
+}
+
+
+/**
+ * acfe_import_forms
+ *
+ * @param $forms
+ *
+ * @return array|mixed|WP_Error
+ */
+function acfe_import_forms($forms){
+    acfe_deprecated_function('acfe_import_forms()', '0.8.8.2', 'acfe_import_form()');
+    return acfe_import_form($forms);
+}
+
+
+/**
+ * acfe_form_is_admin
+ *
+ * Check if current screen is back-end
+ *
+ * @return bool
+ *
+ * @deprecated
+ */
+function acfe_form_is_admin(){
+    acfe_deprecated_function('acfe_form_is_admin()', '0.8.8', "acfe_is_admin()");
+    return acfe_is_admin();
+}
+
+
+/**
+ * acfe_form_is_front
+ *
+ * Check if current screen is front-end
+ *
+ * @return bool
+ *
+ * @deprecated
+ */
+function acfe_form_is_front(){
+    acfe_deprecated_function('acfe_form_is_front()', '0.8.8', "acfe_is_front()");
+    return acfe_is_front();
+}
+
+
+/**
+ * acfe_form_is_submitted
+ *
+ * check if the current page is a success form page
+ *
+ * @param false $name
+ *
+ * @return bool
+ *
+ * @deprecated
+ */
+function acfe_form_is_submitted($name = false){
+    acfe_deprecated_function('acfe_form_is_submitted()', '0.8.7.5', "acfe_is_form_success()");
+    return acfe_is_form_success($name);
+}
+
+
+/**
+ * acfe_import_dynamic_form
+ *
+ * @param $forms
+ *
+ * @deprecated
+ *
+ * @return array|mixed|WP_Error
+ */
+function acfe_import_dynamic_form($forms = false){
+    acfe_deprecated_function('acfe_import_dynamic_form()', '0.8.8.2', 'acfe_import_form()');
+    return acfe_import_form($forms);
 }

@@ -265,7 +265,13 @@ class acfe_field_choices_label{
                 $first_key = key($value);
                 
                 if(!is_numeric($key)){
-                    $labels = array_merge($labels, array($key => $first_key));
+                    
+                    // label is displayed as text in javascript
+                    // remove html tags but keep entities
+                    $label = wp_kses($key, array());
+                    
+                    $labels = array_merge($labels, array($label => $first_key));
+                    
                 }
                 
                 $labels = $this->get_labels($value, $depth+1, $labels);

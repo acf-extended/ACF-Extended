@@ -47,6 +47,11 @@ class acfe_module_l10n{
      */
     function register_item_args($item, $module){
     
+        // item skipped by an earlier filter
+        if($item === false){
+            return $item;
+        }
+        
         foreach($module->l10n as $key){
             
             $name = ucfirst($key);

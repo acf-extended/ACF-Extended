@@ -46,10 +46,11 @@ class acfe_admin_menu{
             'edit.php?post_type=acfe-form',
             'edit.php?post_type=acfe-dop',
             'edit.php?post_type=acf-post-type',
-            'acfe-settings',
             'edit.php?post_type=acf-taxonomy',
             'edit.php?post_type=acf-ui-options-page',
             'acf-tools',
+            'acf-settings-tab-general', // acf settings page (acf 6.8.12+)
+            'acfe-settings',
             'acf-settings-updates',
         );
         

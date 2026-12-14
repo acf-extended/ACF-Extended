@@ -40,7 +40,7 @@ class acfe_module_form_action_custom extends acfe_module_form_action{
     function prepare_action($action, $form){
     
         // prepare action
-                    $action = apply_filters("acfe/form/prepare_{$action['name']}",                      $action, $form);
+        if($action){$action = apply_filters("acfe/form/prepare_{$action['name']}",                      $action, $form);}
         if($action){$action = apply_filters("acfe/form/prepare_{$action['name']}/form={$form['name']}", $action, $form);}
         
         // return

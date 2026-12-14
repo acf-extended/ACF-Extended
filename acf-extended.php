@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Advanced Custom Fields: Extended
  * Description: All-in-one enhancement suite that improves WordPress & Advanced Custom Fields.
- * Version:     0.9.2.8
+ * Version:     0.9.3
  * Author:      ACF Extended
  * Plugin URI:  https://www.acf-extended.com
  * Author URI:  https://www.acf-extended.com
@@ -19,7 +19,7 @@ if(!class_exists('ACFE')):
 class ACFE{
     
     // vars
-    var $version = '0.9.2.8';
+    var $version = '0.9.3';
     
     /**
      * construct
@@ -143,6 +143,7 @@ class ACFE{
             'field/recaptcha/v3/hide_logo'      => '',
             'compatibility/legacy_title_toggle' => false,
             'compatibility/legacy_field_group'  => false,
+            'compatibility/core_status_labels'  => false,
 
         ));
     
@@ -157,26 +158,32 @@ class ACFE{
         add_action('acf/include_admin_tools',   array($this, 'include_admin_tools_late'), 20);
         
         // compatibility
-        acfe_include('includes/compatibility-acf-5.8.php');
         acfe_include('includes/compatibility-acf-5.9.php');
+        acfe_include('includes/compatibility-acf-6.0.php');
+        acfe_include('includes/compatibility-acf-6.4.php');
+        acfe_include('includes/compatibility-acf-6.4.3.php');
         acfe_include('includes/compatibility-acf-6.5.php');
-        acfe_include('includes/compatibility-acf-6.8.6.php');
+        acfe_include('includes/compatibility-acf-6.8.11.php');
 
         // admin
         acfe_include('includes/admin/admin.php');
+        acfe_include('includes/admin/admin-header.php');
         acfe_include('includes/admin/menu.php');
         acfe_include('includes/admin/plugins.php');
         acfe_include('includes/admin/settings.php');
-    
+        acfe_include('includes/admin/settings-fields.php');
+        acfe_include('includes/admin/settings-ui.php');
+
         // core
+        acfe_include('includes/field-trait.php');
         acfe_include('includes/field.php');
         acfe_include('includes/field-extend.php');
         acfe_include('includes/local-meta.php');
         acfe_include('includes/multilang.php');
-        acfe_include('includes/revisions.php');
         acfe_include('includes/settings.php');
         acfe_include('includes/template-tags.php');
         acfe_include('includes/upgrades.php');
+        acfe_include('includes/validation-error.php');
     
         // module
         acfe_include('includes/module.php');
@@ -273,6 +280,7 @@ class ACFE{
         acfe_include('includes/fields/field-google-map.php');
         acfe_include('includes/fields/field-group.php');
         acfe_include('includes/fields/field-image.php');
+        acfe_include('includes/fields/field-page-link.php');
         acfe_include('includes/fields/field-relationship.php');
         acfe_include('includes/fields/field-post-object.php');
         acfe_include('includes/fields/field-radio.php');
@@ -285,6 +293,7 @@ class ACFE{
         
         // fields settings
         acfe_include('includes/fields-settings/bidirectional.php');
+        acfe_include('includes/fields-settings/bidirectional-upgrades.php');
         acfe_include('includes/fields-settings/choices-label.php');
         acfe_include('includes/fields-settings/data.php');
         acfe_include('includes/fields-settings/instructions.php');
@@ -329,7 +338,8 @@ class ACFE{
         acfe_include('includes/modules/ui/module-ui-settings.php');
         acfe_include('includes/modules/ui/module-ui-term.php');
         acfe_include('includes/modules/ui/module-ui-user.php');
-    
+        acfe_include('includes/modules/ui/module-ui-wp7.php');
+
         // performance
         acfe_include('includes/modules/performance/module-performance-ultra.php');
         acfe_include('includes/modules/performance/module-performance-ultra-fields.php');

@@ -13,9 +13,9 @@ class acfe_module_form_front{
      */
     function __construct(){
         
-        add_filter('acfe/form/set_form_data', array($this, 'set_form_data'), 10, 2);
-        add_action('acf/validate_save_post',  array($this, 'validate_save_post'), 1);
-        add_action('wp',                      array($this, 'save_post'));
+        add_action('acf/validate_save_post',         array($this, 'validate_save_post'), 1);
+        add_filter('acf/form/skip_ajax_grant_check', array($this, 'skip_ajax_grant_check'), 10, 2);
+        add_action('wp',                             array($this, 'save_post'));
         
     }
     
@@ -28,10 +28,14 @@ class acfe_module_form_front{
     function validate_save_post(){
 
         // get form
-        $form = $this->get_form_validation();
+        $form = $this->get_form_submission();
         if(!$form){
             return;
         }
+
+        // restrict submitted values to the rendered fields
+        // runs before acf validation (priority 5), so validation and save read the same values
+        acfe_form_restrict_inputs($form);
 
         // set form data
         // used in validation with acfe_add_validation_error()
@@ -43,13 +47,50 @@ class acfe_module_form_front{
         acfe_add_context('method', 'validate');
         
         // setup meta
-        acfe_setup_meta(wp_unslash($_POST['acf']), 'acfe/form/validation', true);
-    
+        // field keys only, never used as literal meta
+        // acf may be missing when the form only renders fields without inputs (message, tab...)
+        $values = acf_maybe_get($_POST, 'acf');
+        $values = wp_unslash($values);
+        $values = acfe_filter_values($values);
+        acfe_setup_meta($values, 'acfe/form/validation', true);
+
         // validate form
         do_action("acfe/form/validate_form", $form);
         
         // reset
         acfe_reset_meta();
+        
+    }
+    
+    
+    /**
+     * skip_ajax_grant_check
+     *
+     * acf/form/skip_ajax_grant_check
+     *
+     * ACF 6.8.13+ restriction is skipped for a valid form submission only: validate_save_post() restricts the values
+     * on the next priority with acfe_form_restrict_inputs(), like on submit.
+     *
+     * @param bool  $skip
+     * @param array $context
+     *
+     * @return bool
+     */
+    function skip_ajax_grant_check($skip, $context){
+        
+        // acfe form screen only
+        if($skip || acfe_get($context, 'screen') !== 'acfe_form'){
+            return $skip;
+        }
+        
+        // valid form submission
+        // restricted by validate_save_post()
+        $form = $this->get_form_submission();
+        if($form){
+            $skip = true;
+        }
+        
+        return $skip;
         
     }
     
@@ -72,22 +113,24 @@ class acfe_module_form_front{
             $_POST['acf'] = array();
         }
         
-        // run kses on all $_POST data
-        if($form['settings']['kses']){
+        // run kses on all acf data
+        if($form['settings']['kses'] || !acf_allow_unfiltered_html()){
             
-            // wp_kses_post_deep() expects unslashed data
-            $_POST['acf'] = wp_kses_post_deep(wp_unslash($_POST['acf']));
+            // kses expects unslashed data
+            $_POST['acf'] = acfe_kses_post_deep(wp_unslash($_POST['acf']));
             $_POST['acf'] = wp_slash($_POST['acf']); // slash data back
+            
+            // the choices validation also accepts the kses version of the choice keys
+            // see acfe_form_get_choice_key()
+            acf_set_form_data('acfe/form/kses', true);
             
         }
         
-        // should we show errors and die
-        $show_errors = true;
-        $show_errors = apply_filters("acfe/form/submit_show_errors",                      $show_errors, $form);
-        $show_errors = apply_filters("acfe/form/submit_show_errors/form={$form['name']}", $show_errors, $form);
+        // should show errors and die
+        $show_errors = apply_filters("acfe/form/submit_show_errors", true, $form);
 
         // validate save post
-        // pass thru $this->validate_save_post()
+        // pass via $this->validate_save_post()
         $valid = acf_validate_save_post($show_errors);
 
         // consume the nonce
@@ -97,6 +140,9 @@ class acfe_module_form_front{
         if(!$valid){
             return;
         }
+        
+        // valid submission, acfe_is_form_success() relies on this flag
+        acf_set_form_data('acfe/form/submitted', $form);
 
         // set form data
         acf_set_form_data('acfe/form', $form);
@@ -105,6 +151,18 @@ class acfe_module_form_front{
         // tags context
         acfe_add_context('form', $form);
         acfe_add_context('method', 'submit');
+        
+        // track the attachments uploaded by this submission
+        // actions can safely delete them, see acfe_get_form_uploaded_files()
+        acf_set_form_data('acfe/form/uploaded_files', array());
+        add_action('add_attachment', array($this, 'add_uploaded_file'));
+        
+        // files uploaded by the submission are private until an action attaches them to a post
+        // see private_uploaded_file() and inherit_uploaded_file()
+        $private_uploads = apply_filters("acfe/form/private_uploads", true, $form);
+        if($private_uploads){
+            add_filter('wp_insert_attachment_data', array($this, 'private_uploaded_file'), 10, 2);
+        }
         
         // remove save post action
         add_filter('acf/pre_update_value', '__return_false', 99);
@@ -115,6 +173,13 @@ class acfe_module_form_front{
         // restore save post action
         remove_filter('acf/pre_update_value', '__return_false', 99);
         
+        // stop tracking uploads
+        remove_action('add_attachment', array($this, 'add_uploaded_file'));
+        remove_filter('wp_insert_attachment_data', array($this, 'private_uploaded_file'), 10);
+
+        // restrict again: uploads write attachment ids back into $_POST['acf'] at the $_FILES path
+        acfe_form_restrict_inputs($form);
+
         // reset files to avoid duplicate upload
         $_FILES = array();
         
@@ -124,14 +189,27 @@ class acfe_module_form_front{
         remove_shortcode('acfe_form');
         
         // setup meta
-        acfe_setup_meta(wp_unslash($_POST['acf']), 'acfe/form/submit', true);
+        // field keys only, never used as literal meta
+        $values = $_POST['acf'];
+        $values = wp_unslash($values);
+        $values = acfe_filter_values($values);
+        acfe_setup_meta($values, 'acfe/form/submit', true);
     
+        // uploaded files attached to a post by an action follow that post visibility
+        add_filter('wp_insert_attachment_data', array($this, 'inherit_uploaded_file'), 10, 2);
+        add_action('added_post_meta',           array($this, 'attach_uploaded_thumbnail'), 10, 4);
+        add_action('updated_post_meta',         array($this, 'attach_uploaded_thumbnail'), 10, 4);
+        
         // submit form
         do_action("acfe/form/submit_form", $form);
         
         // submit_success
-        do_action("acfe/form/submit_success",                      $form);
-        do_action("acfe/form/submit_success/form={$form['name']}", $form);
+        do_action("acfe/form/submit_success", $form);
+        
+        // stop following uploaded files
+        remove_filter('wp_insert_attachment_data', array($this, 'inherit_uploaded_file'), 10);
+        remove_action('added_post_meta',           array($this, 'attach_uploaded_thumbnail'), 10);
+        remove_action('updated_post_meta',         array($this, 'attach_uploaded_thumbnail'), 10);
         
         // reset
         acfe_reset_meta();
@@ -142,9 +220,120 @@ class acfe_module_form_front{
         // prevent refresh
         add_action('wp_print_footer_scripts', array($this, 'prevent_refresh'));
         
-        // return (deprecated)
-        if($return = acfe_get($form, 'return')){
-            acfe_redirect($return);
+    }
+    
+    
+    /**
+     * add_uploaded_file
+     *
+     * add_attachment
+     *
+     * Record an attachment uploaded by the current submission
+     * Hooked only while the submitted files are uploaded, see save_post()
+     *
+     * @param $attachment_id
+     */
+    function add_uploaded_file($attachment_id){
+        
+        // get files
+        $files = acfe_get_form_uploaded_files();
+        
+        // append file
+        $files[] = (int) $attachment_id;
+        
+        // update files
+        acf_set_form_data('acfe/form/uploaded_files', $files);
+        
+    }
+    
+    
+    /**
+     * private_uploaded_file
+     *
+     * wp_insert_attachment_data
+     *
+     * WordPress treats an attachment with the inherit status and no parent as published:
+     * listed by /wp/v2/media and reachable from its attachment page. A file uploaded by a submission
+     * is never meant to be public on its own, so it is created private (still served by
+     * wp_get_attachment_url() and listed in the media library)
+     * Hooked only while the submitted files are uploaded, see save_post()
+     *
+     * @param $data
+     * @param $postarr
+     *
+     * @return array
+     */
+    function private_uploaded_file($data, $postarr){
+        
+        // new attachment only
+        if(empty($postarr['ID'])){
+            $data['post_status'] = 'private';
+        }
+        
+        return $data;
+        
+    }
+    
+    
+    /**
+     * inherit_uploaded_file
+     *
+     * wp_insert_attachment_data
+     *
+     * acf_connect_attachment_to_post() sets the parent of an uploaded file saved on a post:
+     * switch it back to inherit, so it follows the post visibility (public post: public file, draft: hidden)
+     * Hooked only while the actions run, see save_post()
+     *
+     * @param $data
+     * @param $postarr
+     *
+     * @return array
+     */
+    function inherit_uploaded_file($data, $postarr){
+        
+        // vars
+        $files = acfe_get_form_uploaded_files();
+        $attachment_id = acf_maybe_get($postarr, 'ID');
+        $attachment_id = (int) $attachment_id;
+        
+        // uploaded file of this submission attached to a post
+        if(in_array($attachment_id, $files, true) && $data['post_status'] === 'private' && !empty($data['post_parent'])){
+            $data['post_status'] = 'inherit';
+        }
+        
+        return $data;
+        
+    }
+    
+    
+    /**
+     * attach_uploaded_thumbnail
+     *
+     * added_post_meta, updated_post_meta
+     *
+     * set_post_thumbnail() only writes _thumbnail_id: attach an uploaded file used as featured image
+     * to its post, like the file and image fields do
+     * Hooked only while the actions run, see save_post()
+     *
+     * @param $meta_id
+     * @param $object_id
+     * @param $meta_key
+     * @param $meta_value
+     */
+    function attach_uploaded_thumbnail($meta_id, $object_id, $meta_key, $meta_value){
+        
+        // bail early
+        if($meta_key !== '_thumbnail_id'){
+            return;
+        }
+        
+        // vars
+        $files = acfe_get_form_uploaded_files();
+        $attachment_id = (int) $meta_value;
+        
+        // uploaded file of this submission
+        if(in_array($attachment_id, $files, true)){
+            acf_connect_attachment_to_post($attachment_id, $object_id);
         }
         
     }
@@ -205,14 +394,14 @@ class acfe_module_form_front{
             $form['cid'] = uniqid();
         }
 
+        // add render id
+        // signs the list of rendered fields (acf_render_fields() render_id argument, acfe_compatibility_acf_6811 before acf 6.8.11)
+        // never accepted from args
+        $form['render_id'] = 'acfe_form/' . wp_generate_uuid4();
+
         // add map
         if(!isset($form['map'])){
             $form['map'] = array();
-        }
-
-        // add map default
-        if(!isset($form['map_default'])){
-            $form['map_default'] = $form['map'];
         }
 
         // return
@@ -263,17 +452,14 @@ class acfe_module_form_front{
      */
     function get_any_form($args){
 
-        // clone variable
-        $form = $args;
-
         // try get registered form first
-        $args = $this->get_form($args);
-        if($args){
-            return $args;
+        $form = $this->get_form($args);
+        if($form){
+            return $form;
         }
 
         // prepare args
-        $form = $this->prepare_args($form);
+        $form = $this->prepare_args($args);
 
         // use default item args
         $form = acfe_get_module('form')->validate_item($form);
@@ -294,6 +480,13 @@ class acfe_module_form_front{
      */
     function render_form($form){
         
+        // render args: the form before it is loaded
+        // so template tags and actions values are applied only once
+        $render_args = $form;
+        
+        // reset js data (the same cid can be rendered again in the same request)
+        $this->reset_data($form);
+        
         // tags context
         acfe_add_context('form', $form);
         acfe_add_context('method', 'load');
@@ -303,6 +496,7 @@ class acfe_module_form_front{
         
         // validate
         if(!$form || empty($form['active'])){
+            $this->reset_data($render_args);
             return;
         }
         
@@ -313,12 +507,34 @@ class acfe_module_form_front{
         // enqueue acf
         acf_enqueue_scripts();
         
-        $data = array();
-        $data = apply_filters("acfe/form/set_form_data",                      $data, $form);
-        $data = apply_filters("acfe/form/set_form_data/form={$form['name']}", $data, $form);
+        // js data
+        $data = acfe_get_form_data($form);
+
+        $data = wp_parse_args($data, array(
+            'cid'               => $form['cid'],
+            'name'              => $form['name'],
+            'id'                => $form['ID'],
+            'field_class'       => $form['attributes']['fields']['class'],
+            'hide_error'        => $form['validation']['hide_error'],
+            'hide_unload'       => $form['validation']['hide_unload'],
+            'hide_revalidation' => $form['validation']['hide_revalidation'],
+            'error_position'    => $form['validation']['errors_position'],
+            'error_class'       => $form['validation']['errors_class'],
+            'messages'          => $form['validation']['messages'],
+            'scroll'            => $form['success']['scroll'],
+            'hide_form'         => $form['success']['hide_form'],
+            'success'           => false,
+        ));
         
+        // filters
+        $data = apply_filters("acfe/form/set_form_data", $data, $form);
+        
+        // set js data
+        // a filter can return false to remove it
         if($data){
             acfe_set_form_data($form, $data);
+        }else{
+            $this->reset_data($form);
         }
         
         // override acf.data.post_id
@@ -351,6 +567,10 @@ class acfe_module_form_front{
             return;
         }
         
+        // add render args to the form token (render_before_form)
+        // removed by acfe_get_form_sent()
+        $form['_acfe_render_args'] = $render_args;
+        
         // hooks
         do_action("acfe/form/render_before_form",   $form);
         do_action("acfe/form/render_before_fields", $form);
@@ -375,16 +595,24 @@ class acfe_module_form_front{
      */
     function render_success($form){
         
-        $setup_meta = !acfe_is_local_meta() && !empty($_POST['acf']);
+        // posted values only after a valid form submission, see save_post()
+        $setup_meta = !acfe_is_local_meta() && !empty($_POST['acf']) && acfe_is_form_success();
         
         if($setup_meta){
-            acfe_setup_meta(wp_unslash($_POST['acf']), 'acfe/form/success', true);
+
+            // field keys only, never used as literal meta
+            $values = $_POST['acf'];
+            $values = wp_unslash($values);
+            $values = acfe_filter_values($values);
+            acfe_setup_meta($values, 'acfe/form/success', true);
+
         }
         
         // apply tags
         // wysiwyg is formatted later with acf_the_content filter in render_success()
+        // escape shortcodes: acf_the_content runs [embed] even when the shortcode setting is disabled
         acfe_apply_tags($form['success']['wrapper'], array('context' => 'display'));
-        acfe_apply_tags($form['success']['message'], array('context' => 'display', 'unformat' => 'wysiwyg'));
+        acfe_apply_tags($form['success']['message'], array('context' => 'display', 'unformat' => 'wysiwyg', 'escape_shortcodes' => true));
         
         // hook
         do_action('acfe/form/render_success', $form);
@@ -394,63 +622,8 @@ class acfe_module_form_front{
         }
         
     }
-    
-    
-    /**
-     * set_form_data
-     *
-     * @param $data
-     * @param $form
-     *
-     * @return mixed
-     */
-    function set_form_data($data, $form){
-        
-        $data['cid'] =               $form['cid'];
-        $data['name'] =              $form['name'];
-        $data['id'] =                $form['ID'];
-        $data['field_class'] =       $form['attributes']['fields']['class'];
-        $data['hide_error'] =        $form['validation']['hide_error'];
-        $data['hide_unload'] =       $form['validation']['hide_unload'];
-        $data['hide_revalidation'] = $form['validation']['hide_revalidation'];
-        $data['error_position'] =    $form['validation']['errors_position'];
-        $data['error_class'] =       $form['validation']['errors_class'];
-        $data['messages'] =          $form['validation']['messages'];
-        $data['scroll'] =            $form['success']['scroll'];
-        $data['hide_form'] =         $form['success']['hide_form'];
-        $data['success'] =           false;
-        
-        return $data;
-        
-    }
-    
-    
-    /**
-     * get_form_validation
-     *
-     * @return array|false
-     */
-    function get_form_validation(){
 
-        // get nonce
-        $nonce = acf_maybe_get_POST('_acf_nonce');
 
-        // verify nonce
-        if(!acfe_is_front() || !$nonce || !wp_verify_nonce($nonce, 'acfe_form')){
-            return false;
-        }
-
-        // get form
-        $form = acfe_get_form_sent();
-        if(!$form){
-            return false;
-        }
-
-        // return
-        return $form;
-    }
-    
-    
     /**
      * get_form_submission
      *
@@ -472,14 +645,57 @@ class acfe_module_form_front{
             return false;
         }
 
+        // the form item was trashed or deleted after the form was rendered
+        // local items (php, json) have no id
+        $form_id = acfe_get($form, 'ID', 0);
+        $form_id = (int) $form_id;
+
+        if($form_id > 0){
+
+            $status = get_post_status($form_id);
+
+            if(!in_array($status, array('publish', 'acf-disabled'), true)){
+                return false;
+            }
+
+        }
+
         // return
         return $form;
+
+    }
+    
+    
+    /**
+     * get_data
+     *
+     * Get the form js data (acf.data.acfe.forms)
+     *
+     * @param $form
+     * @param $path
+     * @param $default
+     *
+     * @return mixed
+     */
+    function get_data($form, $path = null, $default = null){
+        
+        // no cid
+        if(!$form['cid']){
+            return $default;
+        }
+
+        return acfe_get_localize_data("forms.{$form['cid']}" . ($path ? ".{$path}" : ''), $default);
         
     }
     
     
     /**
      * set_data
+     *
+     * Set the form js data (acf.data.acfe.forms)
+     *
+     * set_data($form, array('key' => 'value')) replaces the form data
+     * set_data($form, 'key.sub', 'value') sets the value at the path
      *
      * @param $form
      * @param $path
@@ -489,20 +705,35 @@ class acfe_module_form_front{
      */
     function set_data($form, $path = null, $value = null){
         
-        if($value === null){
+        // no cid
+        if(!$form['cid']){
+            return;
+        }
+        
+        // whole form data
+        if(is_array($path)){
             $value = $path;
             $path = null;
         }
         
-        // append data for acf.data
+        acfe_set_localize_data("forms.{$form['cid']}" . ($path ? ".{$path}" : ''), $value);
+        
+    }
+    
+    
+    /**
+     * reset_data
+     *
+     * Remove the form js data
+     *
+     * @param $form
+     *
+     * @return void
+     */
+    function reset_data($form){
+        
         if($form['cid']){
-            
-            // determine path
-            $data_path = $path ? "forms.{$form['cid']}.{$path}" : "forms.{$form['cid']}";
-            
-            // localize
-            acfe_set_localize_data($data_path, $value);
-            
+            acfe_unset_localize_data("forms.{$form['cid']}");
         }
         
     }
@@ -546,10 +777,24 @@ class acfe_module_form_front{
         </script>
         <?php
     }
+
+
+    /**
+     * get_form_validation
+     *
+     * @deprecated
+     *
+     * @return array|false
+     */
+    function get_form_validation(){
+        return $this->get_form_submission();
+    }
     
     
     /**
      * get_form_data
+     *
+     * @deprecated
      *
      * @return array|false
      */
@@ -622,13 +867,45 @@ function acfe_get_any_form($form = array()){
 
 
 /**
- * acfe_set_form_data
+ * acfe_get_form_data
+ *
+ * Get the form js data (acf.data.acfe.forms)
  *
  * @param $form
+ * @param $path
+ * @param $default
+ *
+ * @return mixed
+ */
+function acfe_get_form_data($form, $path = null, $default = null){
+    return acf_get_instance('acfe_module_form_front')->get_data($form, $path, $default);
+}
+
+
+/**
+ * acfe_set_form_data
+ *
+ * Set the form js data (acf.data.acfe.forms)
+ *
+ * @param $form
+ * @param $path
  * @param $value
  *
  * @return void
  */
 function acfe_set_form_data($form, $path = null, $value = null){
     acf_get_instance('acfe_module_form_front')->set_data($form, $path, $value);
+}
+
+
+/**
+ * acfe_get_form_uploaded_files
+ *
+ * Get the attachment ids uploaded by the current form submission
+ *
+ * @return array
+ */
+function acfe_get_form_uploaded_files(){
+    $files = acf_get_form_data('acfe/form/uploaded_files');
+    return acfe_as_array($files);
 }

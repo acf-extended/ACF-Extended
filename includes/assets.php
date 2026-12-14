@@ -48,6 +48,8 @@ class acfe_assets{
         wp_register_style('acf-extended-admin-input',   acfe_get_url("assets/css/acfe-admin-input{$min}.css"),  array(),                                    $version);
         wp_register_style('acf-extended-field-group',   acfe_get_url("assets/css/acfe-field-group{$min}.css"),  array(),                                    $version);
         wp_register_style('acf-extended-ui',            acfe_get_url("assets/css/acfe-ui{$min}.css"),           array(),                                    $version);
+        wp_register_style('acf-extended-ui-wp7',        acfe_get_url("assets/css/acfe-ui-wp7{$min}.css"),       array(),                                    $version);
+        wp_register_style('acf-extended-ui-wp7-input',  acfe_get_url("assets/css/acfe-ui-wp7-input{$min}.css"), array('acf-input'),                         $version);
         
     }
     
@@ -62,8 +64,8 @@ class acfe_assets{
         // admin
         wp_enqueue_style('acf-extended-admin');
         
-        // admin (not internal acf pages)
-        if(!acf_is_filter_enabled('acfe/acf_internal_page')){
+        // disallow on acf internal pages (allow before acf 6.0)
+        if(!acfe_is_internal_page('acf') || !acfe_is_acf('6.0')){
             wp_enqueue_style('acf-extended-admin-input');
         }
     
@@ -126,7 +128,7 @@ class acfe_assets{
     function acf_enqueue_scripts(){
         
         // text
-        $text = apply_filters('acfe/localize_text', array(
+        $text = array(
             'Apply'                                                            => __('Apply', 'acfe'),
             'Close'                                                            => __('Close', 'acfe'),
             'Update'                                                           => __('Update', 'acfe'),
@@ -135,23 +137,24 @@ class acfe_assets{
             'Debug'                                                            => __('Debug', 'acfe'),
             'Local file is different from the version in database.'            => __('Local file is different from the version in database.', 'acfe'),
             'Do you want to replace the local file with the current settings?' => __('Do you want to replace the local file with the current settings?', 'acfe'),
-        ));
+        );
+        
+        $text = apply_filters('acfe/localize_text', $text);
         
         acf_localize_text($text);
         
         // data
-        $data = apply_filters('acfe/localize_data', array(
+        $data = array(
             'version'           => ACFE_VERSION,
             'home_url'          => home_url(),
             'is_admin'          => is_admin(),
             'is_user_logged_in' => is_user_logged_in(),
-        ));
+        );
+        
+        $data = apply_filters('acfe/localize_data', $data);
         
         // set data
         $this->set_data($data);
-        
-        // localize
-        acfe_localize_data();
         
     }
     
@@ -162,7 +165,7 @@ class acfe_assets{
      * @param $path
      * @param $default
      *
-     * @return array|mixed|null
+     * @return mixed
      */
     function get_data($path = null, $default = null){
         return !$path ? $this->data : acfe_get($this->data, $path, $default);
@@ -172,6 +175,9 @@ class acfe_assets{
     /**
      * set_data
      *
+     * set_data(array('key' => 'value')) merges the array into the data
+     * set_data('key.sub', 'value') sets the value at the path
+     *
      * @param $path
      * @param $value
      *
@@ -179,16 +185,16 @@ class acfe_assets{
      */
     function set_data($path = null, $value = null){
         
-        if($value === null){
-            $value = $path;
-            $path = null;
-        }
-        
-        if(!$path){
-            $this->data = array_merge($this->data, $value);
-        }else{
+        // merge array
+        if(is_array($path)){
+            $this->data = array_merge($this->data, $path);
+            
+        // set value at path
+        }elseif($path !== null && $path !== ''){
             acfe_set($this->data, $path, $value);
         }
+        
+        $this->localize();
         
     }
     
@@ -202,11 +208,28 @@ class acfe_assets{
      */
     function unset_data($path = null){
         
-        if(!$path){
-            $this->data = array();
-        }else{
+        if($path !== null && $path !== ''){
             acfe_unset($this->data, $path);
         }
+        
+        $this->localize();
+        
+    }
+    
+    
+    /**
+     * localize
+     *
+     * Passes the data to acf, which prints it in the footer as acf.data.acfe
+     * Called on each change, so acf always has the latest data
+     *
+     * @return void
+     */
+    function localize(){
+        
+        acf_localize_data(array(
+            'acfe' => $this->data
+        ));
         
     }
     
@@ -218,19 +241,14 @@ endif;
 
 
 /**
- * acfe_localize_data
- *
- * @return void
- */
-function acfe_localize_data(){
-    acf_localize_data(array('acfe' => acfe_get_localize_data()));
-}
-
-
-/**
  * acfe_get_localize_data
  *
- * @return array|false|string[]
+ * Retrieves data from acf.data.acfe
+ *
+ * @param $path
+ * @param $default
+ *
+ * @return mixed
  */
 function acfe_get_localize_data($path = null, $default = null){
     return acf_get_instance('acfe_assets')->get_data($path, $default);
@@ -240,12 +258,45 @@ function acfe_get_localize_data($path = null, $default = null){
 /**
  * acfe_set_localize_data
  *
- * @param null $path
- * @param null $value
+ * Adds data to acf.data.acfe
+ *
+ * acfe_set_localize_data(array('key' => 'value'))
+ * acfe_set_localize_data('key.sub', 'value')
+ *
+ * @param $path
+ * @param $value
+ *
+ * @return void
  */
 function acfe_set_localize_data($path = null, $value = null){
     acf_get_instance('acfe_assets')->set_data($path, $value);
-    acfe_localize_data();
+}
+
+
+/**
+ * acfe_unset_localize_data
+ *
+ * Removes data from acf.data.acfe
+ *
+ * @param $path
+ *
+ * @return void
+ */
+function acfe_unset_localize_data($path){
+    acf_get_instance('acfe_assets')->unset_data($path);
+}
+
+
+/**
+ * acfe_localize_data
+ *
+ * @return void
+ *
+ * @deprecated
+ */
+function acfe_localize_data(){
+    acfe_deprecated_function('acfe_localize_data()', '0.9.3', 'acfe_set_localize_data()');
+    acf_get_instance('acfe_assets')->localize();
 }
 
 

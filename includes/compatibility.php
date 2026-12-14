@@ -35,6 +35,14 @@ class acfe_compatibility{
         add_filter('acfe/field_wrapper_attributes/type=select',     array($this, 'field_select'), 20, 2);
         add_filter('acfe/load_fields/type=flexible_content',        array($this, 'field_flexible_settings_title'), 20, 2);
         add_filter('acf/prepare_field/name=acfe_flexible_category', array($this, 'field_flexible_layout_categories'), 10, 2);
+        add_filter('acf/validate_field/type=acfe_post_statuses',    array($this, 'field_post_statuses_setting'), 20);
+        add_filter('acf/validate_field/type=acfe_advanced_link',    array($this, 'field_post_statuses_setting'), 20);
+        add_filter('acf/validate_field/type=post_object',           array($this, 'field_post_object_save_post_status'), 20);
+        add_filter('acf/load_value/type=acfe_post_statuses',        array($this, 'field_post_statuses_load_value'), 5, 3);
+        add_filter('acf/pre_load_value',                            array($this, 'field_post_statuses_pre_load_value'), 999, 3);
+        
+        // modules
+        add_filter('acfe/module/validate_item_action/type=post',    array($this, 'module_form_action_post_status'), 20);
         
     }
     
@@ -115,11 +123,6 @@ class acfe_compatibility{
         // wp 6.5+
         if(acfe_is_wp('6.5')){
             $classes .= ' acfe-wp-6-5';
-        }
-        
-        // wp 7.0+
-        if(acfe_is_wp('7.0') && acfe_get_setting('modules/wp7_ui')){
-            $classes .= ' acfe-wp-7-0';
         }
         
         // return
@@ -671,6 +674,139 @@ class acfe_compatibility{
         }
         
         return $field;
+        
+    }
+    
+    
+    /**
+     * field_post_statuses_setting
+     *
+     * acf/validate_field/type=acfe_post_statuses:20
+     * acf/validate_field/type=acfe_advanced_link:20
+     *
+     * Field Post Statuses / Advanced Link: 'post_status' setting saved with post status labels instead of slugs in 0.9.2.8
+     *
+     * @since 0.9.3
+     *
+     * @param $field
+     *
+     * @return mixed
+     */
+    function field_post_statuses_setting($field){
+        
+        if(!empty($field['post_status'])){
+            $field['post_status'] = acfe_maybe_get_post_status_from_label($field['post_status']);
+        }
+        
+        return $field;
+        
+    }
+    
+    
+    /**
+     * field_post_object_save_post_status
+     *
+     * acf/validate_field/type=post_object:20
+     *
+     * Field Post Object: 'save_post_status' setting saved with post status label instead of slug in 0.9.2.8
+     *
+     * @since 0.9.3
+     *
+     * @param $field
+     *
+     * @return mixed
+     */
+    function field_post_object_save_post_status($field){
+        
+        if(!empty($field['save_post_status'])){
+            $field['save_post_status'] = acfe_maybe_get_post_status_from_label($field['save_post_status']);
+        }
+        
+        return $field;
+        
+    }
+    
+    
+    /**
+     * field_post_statuses_load_value
+     *
+     * acf/load_value/type=acfe_post_statuses:5
+     *
+     * Field Post Statuses: value saved with post status label instead of slug in 0.9.2.8
+     * Runs early so other load_value filters receive the slug
+     *
+     * @since 0.9.3
+     *
+     * @param $value
+     * @param $post_id
+     * @param $field
+     *
+     * @return mixed
+     */
+    function field_post_statuses_load_value($value, $post_id, $field){
+        
+        return acfe_maybe_get_post_status_from_label($value);
+        
+    }
+    
+    
+    /**
+     * field_post_statuses_pre_load_value
+     *
+     * acf/pre_load_value:999
+     *
+     * Field Post Statuses: value saved with post status label instead of slug in 0.9.2.8
+     * Covers values returned by acf/pre_load_value, which bypass acf/load_value (Templates module)
+     *
+     * @since 0.9.3
+     *
+     * @param $value
+     * @param $post_id
+     * @param $field
+     *
+     * @return mixed
+     */
+    function field_post_statuses_pre_load_value($value, $post_id, $field){
+        
+        if($value !== null && acfe_get($field, 'type') === 'acfe_post_statuses'){
+            $value = acfe_maybe_get_post_status_from_label($value);
+        }
+        
+        return $value;
+        
+    }
+    
+    
+    /**
+     * module_form_action_post_status
+     *
+     * acfe/module/validate_item_action/type=post:20
+     *
+     * Module Form: Post Action 'post_status' saved with post status label instead of slug in 0.9.2.8
+     * The action is used as is by the edit screen (acf/pre_load_value) and on submission (wp_update_post())
+     *
+     * @since 0.9.3
+     *
+     * @param $action
+     *
+     * @return array
+     */
+    function module_form_action_post_status($action){
+        
+        if(isset($action['save']['post_status'])){
+            
+            // vars
+            $post_status = $action['save']['post_status'];
+            
+            // skip template tags ({field:my_field}, {request:status}...)
+            // a post status label never contains a curly brace
+            if(is_string($post_status) && strpos($post_status, '{') === false){
+                $action['save']['post_status'] = acfe_maybe_get_post_status_from_label($post_status);
+            }
+            
+        }
+        
+        return $action;
         
     }
     

@@ -366,7 +366,7 @@ class acfe_field_groups_local_export extends ACF_Admin_Tool{
     
         // vars
         $default = 'json';
-        $action = acfe_maybe_get_REQUEST('action', $default);
+        $action = acf_request_arg('action', $default);
     
         // check allowed
         if(!in_array($action, array('json', 'php', 'sync'))){

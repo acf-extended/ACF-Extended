@@ -136,14 +136,90 @@ class acfe_field_repeater extends acfe_field_extend{
             
             // merge
             $return .= implode('. ', $array);
-            
+
         }
-        
+
         // return
         return $return;
-        
+
     }
-    
+
+
+    /**
+     * restrict_front_input
+     *
+     * acfe/form/restrict_input/type=repeater
+     *
+     * Keep valid rows, and sub fields keys + pagination markers in each row
+     * acf saves repeater sub fields posted by key, then by name
+     *
+     * @param $value
+     * @param $field
+     * @param $form
+     *
+     * @return mixed
+     */
+    function restrict_front_input($value, $field, $form){
+
+        // no rows
+        if(!is_array($value)){
+            return $value;
+        }
+
+        // vars
+        $sub_fields = acfe_get($field, 'sub_fields');
+        $sub_fields = acfe_as_array($sub_fields);
+        $allowed = array('acf_deleted', 'acf_reordered', 'acf_changed');
+        $fields = array();
+        $rows = array();
+
+        // loop sub fields
+        foreach($sub_fields as $sub_field){
+            $fields[ $sub_field['key'] ] = $sub_field;
+        }
+
+        // loop rows
+        foreach($value as $row_key => $row){
+
+            // vars
+            // acf validation skips row keys containing "_deleted" (pagination), but the non paginated save writes them
+            // acf js never posts such row keys: deleted rows use the "acf_deleted" marker inside the row
+            $row_key = (string) $row_key;
+            $deleted = strpos($row_key, '_deleted') !== false;
+
+            // invalid row (acf only saves array rows, the clone template is never saved)
+            if(!is_array($row) || $deleted || $row_key === 'acfcloneindex'){
+                continue;
+            }
+
+            // vars
+            $restricted = array();
+
+            // loop submitted keys
+            foreach($row as $key => $sub_value){
+
+                // vars
+                $key = (string) $key;
+
+                // sub field key
+                if(isset($fields[ $key ])){
+                    $restricted[ $key ] = acfe_form_restrict_input($sub_value, $fields[ $key ], $form);
+
+                // pagination marker
+                }elseif(in_array($key, $allowed, true)){
+                    $restricted[ $key ] = $sub_value;
+                }
+
+            }
+
+            $rows[ $row_key ] = $restricted;
+
+        }
+
+        return $rows;
+
+    }
+
 }
 
 acf_new_instance('acfe_field_repeater');

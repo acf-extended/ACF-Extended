@@ -70,16 +70,16 @@ class ACFE_Field_Group{
         $export_json = admin_url('edit.php?post_type=acf-field-group&page=acf-tools&tool=export&action=json&keys=' . $field_group['key']);
         
         ?>
-        <div class="misc-pub-section misc-pub-acfe-field-group-key">
-            <span class="dashicons dashicons-tag"></span> <code><?php echo $field_group['key']; ?></code>
+        <div class="misc-pub-section misc-pub-acfe-object misc-pub-acfe-tag">
+            <code><?php echo $field_group['key']; ?></code>
         </div>
-        <div class="misc-pub-section misc-pub-acfe-field-group-export">
-            <span class="dashicons dashicons-editor-code"></span> Export: <a href="<?php echo $export_php; ?>">PHP</a> <a href="<?php echo $export_json; ?>">Json</a>
+        <div class="misc-pub-section misc-pub-acfe-object misc-pub-acfe-code">
+            <?php echo __('Export', 'acfe'); ?>: <a href="<?php echo $export_php; ?>">PHP</a> <a href="<?php echo $export_json; ?>">Json</a>
         </div>
         <script type="text/javascript">
             (function($) {
-                $('.misc-pub-acfe-field-group-key').insertAfter('.misc-pub-post-status');
-                $('.misc-pub-acfe-field-group-export').insertAfter('.misc-pub-post-status');
+                $('.misc-pub-acfe-tag').insertAfter('.misc-pub-post-status');
+                $('.misc-pub-acfe-code').insertAfter('.misc-pub-post-status');
             })(jQuery);
         </script>
         <?php

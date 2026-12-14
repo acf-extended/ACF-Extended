@@ -4,6 +4,11 @@ if(!defined('ABSPATH')){
     exit;
 }
 
+// check version
+if(!acfe_is_acf('6.4')){
+    return;
+}
+
 if(!class_exists('acfe_compatibility_acf_64')):
 
 class acfe_compatibility_acf_64{
@@ -12,11 +17,6 @@ class acfe_compatibility_acf_64{
      * construct
      */
     function __construct(){
-        
-        // bail early pre-ACF 6.4
-        if(!acfe_is_acf('6.4')){
-            return;
-        }
         
         // check ACF revisions instance
         if(!property_exists(acf(), 'revisions') || !acf()->revisions instanceof acf_revisions){
@@ -47,7 +47,7 @@ class acfe_compatibility_acf_64{
         /**
          * WP 6.4+
          */
-        if(version_compare(get_bloginfo( 'version' ), '6.4', '>=')){
+        if(version_compare(get_bloginfo('version'), '6.4', '>=')){
             
             acfe_replace_action(
                 '_wp_put_post_revision',

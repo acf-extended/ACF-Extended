@@ -18,7 +18,7 @@ function acfe_is_acf($min = '', $max = ''){
 
     // no version to check
     if(empty($min) && empty($max)){
-        return class_exists('ACF') && defined('ACF_PRO') && defined('ACF_VERSION') && version_compare(ACF_VERSION, '5.8', '>=');
+        return class_exists('ACF') && defined('ACF_PRO') && defined('ACF_VERSION') && version_compare(ACF_VERSION, '5.9', '>=');
     }
 
     // get version
@@ -205,7 +205,7 @@ function acfe_after_plugin_row($plugin_file, $plugin_data, $status){
     <tr class="plugin-update-tr active <?php echo $class; ?>">
         <td colspan="<?php echo $colspan; ?>" class="plugin-update colspanchange">
             <div class="update-message notice inline notice-error notice-alt">
-                <p><?php _e('ACF Extended requires <a href="https://www.advancedcustomfields.com/pro/" target="_blank">Advanced Custom Fields PRO</a> (minimum: 5.8).', 'acfe'); ?></p>
+                <p><?php _e('ACF Extended requires <a href="https://www.advancedcustomfields.com/pro/" target="_blank">Advanced Custom Fields PRO</a> (minimum: 5.9).', 'acfe'); ?></p>
             </div>
         </td>
     </tr>

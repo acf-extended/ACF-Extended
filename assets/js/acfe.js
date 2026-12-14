@@ -1808,6 +1808,48 @@
         return string.charAt(0).toUpperCase() + string.slice(1);
     };
 
+
+    /**
+     * acfe.escHtml
+     *
+     * Sanitize HTML with DOMPurify on every ACF version
+     * acf.escHtml() uses DOMPurify since ACF 6.4.3, and only escapes <script> tags before
+     * On older ACF versions, ACF Extended enqueues its own DOMPurify copy (acf-extended-purify)
+     *
+     * @param string
+     * @returns {string}
+     */
+    acfe.escHtml = function(string) {
+
+        // acf 6.4.3+ already uses dompurify
+        if (acfe.isACF('6.4.3')) {
+            return acf.escHtml(string);
+        }
+
+        string = '' + string;
+
+        // dompurify not loaded or not supported: escape everything (same fallback as acf)
+        if (typeof window.DOMPurify === 'undefined' || !window.DOMPurify.isSupported) {
+            return acf.strEscape(string);
+        }
+
+        // same config and filter as acf 6.4.3+
+        var options = acf.applyFilters('esc_html_dompurify_config', {
+            USE_PROFILES: {
+                html: true
+            },
+            ADD_TAGS: ['audio', 'video'],
+            ADD_ATTR: ['controls', 'loop', 'muted', 'preload'],
+            FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'base', 'meta', 'form'],
+            FORBID_ATTR: ['style', 'srcset', 'action', 'background', 'dynsrc', 'lowsrc', 'on*'],
+            ALLOW_DATA_ATTR: false,
+            ALLOW_ARIA_ATTR: false
+        }, string);
+
+        return window.DOMPurify.sanitize(string, options);
+
+    };
+
 })(jQuery);
 (function($) {
 
@@ -1845,7 +1887,7 @@
             $el.data('acfe-js-tooltip-title', title);
 
             // esc html
-            title = acf.escHtml(title);
+            title = acfe.escHtml(title);
 
             // create
             if (!this.tooltip) {

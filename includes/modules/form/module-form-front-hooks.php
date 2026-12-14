@@ -24,8 +24,13 @@ class acfe_module_form_front_render_hooks{
         add_action('acfe/form/render_after_form',    array($this, 'render_after_form'), 9);
         
         add_action('acfe/form/validate_form',        array($this, 'validate_form'), 9);
+        add_filter('acfe/form/submit_show_errors',   array($this, 'submit_show_errors'), 9, 2);
+        add_filter('acfe/form/private_uploads',      array($this, 'private_uploads'), 9, 2);
         add_action('acfe/form/submit_form',          array($this, 'submit_form'), 9);
+        add_action('acfe/form/submit_success',       array($this, 'submit_success'), 9);
+        add_filter('acfe/form/submit_success_data',  array($this, 'submit_success_data'), 9, 2);
         add_filter('acfe/form/load_form',            array($this, 'load_form'), 19);
+        add_filter('acfe/form/set_form_data',        array($this, 'set_form_data'), 9, 2);
         
     }
     
@@ -217,7 +222,7 @@ class acfe_module_form_front_render_hooks{
         
         // has recaptcha: check recaptcha flag
         if($has_recaptcha && empty(acf_get_form_data('acfe/form/recaptcha'))){
-            acfe_add_validation_error('', __('Invalid reCaptcha, please try again', 'acfe'));
+            acfe_add_validation_error(__('Invalid reCaptcha, please try again', 'acfe'));
         }
         
     }
@@ -325,6 +330,36 @@ class acfe_module_form_front_render_hooks{
     
     
     /**
+     * submit_show_errors
+     *
+     * @param $show_errors
+     * @param $form
+     *
+     * @return mixed|null
+     */
+    function submit_show_errors($show_errors, $form){
+        
+        return apply_filters("acfe/form/submit_show_errors/form={$form['name']}", $show_errors, $form);
+        
+    }
+    
+    
+    /**
+     * private_uploads
+     *
+     * @param $private
+     * @param $form
+     *
+     * @return mixed|null
+     */
+    function private_uploads($private, $form){
+        
+        return apply_filters("acfe/form/private_uploads/form={$form['name']}", $private, $form);
+        
+    }
+    
+    
+    /**
      * submit_form
      *
      * @param $form
@@ -378,6 +413,35 @@ class acfe_module_form_front_render_hooks{
     
     
     /**
+     * submit_success
+     *
+     * @param $form
+     *
+     * @return void
+     */
+    function submit_success($form){
+        
+        do_action("acfe/form/submit_success/form={$form['name']}", $form);
+        
+    }
+    
+    
+    /**
+     * submit_success_data
+     *
+     * @param $data
+     * @param $form
+     *
+     * @return mixed|null
+     */
+    function submit_success_data($data, $form){
+        
+        return apply_filters("acfe/form/submit_success_data/form={$form['name']}", $data, $form);
+        
+    }
+    
+    
+    /**
      * load_form
      *
      * @param $form
@@ -410,9 +474,6 @@ class acfe_module_form_front_render_hooks{
             return false;
         }
         
-        // backup map without actions injecting values
-        $form['map_default'] = $form['map'];
-        
         // update context
         acfe_add_context('form', $form);
         
@@ -428,11 +489,6 @@ class acfe_module_form_front_render_hooks{
         acfe_apply_tags($form['attributes']['submit']['button'],        $opt);
         acfe_apply_tags($form['attributes']['submit']['spinner'],       $opt);
         acfe_apply_tags($form['validation']['errors_class'],            $opt);
-        
-        // deprecated
-        if(isset($form['return'])){
-            acfe_apply_tags($form['return'], $opt);
-        }
         
         // load form per action
         foreach($form['actions'] as $action){
@@ -454,6 +510,21 @@ class acfe_module_form_front_render_hooks{
         acfe_add_context('form', $form);
         
         return $form;
+        
+    }
+    
+    
+    /**
+     * set_form_data
+     *
+     * @param $data
+     * @param $form
+     *
+     * @return mixed|null
+     */
+    function set_form_data($data, $form){
+        
+        return apply_filters("acfe/form/set_form_data/form={$form['name']}", $data, $form);
         
     }
     

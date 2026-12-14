@@ -36,17 +36,26 @@ class acfe_template_tags{
                 // validate
                 $format = $format && $format === 'false' ? false : true;
                 
-                // vars
-                $setup_meta = !acfe_is_local_meta() && !empty($_POST['acf']);
-                
+                // posted values only after a valid form submission: nonce and token verified,
+                // see acfe_module_form_front::save_post()
+                $setup_meta = !acfe_is_local_meta() && !empty($_POST['acf']) && acfe_is_form_success();
                 if($setup_meta){
-                    acfe_setup_meta(wp_unslash($_POST['acf']), 'acfe/tag/field', true);
+
+                    // field keys only, never used as literal meta
+                    $values = $_POST['acf'];
+                    $values = wp_unslash($values);
+                    $values = acfe_filter_values($values);
+                    acfe_setup_meta($values, 'acfe/tag/field', true);
+
                 }
                 
                 // vars
-                $post_id = acf_get_valid_post_id();
-                $field = acf_maybe_get_field($name, $post_id, false);
+                // field key: find the meta name referencing it, null value when not posted/saved
+                // field name: native get_field_object()
+                // load value apply acf/load_value filter so payment/date range fields generate dynamic subfields
+                $field = acfe_get_field_object($name, false, false, true); // post_id = false, format_value = false, load_value = true
                 
+                // not an acf field: read the raw meta, without formatting
                 if(!$field){
                     
                     $field = acf_validate_field(array(
@@ -55,24 +64,17 @@ class acfe_template_tags{
                         'type' => '',
                     ));
                     
+                    $field['value'] = acf_get_value(acf_get_valid_post_id(), $field);
+                    
                     // prevent formatting
                     $format = false;
                     
                 }
                 
-                // field_key
-                // get_field('my_group_my_sub_field') can retrieve values from group subfield
-                // but get_field('field_abcdef123456') cannot, thus this implementation
-                // apply acf/load_value filter so payment/date range fields generate dynamic subfields
-                if(acf_is_field_key($name)){
-                    $acf = acfe_get_fields(); // pass via acf_get_value() > acf/load_value
-                    $value = acfe_get_value_from_acf_values_by_key($acf, $name);
-                    
-                // field name
-                }else{
-                    $value = acf_get_value($post_id, $field);
-                }
+                // value
+                $value = $field['value'];
                 
+                // reset meta
                 if($setup_meta){
                     acfe_reset_meta();
                 }
@@ -100,12 +102,6 @@ class acfe_template_tags{
                 // format value
                 if($format){
                     $value = acfe_form_format_value($value, $field);
-                }
-                
-                // context display
-                // value is already unslashed when using name, via acfe_setup_meta()
-                if($this->get_context('context') === 'display' && acf_is_field_key($name)){
-                    $value = wp_unslash($value);
                 }
                 
                 // return
@@ -285,8 +281,12 @@ class acfe_template_tags{
                     
                 }
                 
+                // vars
+                // the render id signs the list of rendered fields, verified on submission
+                $render_id = acfe_get($form, 'render_id', false);
+
                 ob_start();
-                acf_render_fields($fields, $form['uniqid'], $form['attributes']['fields']['element'], $form['attributes']['fields']['instruction']);
+                acf_render_fields($fields, $form['uniqid'], $form['attributes']['fields']['element'], $form['attributes']['fields']['instruction'], array('render_id' => $render_id));
                 return ob_get_clean();
                 
             }
@@ -755,7 +755,7 @@ class acfe_template_tags{
                 
                 // deprecated warning
                 $deprecated_version = $name === 'form' ? '0.8.7.5' : '0.8.8';
-                _deprecated_function('ACF Extended: "{current:' . $args . '}" template tag', $deprecated_version, "the new {" . $args . "} Template Tag");
+                acfe_deprecated_setting('"{current:' . $args . '}" template tag', $deprecated_version, "the new {" . $args . "} Template Tag");
                 
                 // get fallback tag (form, post, term etc...)
                 $tag = $this->get_tag($name);
@@ -970,8 +970,18 @@ class acfe_template_tags{
                         
                         // escape brackets
                         if(!empty($replace) && is_string($replace)){
+                            
                             $replace = str_replace('{', 'ACFE_ESCAPE_START', $replace);
                             $replace = str_replace('}', 'ACFE_ESCAPE_END', $replace);
+                            
+                            // escape shortcodes
+                            // the value is never parsed as a shortcode by acf_the_content or do_shortcode
+                            // html entities: displayed as brackets in html
+                            if($this->get_context('escape_shortcodes')){
+                                $replace = str_replace('[', '&#91;', $replace);
+                                $replace = str_replace(']', '&#93;', $replace);
+                            }
+                            
                         }
                         
                         // marker
@@ -1063,6 +1073,19 @@ class acfe_template_tags{
      */
     function match_clear(&$string){
         
+        // escape markers
+        // parse() restores them as brackets, so they would form a tag on a later parse
+        $markers = array('ACFE_ESCAPE_START', 'ACFE_ESCAPE_END');
+        $cleared = str_replace($markers, '', $string);
+        
+        // markers removed: keep looping
+        if($cleared !== $string){
+            
+            $string = $cleared;
+            return true;
+            
+        }
+        
         // tags
         // match {name} {name:value} {name:value:value2} etc...
         preg_match_all('/[{\w: +-\\\]*(?<full>{(?<name>[\w]+)(?!:})(?::(?<value>.*?))?})}*/', $string, $matches);
@@ -1139,6 +1162,22 @@ class acfe_template_tags{
             if(isset($v[0])){
                 $user[ $k ] = $v[0];
             }
+        }
+        
+        // sensitive data: password hash, password reset key, login sessions, application passwords, pending email change
+        $sensitive = array('user_pass', 'user_activation_key', 'session_tokens', '_application_passwords', '_new_email');
+        
+        // filter sensitive data
+        $filtered = apply_filters('acfe/tag/user_sensitive_data', $sensitive, (int) $user_id);
+        
+        // keep default sensitive data if the filter doesn't return an array (missing return in callback)
+        if(is_array($filtered)){
+            $sensitive = $filtered;
+        }
+        
+        // empty sensitive data
+        foreach($sensitive as $key){
+            $user[ $key ] = '';
         }
         
         // additional fields

@@ -1,30 +1,3 @@
-.submitbox .misc-pub-acfe-field-group-key {
-    padding-top: 2px
-}
-
-.submitbox .misc-pub-acfe-field-group-key span {
-    font-size: 16px;
-    color: #82878c;
-    width: 20px;
-    margin-right: 2px
-}
-
-.submitbox .misc-pub-acfe-field-group-key code {
-    font-size: 12px
-}
-
-.submitbox .misc-pub-acfe-field-group-export {
-    padding-top: 2px
-}
-
-.submitbox .misc-pub-acfe-field-group-export span {
-    font-size: 17px;
-    color: #82878c;
-    line-height: 1.3;
-    width: 20px;
-    margin-right: 2px
-}
-
 .acf-fields .acf-field-tab {
     display: block !important;
     height: 0;
@@ -370,174 +343,174 @@ body.acf-admin-5-3 .acf-field-setting-fc_layout .acf-input-wrap.select select {
     width: 16.667%
 }
 
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table td.check-column,
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table th.check-column {
+.acf-admin-field-groups.acf-admin-page .wp-list-table td.check-column,
+.acf-admin-field-groups.acf-admin-page .wp-list-table th.check-column {
     padding-right: 25px;
     padding-left: 15px
 }
 
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table tfoot td,
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table tfoot th,
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table thead td,
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table thead th {
+.acf-admin-field-groups.acf-admin-page .wp-list-table tfoot td,
+.acf-admin-field-groups.acf-admin-page .wp-list-table tfoot th,
+.acf-admin-field-groups.acf-admin-page .wp-list-table thead td,
+.acf-admin-field-groups.acf-admin-page .wp-list-table thead th {
     padding-right: 10px;
     padding-left: 10px
 }
 
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table tbody td,
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table tbody th {
+.acf-admin-field-groups.acf-admin-page .wp-list-table tbody td,
+.acf-admin-field-groups.acf-admin-page .wp-list-table tbody th {
     padding-right: 10px;
     padding-left: 10px
 }
 
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table .column-acf-count {
+.acf-admin-field-groups.acf-admin-page .wp-list-table .column-acf-count {
     width: 70px
 }
 
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table .column-acf-location {
+.acf-admin-field-groups.acf-admin-page .wp-list-table .column-acf-location {
     width: 200px
 }
 
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table .column-acfe-load {
+.acf-admin-field-groups.acf-admin-page .wp-list-table .column-acfe-load {
     width: 70px
 }
 
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table .column-acfe-autosync-json,
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table .column-acfe-autosync-php {
+.acf-admin-field-groups.acf-admin-page .wp-list-table .column-acfe-autosync-json,
+.acf-admin-field-groups.acf-admin-page .wp-list-table .column-acfe-autosync-php {
     width: 70px
 }
 
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table a.row-title {
+.acf-admin-field-groups.acf-admin-page .wp-list-table a.row-title {
     font-size: 14px !important
 }
 
-.acfe-acf-6-0.acf-admin-field-groups .wp-list-table .row-actions {
+.acf-admin-field-groups.acf-admin-page .wp-list-table .row-actions {
     margin-top: 4px
 }
 
-.acfe-acf-6-0.acf-admin-field-groups .subsubsub {
+.acf-admin-field-groups.acf-admin-page .subsubsub {
     -ms-flex-wrap: wrap;
     flex-wrap: wrap
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .wrap>#message.updated {
+.acf-admin-single-field-group.acf-admin-page .wrap>#message.updated {
     margin-bottom: 16px !important
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-object .handle li.li-field-label::before {
+.acf-admin-single-field-group.acf-admin-page .acf-field-object .handle li.li-field-label::before {
     width: 16px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-object .handle li.li-field-label>strong a {
+.acf-admin-single-field-group.acf-admin-page .acf-field-object .handle li.li-field-label>strong a {
     font-size: 14px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-fields .acf-field-tab {
+.acf-admin-single-field-group.acf-admin-page .acf-fields .acf-field-tab {
     display: none !important
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group #submitdiv .button {
+.acf-admin-single-field-group.acf-admin-page #submitdiv .button {
     height: 32px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-repeater .acf-actions .acf-button {
+.acf-admin-single-field-group.acf-admin-page .acf-repeater .acf-actions .acf-button {
     float: left
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-input .select2-container--default .select2-selection--single {
+.acf-admin-single-field-group.acf-admin-page .acf-input .select2-container--default .select2-selection--single {
     height: auto
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-input .select2-container--default .select2-selection--single .select2-selection__rendered {
+.acf-admin-single-field-group.acf-admin-page .acf-input .select2-container--default .select2-selection--single .select2-selection__rendered {
     padding: 0 6px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-input .select2-container--default .select2-selection--single .select2-selection__rendered .acf-selection {
+.acf-admin-single-field-group.acf-admin-page .acf-input .select2-container--default .select2-selection--single .select2-selection__rendered .acf-selection {
     padding: 10px 5px;
     display: block;
     line-height: 1.5
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-input .select2-container--default .select2-selection--single .select2-selection__rendered .select2-selection__clear {
+.acf-admin-single-field-group.acf-admin-page .acf-input .select2-container--default .select2-selection--single .select2-selection__rendered .select2-selection__clear {
     margin-top: 13px;
     margin-right: 11px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-input .select2-container--default .select2-selection--single .select2-selection__arrow {
+.acf-admin-single-field-group.acf-admin-page .acf-input .select2-container--default .select2-selection--single .select2-selection__arrow {
     height: 40px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-options .acf-field .acf-table>tbody>tr>td,
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-options .acf-field .acf-table>tbody>tr>th,
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-options .acf-field .acf-table>thead>tr>td,
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-options .acf-field .acf-table>thead>tr>th {
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-options .acf-field .acf-table>tbody>tr>td,
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-options .acf-field .acf-table>tbody>tr>th,
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-options .acf-field .acf-table>thead>tr>td,
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-options .acf-field .acf-table>thead>tr>th {
     padding: 8px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-options .acf-field .acf-table td.acf-field,
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-options .acf-field .acf-table tr.acf-field {
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-options .acf-field .acf-table td.acf-field,
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-options .acf-field .acf-table tr.acf-field {
     margin: 0;
     width: auto
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-options .acf-field[data-name="acfe.advanced"] .acf-label {
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-options .acf-field[data-name="acfe.advanced"] .acf-label {
     display: -webkit-inline-box;
     display: -ms-inline-flexbox;
     display: inline-flex
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-options .acf-field[data-type=number] input {
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-options .acf-field[data-type=number] input {
     max-width: 100%
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-acfe-extra .acf-label {
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-acfe-extra .acf-label {
     display: block
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field[data-setting].acf-field-flexible-content>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field[data-setting].acf-field-flexible-content>.acf-label,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field[data-setting].acf-field-group>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field[data-setting].acf-field-group>.acf-label,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field[data-setting].acf-field-repeater>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field[data-setting].acf-field-repeater>.acf-label {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field[data-setting].acf-field-flexible-content>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field[data-setting].acf-field-flexible-content>.acf-label,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field[data-setting].acf-field-group>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field[data-setting].acf-field-group>.acf-label,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field[data-setting].acf-field-repeater>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field[data-setting].acf-field-repeater>.acf-label {
     max-width: 930px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-fields.-left>.acf-field {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-fields.-left>.acf-field {
     padding: 15px 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-fields>.acf-field {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-fields>.acf-field {
     margin: 0;
     padding: 15px 12px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-fields>.acf-field>.acf-label {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-fields>.acf-field>.acf-label {
     display: block
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-fields>.acf-field>.acf-input {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-fields>.acf-field>.acf-input {
     max-width: initial
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-table>tbody>tr>td,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-table>tbody>tr>th,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-table>thead>tr>td,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-table>thead>tr>th {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-table>tbody>tr>td,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-table>tbody>tr>th,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-table>thead>tr>td,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-table>thead>tr>th {
     padding: 8px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-table td.acf-field,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-table tr.acf-field {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-table td.acf-field,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-table tr.acf-field {
     margin: 0;
     width: auto
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .CodeMirror-wrap.cm-s-default {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .CodeMirror-wrap.cm-s-default {
     width: 100%
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-hide-empty-message {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-hide-empty-message {
     display: -webkit-inline-box;
     display: -ms-inline-flexbox;
     display: inline-flex;
@@ -545,7 +518,7 @@ body.acf-admin-5-3 .acf-field-setting-fc_layout .acf-input-wrap.select select {
     width: auto
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-empty-message {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-empty-message {
     display: -webkit-inline-box;
     display: -ms-inline-flexbox;
     display: inline-flex;
@@ -560,240 +533,231 @@ body.acf-admin-5-3 .acf-field-setting-fc_layout .acf-input-wrap.select select {
     vertical-align: top
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-close-button-label {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-close-button-label {
     vertical-align: top;
     margin-top: -18px;
     max-width: 437px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-add-actions>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-add-actions>.acf-label,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-async>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-async>.acf-label,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-grid-container>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-grid-container>.acf-label,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-grid>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-grid>.acf-label,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-layouts-state>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-layouts-state>.acf-label,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-modal-edit>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-modal-edit>.acf-label,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-modal>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-modal>.acf-label,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-remove-button>.acf-input,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-remove-button>.acf-label {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-add-actions>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-add-actions>.acf-label,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-async>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-async>.acf-label,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-grid-container>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-grid-container>.acf-label,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-grid>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-grid>.acf-label,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-layouts-state>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-layouts-state>.acf-label,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-modal-edit>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-modal-edit>.acf-label,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-modal>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-modal>.acf-label,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-remove-button>.acf-input,
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-remove-button>.acf-label {
     max-width: 930px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field.acf-field-acfe-flexible-modal-col {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field.acf-field-acfe-flexible-modal-col {
     max-width: 120px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-image-uploader .acf-icon.-pencil {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-image-uploader .acf-icon.-pencil {
     line-height: 12px;
     font-size: 13px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-image-uploader .acf-icon.-cancel {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-image-uploader .acf-icon.-cancel {
     line-height: 14px;
     font-size: 15px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field .acf-image-uploader .acf-icon.-cancel::before {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field .acf-image-uploader .acf-icon.-cancel::before {
     margin-left: .01em
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .select2-container.-acf .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .select2-container.-acf .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
     margin-top: 5px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .select2-container.-acf .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .acf-selection {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .select2-container.-acf .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .acf-selection {
     line-height: 1.5
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .select2-container.-acf .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .select2-selection__choice__remove {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .select2-container.-acf .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .select2-selection__choice__remove {
     margin-top: 2px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field-setting-allow_terms input[type=number] {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field-setting-allow_terms input[type=number] {
     width: 56px;
     height: 43px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field-setting-min>.acf-input input[type=number] {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field-setting-min>.acf-input input[type=number] {
     max-width: 98%
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field-setting-acfe_bidirectional>.acf-input>.acf-fields>.acf-field {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field-setting-acfe_bidirectional>.acf-input>.acf-fields>.acf-field {
     padding: 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field-setting-acfe_bidirectional>.acf-input>.acf-fields>.acf-field+.acf-field {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field-setting-acfe_bidirectional>.acf-input>.acf-fields>.acf-field+.acf-field {
     border-left: 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field-setting-hide_field>.acf-input ul {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field-setting-hide_field>.acf-input ul {
     -ms-flex-wrap: wrap;
     flex-wrap: wrap
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field-setting-hide_field>.acf-input ul li {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field-setting-hide_field>.acf-input ul li {
     width: 50%
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field-setting-hide_field>.acf-input ul li:nth-child(3),
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field-setting-hide_field>.acf-input ul li:nth-child(4) {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field-setting-hide_field>.acf-input ul li:nth-child(3),
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field-setting-hide_field>.acf-input ul li:nth-child(4) {
     margin-top: 10px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-settings .acf-field-setting-hide_field>.acf-input ul li select {
+.acf-admin-single-field-group.acf-admin-page .acf-field-settings .acf-field-setting-hide_field>.acf-input ul li select {
     min-width: 50px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acfe-field-setting-flex-width>.acf-input {
+.acf-admin-single-field-group.acf-admin-page .acfe-field-setting-flex-width>.acf-input {
     max-width: 600px !important
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acfe-field-setting-flex-width>.acf-input>.acf-fields>.acf-field,
-.acfe-acf-6-0.acf-admin-single-field-group .acfe-field-setting-flex>.acf-input>.acf-fields>.acf-field {
+.acf-admin-single-field-group.acf-admin-page .acfe-field-setting-flex-width>.acf-input>.acf-fields>.acf-field,
+.acf-admin-single-field-group.acf-admin-page .acfe-field-setting-flex>.acf-input>.acf-fields>.acf-field {
     padding: 0 5px 0 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acfe-field-setting-flex-width>.acf-input>.acf-fields>.acf-field.acf-field-acfe-flexible-modal-col,
-.acfe-acf-6-0.acf-admin-single-field-group .acfe-field-setting-flex>.acf-input>.acf-fields>.acf-field.acf-field-acfe-flexible-modal-col {
+.acf-admin-single-field-group.acf-admin-page .acfe-field-setting-flex-width>.acf-input>.acf-fields>.acf-field.acf-field-acfe-flexible-modal-col,
+.acf-admin-single-field-group.acf-admin-page .acfe-field-setting-flex>.acf-input>.acf-fields>.acf-field.acf-field-acfe-flexible-modal-col {
     width: 25% !important
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acfe-field-setting-flex-width>.acf-input>.acf-fields>.acf-field select,
-.acfe-acf-6-0.acf-admin-single-field-group .acfe-field-setting-flex>.acf-input>.acf-fields>.acf-field select {
+.acf-admin-single-field-group.acf-admin-page .acfe-field-setting-flex-width>.acf-input>.acf-fields>.acf-field select,
+.acf-admin-single-field-group.acf-admin-page .acfe-field-setting-flex>.acf-input>.acf-fields>.acf-field select {
     min-width: 50px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acfe-field-setting-flex-width>.acf-input>.acf-fields>.acf-field input[type=number],
-.acfe-acf-6-0.acf-admin-single-field-group .acfe-field-setting-flex>.acf-input>.acf-fields>.acf-field input[type=number] {
+.acf-admin-single-field-group.acf-admin-page .acfe-field-setting-flex-width>.acf-input>.acf-fields>.acf-field input[type=number],
+.acf-admin-single-field-group.acf-admin-page .acfe-field-setting-flex>.acf-input>.acf-fields>.acf-field input[type=number] {
     max-width: 100%
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-acfe_flexible_add_actions .acf-checkbox-list,
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-acfe_flexible_remove_button .acf-checkbox-list {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-acfe_flexible_add_actions .acf-checkbox-list,
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-acfe_flexible_remove_button .acf-checkbox-list {
     -ms-flex-wrap: wrap;
     flex-wrap: wrap
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta>.acf-fc-meta-name {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta>.acf-fc-meta-name {
     float: none;
     margin-left: 0;
     width: auto
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field.acfe-flexible-field-setting {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field.acfe-flexible-field-setting {
     padding-left: 0;
     padding-right: 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field.acfe-flexible-field-setting+li>ul {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field.acfe-flexible-field-setting+li>ul {
     padding-left: 0;
     padding-right: 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta select {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta select {
     min-width: 50px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .select2-container.-acf {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .select2-container.-acf {
     border-radius: 0 6px 6px 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .select2-container.-acf .select2-selection__rendered {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .select2-container.-acf .select2-selection__rendered {
     border-radius: 0 6px 6px 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .select2-container.-acf .select2-selection__rendered .select2-search input {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .select2-container.-acf .select2-selection__rendered .select2-search input {
     height: 38px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acfe-flexible-layout-location-rules {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acfe-flexible-layout-location-rules {
     padding-left: 0;
     padding-right: 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acfe-flexible-layout-location-rules td:first-of-type {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acfe-flexible-layout-location-rules td:first-of-type {
     padding-left: 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-fc-meta-max+li {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-fc-meta-max+li {
     clear: both
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field[data-name=acfe_flexible_category],
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field[data-name=acfe_flexible_settings_label] {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field[data-name=acfe_flexible_category],
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field[data-name=acfe_flexible_settings_label] {
     padding-left: 0;
     padding-right: 0;
     width: 100%
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-acfe_permissions>.acf-input>ul {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-acfe_permissions>.acf-input>ul {
     -ms-flex-wrap: wrap;
     flex-wrap: wrap
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-setting-acfe_field_group_condition {
+.acf-admin-single-field-group.acf-admin-page .acf-field-setting-acfe_field_group_condition {
     padding-right: 72px;
     padding-left: 72px;
     margin-top: 32px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acfe-modal>.acfe-modal-wrapper>.acfe-modal-title>.title {
+.acf-admin-single-field-group.acf-admin-page .acfe-modal>.acfe-modal-wrapper>.acfe-modal-title>.title {
     min-height: unset;
     display: block;
     padding: 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-hl[data-cols="6"] {
+.acf-admin-single-field-group.acf-admin-page .acf-hl[data-cols="6"] {
     -ms-flex-wrap: wrap;
     flex-wrap: wrap
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-hl[data-cols="6"]>li {
+.acf-admin-single-field-group.acf-admin-page .acf-hl[data-cols="6"]>li {
     width: 33.33%
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-hl[data-cols="6"]>li:nth-child(4),
-.acfe-acf-6-0.acf-admin-single-field-group .acf-hl[data-cols="6"]>li:nth-child(5),
-.acfe-acf-6-0.acf-admin-single-field-group .acf-hl[data-cols="6"]>li:nth-child(6) {
+.acf-admin-single-field-group.acf-admin-page .acf-hl[data-cols="6"]>li:nth-child(4),
+.acf-admin-single-field-group.acf-admin-page .acf-hl[data-cols="6"]>li:nth-child(5),
+.acf-admin-single-field-group.acf-admin-page .acf-hl[data-cols="6"]>li:nth-child(6) {
     margin-top: 10px
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group .acf-field-type-settings .acf-field {
+.acf-admin-single-field-group.acf-admin-page .acf-field-type-settings .acf-field {
     border-top-width: 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-fields.hide-tabs .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field.acfe-flexible-field-setting {
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-fields.hide-tabs .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field.acfe-flexible-field-setting {
     margin-bottom: 0
 }
 
-.acfe-acf-6-0.acf-admin-single-field-group #acf-field-group-fields.hide-tabs .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field.acfe-flexible-field-setting+li>ul {
+.acf-admin-single-field-group.acf-admin-page #acf-field-group-fields.hide-tabs .acf-field-setting-fc_layout>.acf-input>.acf-fc-meta .acf-field.acfe-flexible-field-setting+li>ul {
     margin-bottom: 0
 }
 
-body.acfe-wp-7-0 .misc-pub-acfe-object-category::before,
-body.acfe-wp-7-0 .misc-pub-acfe-object-data::before,
-body.acfe-wp-7-0 .misc-pub-acfe-object-id::before,
-body.acfe-wp-7-0 .misc-pub-acfe-object-meta::before,
-body.acfe-wp-7-0 .misc-pub-acfe-object-performance::before,
-body.acfe-wp-7-0 .misc-pub-acfe-object-role::before,
-body.acfe-wp-7-0 .misc-pub-acfe-object-type::before,
-body.acfe-wp-7-0 .misc-pub-acfe-object::before {
-    color: currentColor
+.acf-admin-7-0.acf-admin-single-field-group.acf-admin-page .acf-field-settings .select2-container.-acf .select2-selection--multiple .select2-selection__rendered .select2-selection__clear {
+    margin-top: 2px;
+    -webkit-box-ordinal-group: 2;
+    -ms-flex-order: 1;
+    order: 1;
+    margin-left: auto
 }
 
-body.acfe-wp-7-0 #post-body #visibility::before,
-body.acfe-wp-7-0 #post-body .misc-pub-comment-status::before,
-body.acfe-wp-7-0 #post-body .misc-pub-post-status::before,
-body.acfe-wp-7-0 #post-body .misc-pub-response-to::before,
-body.acfe-wp-7-0 #post-body .misc-pub-revisions::before,
-body.acfe-wp-7-0 #post-body .misc-pub-uploadedby::before,
-body.acfe-wp-7-0 #post-body .misc-pub-uploadedto::before,
-body.acfe-wp-7-0 .curtime #timestamp::before {
-    color: currentColor
+.acf-admin-7-0.acf-admin-single-field-group.acf-admin-page .acf-field-settings .select2-container.-acf .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+    margin-top: 2.5px;
+    margin-bottom: 2.5px
 }

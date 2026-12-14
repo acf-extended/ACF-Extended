@@ -10,6 +10,7 @@ class acfe_field_taxonomy_terms extends acfe_field{
     
     // vars
     var $save_post_terms = array();
+    var $selected_term_ids = array();
     
     /**
      * initialize
@@ -42,6 +43,7 @@ class acfe_field_taxonomy_terms extends acfe_field{
     
         // actions
         $this->add_action('acf/save_post',                                         array($this, 'save_post'), 15, 1);
+        $this->add_action('acf/save_post',                                         array($this, 'reset_selected_term_ids'), 99, 0);
         
         // ajax
         $this->add_action('wp_ajax_acfe/fields/taxonomy_terms/allow_query',        array($this, 'ajax_query_allowed_terms'));
@@ -91,6 +93,17 @@ class acfe_field_taxonomy_terms extends acfe_field{
             'taxonomies'    => array(),
             'level'         => false,
         ));
+        
+        // search
+        $s = null;
+        
+        if($options['s'] !== ''){
+            
+            // strip slashes (search may be integer)
+            $s = strval($options['s']);
+            $s = wp_unslash($s);
+            
+        }
         
         // Get grouped terms
         $terms = acf_get_grouped_terms(array(
@@ -204,8 +217,30 @@ class acfe_field_taxonomy_terms extends acfe_field{
                 
             }
             
+            // search: keep the entries whose text, or the group title, contains the search
+            if(is_string($s)){
+                
+                $children = array();
+                
+                foreach($data['children'] as $child){
+                    
+                    // term names are stored with entities (&amp;)
+                    $text = html_entity_decode($child['text'], ENT_QUOTES, 'UTF-8');
+                    
+                    if(stripos($text, $s) !== false || stripos($group_title, $s) !== false){
+                        $children[] = $child;
+                    }
+                    
+                }
+                
+                $data['children'] = $children;
+                
+            }
+            
             // append to $results
-            $results[] = $data;
+            if(!empty($data['children'])){
+                $results[] = $data;
+            }
             
         }
         
@@ -410,6 +445,12 @@ class acfe_field_taxonomy_terms extends acfe_field{
                     }
                     
                     $taxonomy = get_taxonomy($taxonomy);
+                    
+                    // unregistered taxonomy
+                    if(!$taxonomy){
+                        continue;
+                    }
+                    
                     $value = '(All ' . $level . $taxonomy->label . ')';
                     
                 }
@@ -419,6 +460,12 @@ class acfe_field_taxonomy_terms extends acfe_field{
     
                     $term_id = substr($id, 0, -11);
                     $term = get_term($term_id);
+                    
+                    // deleted term or unregistered taxonomy
+                    if(!$term || is_wp_error($term)){
+                        continue;
+                    }
+                    
                     $taxonomy = $term->taxonomy;
     
                     if(!empty($field['taxonomy']) && !in_array($taxonomy, $field['taxonomy'])){
@@ -434,6 +481,12 @@ class acfe_field_taxonomy_terms extends acfe_field{
                     
                     $term_id = substr($id, 0, -7);
                     $term = get_term($term_id);
+                    
+                    // deleted term or unregistered taxonomy
+                    if(!$term || is_wp_error($term)){
+                        continue;
+                    }
+                    
                     $taxonomy = $term->taxonomy;
                     
                     if(!empty($field['taxonomy']) && !in_array($taxonomy, $field['taxonomy'])){
@@ -448,6 +501,12 @@ class acfe_field_taxonomy_terms extends acfe_field{
                 else{
                 
                     $term = get_term($id);
+                    
+                    // deleted term or unregistered taxonomy
+                    if(!$term || is_wp_error($term)){
+                        continue;
+                    }
+                    
                     $taxonomy = $term->taxonomy;
                     
                     if(!empty($field['taxonomy']) && !in_array($taxonomy, $field['taxonomy'])){
@@ -976,8 +1035,8 @@ class acfe_field_taxonomy_terms extends acfe_field{
             }
             
             // get terms
-            $info = acf_get_post_id_info($post_id);
-            $term_ids = wp_get_object_terms($info['id'], $taxonomy, array('fields' => 'ids', 'orderby' => 'none'));
+            $object_id = $this->get_object_id($post_id);
+            $term_ids = wp_get_object_terms($object_id, $taxonomy, array('fields' => 'ids', 'orderby' => 'none'));
             
             // bail early if no terms
             if(empty($term_ids) || is_wp_error($term_ids)){
@@ -1049,6 +1108,14 @@ class acfe_field_taxonomy_terms extends acfe_field{
                 $taxonomies = acf_get_taxonomies();
             }
             
+            // taxonomies the current user may not save terms to (acf 6.8.13+)
+            $refused = $this->get_refused_taxonomies($post_id, $taxonomies, $field);
+            
+            // keep the stored terms of refused taxonomies
+            if($refused){
+                $value = $this->keep_refused_terms($value, $post_id, $field, $taxonomies, $refused);
+            }
+            
             // force value to array
             $term_ids = acfe_as_array($value);
             
@@ -1056,6 +1123,11 @@ class acfe_field_taxonomy_terms extends acfe_field{
             $term_ids = array_map('intval', $term_ids);
             
             foreach($taxonomies as $taxonomy){
+                
+                // the object terms of a refused taxonomy don't change
+                if(in_array($taxonomy, $refused, true)){
+                    continue;
+                }
                 
                 $terms = array();
                 
@@ -1200,6 +1272,10 @@ class acfe_field_taxonomy_terms extends acfe_field{
         // cast array
         $value = acfe_as_array($value);
         
+        // field key
+        // handle case where field is a clone: seamless clone sub fields have a composite key unknown to acf_get_field()
+        $field_key = !empty($field['_clone']) && isset($field['__key']) ? $field['__key'] : $field['key'];
+        
         // loop values
         foreach($value as $v){
             
@@ -1213,7 +1289,7 @@ class acfe_field_taxonomy_terms extends acfe_field{
             
             // query terms
             $query = $this->get_ajax_query(array(
-                'field_key' => $field['key'],
+                'field_key' => $field_key,
                 'post_id'   => $form['post_id'],
                 'include'   => $v,
             ));
@@ -1261,19 +1337,464 @@ class acfe_field_taxonomy_terms extends acfe_field{
             return;
         }
     
-        // bail early if not post
-        $data = acf_get_post_id_info($post_id);
+        // object id
+        $object_id = $this->get_object_id($post_id);
         
         // loop
         foreach($this->save_post_terms as $taxonomy => $term_ids){
             
             // save
-            wp_set_object_terms($data['id'], $term_ids, $taxonomy, false);
+            wp_set_object_terms($object_id, $term_ids, $taxonomy, false);
             
         }
         
         // reset array ( WP saves twice )
         $this->save_post_terms = array();
+        
+    }
+    
+    
+    /**
+     * get_object_id
+     *
+     * Returns the object ID used for the term relationships of a post ID, decoded like the ACF Taxonomy field does:
+     * "woo_order_123", "attachment_5", "menu_5" and "menu_item_5" use their object. Options pages, widgets and blocks keep
+     * their non-numeric ID, which WordPress casts to object 0.
+     * Multisite site IDs ("blog_5", "site_5") keep their ID too: their number is a site, not an object of the current site.
+     *
+     * @param $post_id
+     *
+     * @return int|string
+     */
+    function get_object_id($post_id){
+        
+        // vars
+        $decoded = acf_decode_post_id($post_id);
+        
+        // site ids aren't objects of the current site
+        if($decoded['type'] === 'blog'){
+            return $post_id;
+        }
+        
+        // return
+        return $decoded['id'];
+        
+    }
+    
+    
+    /**
+     * get_refused_taxonomies
+     *
+     * Returns the taxonomies the current user may not save terms to, with the rule of the ACF 6.8.13 Taxonomy field.
+     * Only values submitted through a form or the REST API are checked, not update_field(), WP-CLI or cron.
+     * Posts and orders need the taxonomy's assign_terms capability, except in front-end forms (acf_form() and ACFE forms).
+     * Users, comments and terms share the term relationships table with posts, so when a post type uses the taxonomy,
+     * they need edit access to every post type that uses it, and its assign_terms capability.
+     * Other objects aren't checked.
+     *
+     * @param $post_id
+     * @param $taxonomies
+     * @param $field
+     *
+     * @return array
+     */
+    function get_refused_taxonomies($post_id, $taxonomies, $field){
+        
+        // acf 6.8.13+, like the acf taxonomy field
+        if(!acfe_is_acf('6.8.13')){
+            return array();
+        }
+        
+        // vars
+        $check = (bool) acf_get_data('acf_saving_submitted_values');
+        $is_form = (bool) acf_get_data('acf_saving_front_end_form');
+        $decoded = acf_decode_post_id($post_id);
+        $name = $field['_name'];
+        $key = $field['key'];
+        $refused = array();
+        
+        // loop taxonomies
+        foreach($taxonomies as $taxonomy){
+            
+            // vars
+            $allowed = true;
+            $tax = get_taxonomy($taxonomy);
+            
+            // terms in a taxonomy that doesn't exist can't be saved anyway
+            if($check && $tax){
+                
+                switch($decoded['type']){
+                    
+                    case 'user':
+                    case 'comment':
+                    case 'term': {
+                        $allowed = $this->can_save_terms_to_shared_object($tax);
+                        break;
+                    }
+                    
+                    case 'post':
+                    case 'woo_order': {
+                        $allowed = $is_form || current_user_can($tax->cap->assign_terms);
+                        break;
+                    }
+                    
+                }
+                
+            }
+            
+            // filters
+            $allowed = apply_filters("acfe/fields/taxonomy_terms/allow_save_terms",               $allowed, $post_id, $taxonomy, $field);
+            $allowed = apply_filters("acfe/fields/taxonomy_terms/allow_save_terms/name={$name}",  $allowed, $post_id, $taxonomy, $field);
+            $allowed = apply_filters("acfe/fields/taxonomy_terms/allow_save_terms/key={$key}",    $allowed, $post_id, $taxonomy, $field);
+            
+            if(!$allowed){
+                $refused[] = $taxonomy;
+            }
+            
+        }
+        
+        // return
+        return $refused;
+        
+    }
+    
+    
+    /**
+     * keep_refused_terms
+     *
+     * Returns the value to save when the current user may not save terms to some taxonomies, like the ACF 6.8.13 Taxonomy field.
+     * Outside rows, refused taxonomies keep their stored terms, and when every taxonomy is refused, the field keeps its stored value.
+     * In Repeater and Flexible Content rows, which can move, a submitted term of a refused taxonomy is only kept when the field
+     * already had it selected in any row.
+     *
+     * @param $value
+     * @param $post_id
+     * @param $field
+     * @param $taxonomies
+     * @param $refused
+     *
+     * @return mixed
+     */
+    function keep_refused_terms($value, $post_id, $field, $taxonomies, $refused){
+        
+        // vars
+        $is_submitted = (bool) acf_get_data('acf_saving_submitted_values');
+        $is_in_row = $is_submitted && $this->is_in_row($field);
+        $allowed = array_diff($taxonomies, $refused);
+        $kept = array();
+        
+        // outside rows: refused taxonomies keep their stored terms
+        if(!$is_in_row){
+            
+            $stored_post_id = _acf_get_stored_values_post_id($post_id);
+            $stored = acf_get_metadata_by_field($stored_post_id, $field);
+            
+            // every taxonomy is refused: keep the stored value
+            if(empty($allowed)){
+                return $stored;
+            }
+            
+            $kept = $this->get_term_ids_in_taxonomies($value, $allowed);
+            $stored_ids = $this->get_term_ids_in_taxonomies($stored, $refused);
+            $kept = array_merge($kept, $stored_ids);
+            
+        // rows: refused taxonomies only keep the terms already selected
+        }else{
+            
+            $selected = $this->get_selected_term_ids($post_id, $field, $taxonomies);
+            $term_ids = acfe_as_array($value);
+            
+            // loop term ids
+            foreach($term_ids as $term_id){
+                
+                $is_allowed = (bool) $this->get_term_ids_in_taxonomies($term_id, $allowed);
+                $is_selected = is_numeric($term_id) && in_array((int) $term_id, $selected, true);
+                
+                if($is_allowed || $is_selected){
+                    $kept[] = $term_id;
+                }
+                
+            }
+            
+        }
+        
+        // single value (radio, select)
+        if(!is_array($value)){
+            return isset($kept[0]) ? $kept[0] : '';
+        }
+        
+        // return
+        return $kept;
+        
+    }
+    
+    
+    /**
+     * get_term_ids_in_taxonomies
+     *
+     * Returns the term IDs of a value whose term belongs to one of the taxonomies.
+     *
+     * @param $value
+     * @param $taxonomies
+     *
+     * @return array
+     */
+    function get_term_ids_in_taxonomies($value, $taxonomies){
+        
+        // vars
+        $term_ids = acfe_as_array($value);
+        $found = array();
+        
+        // loop term ids
+        foreach($term_ids as $term_id){
+            
+            if(!is_numeric($term_id)){
+                continue;
+            }
+            
+            $term = get_term((int) $term_id);
+            
+            if($term && !is_wp_error($term) && in_array($term->taxonomy, $taxonomies, true)){
+                $found[] = $term_id;
+            }
+            
+        }
+        
+        // return
+        return $found;
+        
+    }
+    
+    
+    /**
+     * get_selected_term_ids
+     *
+     * Returns the term IDs a field had selected on an object before the current save, in any row, plus the object terms
+     * it loads with Load Terms on posts. The stored IDs are read once per object and field, before its first row is saved,
+     * and kept until the save finishes (see reset_selected_term_ids()), like the ACF 6.8.13 Taxonomy field.
+     *
+     * @param $post_id
+     * @param $field
+     * @param $taxonomies
+     *
+     * @return array
+     */
+    function get_selected_term_ids($post_id, $field, $taxonomies){
+        
+        // vars
+        $stored_post_id = _acf_get_stored_values_post_id($post_id);
+        $cache_key = "{$stored_post_id}:{$field['key']}";
+        
+        // read the stored ids once
+        if(!isset($this->selected_term_ids[ $cache_key ])){
+            
+            $ids = array();
+            $meta = acf_get_meta($stored_post_id);
+            $meta = acfe_as_array($meta);
+            
+            // loop meta
+            foreach($meta as $name => $meta_value){
+                
+                // a value of this field, in any row (a seamless clone may reference the cloned field key)
+                $reference = acfe_get($meta, "_{$name}");
+                
+                if($reference !== $field['key'] && (empty($field['__key']) || $reference !== $field['__key'])){
+                    continue;
+                }
+                
+                $meta_value = acfe_as_array($meta_value);
+                
+                foreach($meta_value as $id){
+                    if(is_numeric($id)){
+                        $ids[] = (int) $id;
+                    }
+                }
+                
+            }
+            
+            $this->selected_term_ids[ $cache_key ] = $ids;
+            
+        }
+        
+        // vars
+        $ids = $this->selected_term_ids[ $cache_key ];
+        
+        // values saved without a field key reference: the row's own stored value, read before this row is saved
+        $own = acf_get_metadata_by_field($stored_post_id, $field);
+        $own = acfe_as_array($own);
+        
+        foreach($own as $id){
+            if(is_numeric($id)){
+                $ids[] = (int) $id;
+            }
+        }
+        
+        // load terms: only posts and orders have terms of their own
+        $decoded = acf_decode_post_id($stored_post_id);
+        
+        if($field['load_terms'] && in_array($decoded['type'], array('post', 'woo_order'), true) && is_numeric($decoded['id']) && $decoded['id']){
+            
+            $existing = array_filter($taxonomies, 'taxonomy_exists');
+            $term_ids = wp_get_object_terms((int) $decoded['id'], $existing, array('fields' => 'ids'));
+            
+            if(is_array($term_ids)){
+                $term_ids = array_map('intval', $term_ids);
+                $ids = array_merge($ids, $term_ids);
+            }
+            
+        }
+        
+        // return
+        return $ids;
+        
+    }
+    
+    
+    /**
+     * reset_selected_term_ids
+     *
+     * acf/save_post:99
+     */
+    function reset_selected_term_ids(){
+        $this->selected_term_ids = array();
+    }
+    
+    
+    /**
+     * can_save_terms_to_shared_object
+     *
+     * Checks whether the current user may save terms in a taxonomy to a user, comment or term.
+     * Those terms are also assigned to the post with the same ID, so when a post type uses the taxonomy, the current user
+     * needs to be able to edit every post of every post type that uses it, and to assign its terms.
+     * Same as the private method of the ACF 6.8.13 Taxonomy field.
+     *
+     * @param $tax
+     *
+     * @return bool
+     */
+    function can_save_terms_to_shared_object($tax){
+        
+        // vars
+        $uses_post_type = false;
+        $object_types = (array) $tax->object_type;
+        
+        // loop object types
+        foreach($object_types as $object_type){
+            
+            // attachment taxonomies can be registered for a mime type, such as "attachment:image"
+            $object_type = (string) $object_type;
+            $post_type = strtok($object_type, ':');
+            
+            if(!$post_type || !post_type_exists($post_type)){
+                continue;
+            }
+            
+            // vars
+            $uses_post_type = true;
+            $post_type_object = get_post_type_object($post_type);
+            $cap = $post_type_object->cap;
+            
+            // post types without map_meta_cap don't have the published and private capabilities
+            if(!$post_type_object->map_meta_cap){
+                
+                if(!$this->has_primitive_cap($cap->edit_post)){
+                    return false;
+                }
+                
+                continue;
+                
+            }
+            
+            foreach(array('edit_others_posts', 'edit_published_posts', 'edit_private_posts') as $name){
+                if(!current_user_can($cap->$name)){
+                    return false;
+                }
+            }
+            
+        }
+        
+        // no post can have terms in a taxonomy no post type uses
+        if(!$uses_post_type){
+            return true;
+        }
+        
+        // return
+        return current_user_can($tax->cap->assign_terms);
+        
+    }
+    
+    
+    /**
+     * has_primitive_cap
+     *
+     * Checks whether the current user has a primitive capability, as WP_User::has_cap() does after mapping.
+     * current_user_can() treats a default-named edit_post capability as a meta capability that needs a post ID.
+     * Same as the private method of the ACF 6.8.13 Taxonomy field.
+     *
+     * @param $cap
+     *
+     * @return bool
+     */
+    function has_primitive_cap($cap){
+        
+        // vars
+        $user = wp_get_current_user();
+        $cap = (string) $cap;
+        
+        if(!$user->exists() || $cap === '' || $cap === 'do_not_allow'){
+            return false;
+        }
+        
+        if(is_multisite() && is_super_admin($user->ID)){
+            return true;
+        }
+        
+        // this filter is documented in wp-includes/class-wp-user.php
+        $capabilities = apply_filters('user_has_cap', $user->allcaps, array($cap), array($cap, $user->ID), $user);
+        
+        // return
+        return !empty($capabilities[ $cap ]);
+        
+    }
+    
+    
+    /**
+     * is_in_row
+     *
+     * Checks whether a field is saved in a Repeater or Flexible Content row, at any depth.
+     * Rows add their index to the names of their sub fields ("rows_0_terms"), while Group and Clone sub fields only add
+     * their parent's name. Same as the private method of the ACF 6.8.13 Taxonomy field.
+     *
+     * @param $field
+     *
+     * @return bool
+     */
+    function is_in_row($field){
+        
+        // vars
+        $name = isset($field['name']) ? (string) $field['name'] : '';
+        $_name = isset($field['_name']) ? (string) $field['_name'] : '';
+        
+        if($_name === ''){
+            return true;
+        }
+        
+        if($name === $_name){
+            return false;
+        }
+        
+        // vars
+        $suffix = "_{$_name}";
+        $length = strlen($suffix);
+        $prefix = (string) substr($name, 0, -$length);
+        
+        // a name that doesn't end with the field's own name was changed by other code
+        if($prefix === '' || $prefix . $suffix !== $name){
+            return true;
+        }
+        
+        // return
+        return (bool) preg_match('/(^|_)\d+(_|$)/', $prefix);
         
     }
     
@@ -1428,6 +1949,12 @@ class acfe_field_taxonomy_terms extends acfe_field{
                     
                     $term_id = substr($id, 0, -11);
                     $term = get_term($term_id);
+                    
+                    // deleted term or unregistered taxonomy
+                    if(!$term || is_wp_error($term)){
+                        continue;
+                    }
+                    
                     $taxonomy = $term->taxonomy;
                     
                     if(!empty($field['taxonomy']) && !in_array($taxonomy, $field['taxonomy'])){
@@ -1451,9 +1978,16 @@ class acfe_field_taxonomy_terms extends acfe_field{
                     }
                     
                     // sort into hierachial order
+                    // only when no term is lost: the sort drops the terms whose parent was not queried (search or include)
                     if(is_taxonomy_hierarchical($taxonomy)){
-                        $keep = _get_term_children($id, $keep, $taxonomy);
-                        $keep = acfe_as_array($keep);
+                        
+                        $sorted = _get_term_children($term_id, $keep, $taxonomy);
+                        $sorted = acfe_as_array($sorted);
+                        
+                        if(count($sorted) === count($keep)){
+                            $keep = $sorted;
+                        }
+                        
                     }
                     
                     $terms = array_merge($terms, $keep);
@@ -1465,6 +1999,12 @@ class acfe_field_taxonomy_terms extends acfe_field{
                     
                     $term_id = substr($id, 0, -7);
                     $term = get_term($term_id);
+                    
+                    // deleted term or unregistered taxonomy
+                    if(!$term || is_wp_error($term)){
+                        continue;
+                    }
+                    
                     $taxonomy = $term->taxonomy;
                     
                     if(!empty($field['taxonomy']) && !in_array($taxonomy, $field['taxonomy'])){
@@ -1487,6 +2027,12 @@ class acfe_field_taxonomy_terms extends acfe_field{
                 else{
                     
                     $term = get_term($id);
+                    
+                    // deleted term or unregistered taxonomy
+                    if(!$term || is_wp_error($term)){
+                        continue;
+                    }
+                    
                     $taxonomy = $term->taxonomy;
                     
                     if(!empty($field['taxonomy']) && !in_array($taxonomy, $field['taxonomy'])){
@@ -1494,7 +2040,13 @@ class acfe_field_taxonomy_terms extends acfe_field{
                     }
                     
                     $keep = array();
-                    $keep[] = $term;
+                    
+                    // keep the term only when the query returned it (search or include)
+                    foreach($all_terms as $all_term){
+                        if((int) $all_term->term_id === (int) $term->term_id){
+                            $keep[] = $all_term;
+                        }
+                    }
                     
                     $terms = array_merge($terms, $keep);
                     

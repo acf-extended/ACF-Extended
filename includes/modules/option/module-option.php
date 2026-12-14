@@ -25,7 +25,6 @@ class acfe_module_options{
         
         add_filter('set-screen-option', array($this, 'set_screen_option'), 10, 3);
         add_action('admin_menu',        array($this, 'admin_menu'));
-        add_action('acf/save_post',     array($this, 'save_post'), 5);
         
     }
     
@@ -104,11 +103,11 @@ class acfe_module_options{
         $this->action = 'list';
     
         // edit or delete
-        if(acfe_maybe_get_REQUEST('action', '-1') !== '-1'){
+        if(acf_request_arg('action', '-1') !== '-1'){
             $this->action = $_REQUEST['action'];
             
         // bulk-delete
-        }elseif(acfe_maybe_get_REQUEST('action2', '-1') !== '-1'){
+        }elseif(acf_request_arg('action2', '-1') !== '-1'){
             $this->action = $_REQUEST['action2'];
         }
         
@@ -184,7 +183,12 @@ class acfe_module_options{
             // save data
             if(acf_validate_save_post(true)){
             
+                // save the option from this screen only
+                add_action('acf/save_post', array($this, 'save_post'), 5);
+                
                 acf_save_post('acfe_options_edit');
+                
+                remove_action('acf/save_post', array($this, 'save_post'), 5);
             
                 $redirect = add_query_arg(array('message' => 'updated'));
             
@@ -280,12 +284,20 @@ class acfe_module_options{
     /**
      * save_post
      *
+     * acf/save_post:5
+     * Only hooked by load_edit() on the Settings > Options screen
+     *
      * @param $post_id
      */
     function save_post($post_id){
         
         // validate
         if($post_id !== 'acfe_options_edit'){
+            return;
+        }
+        
+        // check capability
+        if(!current_user_can(acf_get_setting('capability'))){
             return;
         }
         
@@ -332,7 +344,8 @@ class acfe_module_options{
             'autoload'      => 'no',
         );
     
-        $option_id = absint(acfe_maybe_get_REQUEST('option'));
+        $option_id = acf_request_arg('option');
+        $option_id = absint($option_id);
         
         if($option_id){
             
